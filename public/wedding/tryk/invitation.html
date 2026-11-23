@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+<style>@import url('https://fonts.googleapis.com/css2?family=Sue+Ellen+Francisco&display=block');
 /* Square gatefold (portfals) invitation: A5 square, 148 × 148 mm closed, 296 × 148 mm open (Stefan, 2026-11-17).
    1 mm = var(--mm). Everything printed is sized in --u = 1 % of the closed width
    (1.48 mm), so the same panels can be shown folded, open and flat at any scale. */
@@ -185,6 +185,26 @@ footer{max-width:1180px;margin:40px auto 0;padding:24px var(--gutter) calc(48px 
 .info{justify-content:center;gap:calc(9 * var(--u))}
 .letter .greet2 .blank{visibility:hidden}
 /* front frame (Stefan, 2026-11-19): one thin line round the closed card, split over the two doors */
+.info .t{max-width:calc(36 * var(--u));text-wrap:balance}
+
+.back.bx{display:block;position:relative;text-align:left}
+.bx p{margin:0}
+.bx .qrbig{margin:0}
+.bx .lbl{font:400 calc(1.9 * var(--u))/1.25 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+
+.bx .col{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:calc(2 * var(--u))}
+.bx .rule{width:calc(8 * var(--u));border-top:calc(.2 * var(--mm)) solid var(--ink);margin:calc(5 * var(--u)) 0}
+.bx .col .qrbig{width:calc(20 * var(--u));margin:calc(2.4 * var(--u)) 0}
+.bx .by{font:calc(3.2 * var(--u))/1 var(--serif)}
+
+
+.door .sig{position:absolute;right:calc(12 * var(--u));bottom:calc(10 * var(--u));margin:0;font:400 calc(10 * var(--u))/1 'Sue Ellen Francisco',cursive;
+  color:var(--ink);transform:rotate(-7deg);transform-origin:right bottom;white-space:nowrap}
+.card .panel.door .sig{font-family:'Sue Ellen Francisco',cursive!important}
+
+.intro .pdfs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;font-size:15px;max-width:none}
+.intro .pdfs a{color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:9px 16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media (hover:hover){.intro .pdfs a:hover{background:var(--card)}}
 </style>
 </head>
 <body>
@@ -197,24 +217,27 @@ footer{max-width:1180px;margin:40px auto 0;padding:24px var(--gutter) calc(48px 
 <div class="intro">
   <p class="hand">Åbn hjertet.</p>
   <h1>Kvadratisk <em>portfals.</em></h1>
-  <p>To låger, der mødes på midten. Lukket holder de to hænder om ét hjerte med S + C. Bagsiden har QR-koden. Indeni: det praktiske til venstre, invitationen i midten og aftenens forløb til højre.</p>
+  <p>To låger, der mødes på midten. Forsiden er hjertet, som to hænder holder om, og et håndskrevet S+C. Bagsiden har svarfristen og QR-koden. Indeni: det praktiske til venstre, invitationen i midten og aftenens forløb til højre.</p>
+  <p class="pdfs"><a href="filer/invitation-portfals-148x148.pdf">Hele invitationen (PDF)</a>
+  <a href="filer/nemprint-portfals-148x148.pdf">Trykfil til Nemprint (PDF)</a>
+  <a href="filer/testprint-A4.pdf">Testprint A4 (PDF)</a></p>
 </div>
 
 <!-- Panel content, written once and placed in every view below -->
-<template id="t-door-l"><div class="panel w50 door l"><img class="heart" src="assets/hjerte.webp" alt=""><p class="ini">S <i>+</i> C</p></div></template>
-<template id="t-door-r"><div class="panel w50 door r"><img class="heart" src="assets/hjerte.webp" alt=""><p class="ini">S <i>+</i> C</p></div></template>
-<template id="t-back"><div class="panel w100 back"><div><div class="qrbig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" width="100%" height="100%" aria-label="QR-kode til svar"><path class="qrline" stroke="#641b33" d="M0 0.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m4 0h7m-29 1h1m5 0h1m1 0h5m3 0h5m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m4 0h2m5 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h3m2 0h2m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h1m1 0h2m1 0h2m2 0h1m-20 1h1m2 0h6m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m-29 1h1m1 0h1m2 0h1m1 0h3m1 0h1m3 0h1m1 0h3m3 0h2m1 0h2m-26 1h2m1 0h2m1 0h1m1 0h1m1 0h5m3 0h2m1 0h1m2 0h1m-26 1h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h3m1 0h2m2 0h1m-29 1h2m4 0h3m1 0h1m5 0h1m1 0h2m2 0h2m4 0h1m-28 1h1m3 0h1m1 0h1m3 0h3m1 0h4m3 0h7m-29 1h1m1 0h1m1 0h4m1 0h1m1 0h1m2 0h4m1 0h2m2 0h2m1 0h1m1 0h1m-29 1h4m1 0h1m1 0h3m1 0h1m2 0h1m3 0h3m2 0h2m1 0h1m1 0h1m-27 1h2m1 0h2m2 0h2m1 0h2m1 0h1m7 0h1m1 0h1m-26 1h1m2 0h2m2 0h2m1 0h2m3 0h1m2 0h3m3 0h1m1 0h2m-28 1h3m3 0h1m1 0h1m1 0h1m1 0h6m1 0h1m1 0h5m2 0h1m-29 1h2m1 0h1m4 0h4m1 0h1m2 0h1m2 0h8m-27 1h2m1 0h2m1 0h1m4 0h1m2 0h4m2 0h8m-20 1h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m3 0h2m-26 1h7m1 0h1m3 0h6m1 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h2m1 0h1m5 0h1m1 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m4 0h4m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h4m2 0h6m1 0h1m1 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m6 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m3 0h2m3 0h1m3 0h1m3 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m3 0h1m1 0h3m2 0h3m1 0h3"/></svg></div><p class="hand">Svar her</p><p class="su2">S.U. d. 6.1.27</p><p class="url">stefanchristensen.me/wedding</p></div></div></template>
+<template id="t-door-l"><div class="panel w50 door l"><img class="heart" src="assets/hjerte.webp" alt=""></div></template>
+<template id="t-door-r"><div class="panel w50 door r"><img class="heart" src="assets/hjerte.webp" alt=""><p class="sig">S+C</p></div></template>
+<template id="t-back"><div class="panel w100 back bx"><div class="col"><p class="lbl what">Bryllupsfest · 6. marts 2027</p><span class="rule"></span><p class="lbl">Svar</p><div class="qrbig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" width="100%" height="100%" aria-label="QR-kode til svar"><path class="qrline" stroke="#641b33" d="M0 0.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m4 0h7m-29 1h1m5 0h1m1 0h5m3 0h5m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m4 0h2m5 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h3m2 0h2m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h1m1 0h2m1 0h2m2 0h1m-20 1h1m2 0h6m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m-29 1h1m1 0h1m2 0h1m1 0h3m1 0h1m3 0h1m1 0h3m3 0h2m1 0h2m-26 1h2m1 0h2m1 0h1m1 0h1m1 0h5m3 0h2m1 0h1m2 0h1m-26 1h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h3m1 0h2m2 0h1m-29 1h2m4 0h3m1 0h1m5 0h1m1 0h2m2 0h2m4 0h1m-28 1h1m3 0h1m1 0h1m3 0h3m1 0h4m3 0h7m-29 1h1m1 0h1m1 0h4m1 0h1m1 0h1m2 0h4m1 0h2m2 0h2m1 0h1m1 0h1m-29 1h4m1 0h1m1 0h3m1 0h1m2 0h1m3 0h3m2 0h2m1 0h1m1 0h1m-27 1h2m1 0h2m2 0h2m1 0h2m1 0h1m7 0h1m1 0h1m-26 1h1m2 0h2m2 0h2m1 0h2m3 0h1m2 0h3m3 0h1m1 0h2m-28 1h3m3 0h1m1 0h1m1 0h1m1 0h6m1 0h1m1 0h5m2 0h1m-29 1h2m1 0h1m4 0h4m1 0h1m2 0h1m2 0h8m-27 1h2m1 0h2m1 0h1m4 0h1m2 0h4m2 0h8m-20 1h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m3 0h2m-26 1h7m1 0h1m3 0h6m1 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h2m1 0h1m5 0h1m1 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m4 0h4m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h4m2 0h6m1 0h1m1 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m6 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m3 0h2m3 0h1m3 0h1m3 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m3 0h1m1 0h3m2 0h3m1 0h3"/></svg></div><p class="by">senest 6. januar 2027</p></div></div></template>
 <template id="t-in-l"><div class="panel w50 in info">
   <div class="blk"><p class="ey">Adresse</p><strong>Pakhus 11</strong><p class="t">Dampfærgevej 2<br>2100 København Ø</p></div>
   <hr>
-  <div class="blk"><p class="ey">Toastmaster</p><strong>Jonas Larsen</strong><p class="mail">jonaslarsen22@gmail.com</p><p class="t2">Vil du holde tale eller lave et indslag? Se hjemmesiden.</p></div>
+  <div class="blk"><p class="ey">Toastmaster</p><strong>Jonas Larsen</strong><p class="t">Vil du holde tale eller lave et indslag? Scan QR-koden på bagsiden.</p></div>
 </div></template>
 <template id="t-in-c"><div class="panel w100 in letter">
   <p class="greet2">Kære <span class="blank">familie &amp; venner</span></p>
   <p class="lead">Med (kun) 7 års forsinkelse<br>inviteres I til</p>
   <h3>Bryllupsfest</h3>
   <p class="when">i Pakhus 11 · lørdag d. 6. marts 2027 · kl. 15.00</p>
-  <p class="body">Vi glæder os helt vildt til at fejre kærligheden, 7&nbsp;dejlige år, og de mange flere, der kommer – sammen med jer.</p>
+  <p class="body">Vi glæder os helt vildt til at fejre kærligheden, 7&nbsp;dejlige år, og de mange flere, der kommer – sammen med jer!</p>
   <p class="sign2"><small>Kærlig hilsen</small><span class="nm">Stefan &amp; Cecilie</span></p>
 </div></template>
 <template id="t-in-r"><div class="panel w50 in prog2"><ol class="tl"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 20.4h16.8"/><path d="M7 20.4V3.6h10v16.8"/><path d="M7 3.6l5.6 1.8v13.4L7 20.4z"/><path d="M10.9 12.3v.01"/></svg><span><b>kl. 15.00</b>Ankomst</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2s-7.6-4.6-7.6-10.2A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.6 10c0 5.6-7.6 10.2-7.6 10.2z"/></svg><span>Ceremoni</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.4 3.2h5l-.35 5.7a2.15 2.15 0 0 1-4.3 0z"/><path d="M7.9 11.1v8.4M5.5 19.5h4.8"/><path d="M7.3 5.7v.01M8.5 7.6v.01"/><path d="M13.2 15.4h8a4 4 0 0 1-8 0z"/><path d="M15.2 13.3v.01M17.2 12.4v.01M19.2 13.3v.01"/></svg><span>Sødt, salt &amp; bobler</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6A1.6 1.6 0 0 1 4.8 7h2.7l1.6-2.2h5.8L16.5 7h2.7a1.6 1.6 0 0 1 1.6 1.6v9.2a1.6 1.6 0 0 1-1.6 1.6H4.8a1.6 1.6 0 0 1-1.6-1.6z"/><circle cx="12" cy="13.1" r="3.6"/><path d="M17.7 9.9v.01"/></svg><span>Fællesfoto</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.2v4.3a1.6 1.6 0 0 0 3.2 0V4.2M4.6 4.2v15.6"/><circle cx="12.3" cy="12" r="5"/><circle cx="12.3" cy="12" r="2.5"/><path d="M20.8 19.8V4.2c-1.7 1.4-2.3 5.2-2.3 7.8h2.3"/></svg><span>Middag</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.2v3.6"/><circle cx="10" cy="12.9" r="6.1"/><path d="M3.9 12.9h12.2M4.9 9.7h10.2M4.9 16.1h10.2"/><ellipse cx="10" cy="12.9" rx="2.8" ry="6.1"/><path d="M20.6 8.2V3.2l1.6.6"/><circle cx="19.6" cy="8.3" r="1" fill="currentColor"/></svg><span>Fest &amp; dans!</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 10.2h14.8a1.8 1.8 0 0 1 0 3.6H4.6a1.8 1.8 0 0 1 0-3.6z"/><path d="M4.4 13.8c.3 2.3 2 3.8 4.3 3.8h6.6c2.3 0 4-1.5 4.3-3.8"/><path d="M7 12c.9-.8 1.8.8 2.7 0s1.8.8 2.6 0 1.8.8 2.7 0"/></svg><span>Natmad</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><span><b>02.00</b>Godnat</span></li></ol></div></template>
@@ -238,7 +261,7 @@ footer{max-width:1180px;margin:40px auto 0;padding:24px var(--gutter) calc(48px 
 <section>
   <p class="eyebrow">02 / INDERSIDEN</p>
   <h2>Foldet helt ud.</h2>
-  <p>Adresse, toastmaster og svarfrist på venstre låge, selve invitationen i midten og aftenens forløb på højre låge.</p>
+  <p>Adresse og toastmaster på venstre låge, selve invitationen i midten og aftenens forløb på højre låge.</p>
   <div class="scene">
     <div class="scroll"><div class="sheet-wrap card">
       <div class="sheet"><div data-t="t-in-l"></div><div data-t="t-in-c"></div><div data-t="t-in-r"></div></div>
@@ -266,7 +289,7 @@ footer{max-width:1180px;margin:40px auto 0;padding:24px var(--gutter) calc(48px 
   <h2>Det, trykkeriet skal vide.</h2>
   <div class="specs">
     <div><p class="dims">148 × 148 mm</p><h3>Format</h3><p>A5 kvadrat: lukket 148 × 148 mm, åben 296 × 148 mm. Det er et standardformat for kvadratiske foldere. En prøve kan printes derhjemme på A4 på tværs i 100 %, men så er der kun 1 mm margen, så brug hellere A3 eller en kopishop.</p></div>
-    <div><p class="dims">2 rillelinjer</p><h3>Fals</h3><ul><li>Rilles 74 mm fra hver kant, foldes ind mod midten</li><li>Lågerne gøres cirka 1 mm kortere, så de ikke støder sammen</li><li>Ingen tekst hen over midten; hjertet tåler en lille forskydning</li></ul></div>
+    <div><p class="dims">2 rillelinjer</p><h3>Fals</h3><ul><li>Rilles 74 mm fra hver kant, foldes ind mod midten</li><li>Lågerne gøres cirka 1 mm kortere, så de ikke støder sammen</li><li>Ingen tekst hen over midten; kun hjertet går over, og det tåler en lille forskydning</li></ul></div>
     <div><p class="dims">300 g</p><h3>Papir og kuvert</h3><p>Varmt, ubestrøget papir i creme, cirka 300 g, trykt på begge sider. Kvadratisk kuvert 155 × 155 mm. Tjek portoen for kvadratiske breve, før I vælger.</p></div>
   </div>
 </section>
