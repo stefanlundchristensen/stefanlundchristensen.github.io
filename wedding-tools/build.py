@@ -32,9 +32,9 @@ def page(theme,num,name,prefix):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{prefix}assets/embrace.svg" type="image/svg+xml">
 {fonts}
-<link rel="stylesheet" href="{prefix}assets/site.css?v=20261118a">
-<script defer src="{prefix}assets/config.js?v=20261118a"></script>
-<script defer src="{prefix}assets/site.js?v=20261118a"></script>
+<link rel="stylesheet" href="{prefix}assets/site.css?v=20261130a">
+<script defer src="{prefix}assets/config.js?v=20261130a"></script>
+<script defer src="{prefix}assets/site.js?v=20261130a"></script>
 </head>
 <body>
 <a class="skip" href="#praktisk">Gå til praktisk information</a>
@@ -50,12 +50,12 @@ def page(theme,num,name,prefix):
 <div class="hero-copy">
 <p class="hand">Kære alle jer, vi holder af.</p>
 <h1>Bryllups<br><em>fest!</em></h1>
-<p class="intro">Vi har inviteret dig og en masse andre dejlige mennesker – alle vores yndlingsmennesker – til bryllupsfest. Vi blev gift for syv år siden, så vi tænker, at det må være tid nok.</p>
+<p class="intro">Efter 7 år tænker vi, det er på tide at holde fest. Så vi har inviteret dig og en masse dejlige mennesker, ja, alle vores yndlingsmennesker.</p>
 <a class="button" href="#svar" data-before>Vi håber, du kommer <span aria-hidden="true">→</span></a>
 </div>
 <figure class="art heart-art">
 <div class="heart-wrap"><img src="{prefix}assets/hjerte-stor.webp" width="900" height="936" fetchpriority="high" alt="Et rødt hjerte malet i akvarel, holdt af en lyseblå og en lilla hånd."><span aria-hidden="true">S <i>+</i> C</span></div>
-<figcaption><span class="hand">Lige fra hjertet.</span><b>6.3.27</b></figcaption>
+<figcaption><b>6.3.27</b></figcaption>
 </figure>
 </div>
 <div class="hero-bottom"><span>INVITATIONEN FORTSÆTTER HER</span><a href="#dagen">Alle de små detaljer ↓</a></div>

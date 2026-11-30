@@ -71,7 +71,7 @@ nav a:last-child:active{transform:scale(.97);background:var(--ink);color:var(--p
 .heart-wrap span{position:absolute;left:0;right:0;top:31cqw;text-align:center;font:38cqw/1 var(--hand);color:#2a0d16;white-space:nowrap;pointer-events:none}
 .heart-wrap i{font-style:normal;font-size:.45em;vertical-align:.2em}
 .intro{max-width:34ch}
-.art figcaption{display:flex;justify-content:space-between;align-items:center;margin:4px 8% 0}
+.art figcaption{display:flex;justify-content:flex-end;align-items:center;margin:4px 8% 0}
 .art figcaption .hand{margin:0}
 .art figcaption>b{font:34px var(--hand);transform:rotate(8deg);background:var(--blue);padding:6px 18px}
 .hero-bottom{border-top:1px solid var(--rule);padding:8px 0;margin-top:16px}
