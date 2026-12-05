@@ -51,6 +51,8 @@ nav a:last-child:active{transform:scale(.97);background:var(--ink);color:var(--p
 .hero{padding-top:22px}
 .edition,.hero-bottom,.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:600}
 .edition,.hero-bottom{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.cal-link{display:inline-flex;align-items:center;min-height:44px;margin-right:auto;border:1px solid var(--ink);padding:0 16px;font-size:15px;font-weight:500;letter-spacing:0;transition:transform .12s var(--ease),background .15s,color .15s}
+.cal-link:active{transform:scale(.97);background:var(--ink);color:var(--paper)}
 .hero-grid{display:grid;grid-template-columns:.85fr 1.25fr;align-items:center;gap:8px}
 .hero-copy{position:relative;z-index:1;padding:44px 0}
 .hand{font:30px/1.2 var(--hand)}
@@ -231,7 +233,7 @@ footer>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-
   a:hover{text-decoration:underline}
   nav a:last-child:hover{background:var(--ink);color:var(--paper);text-decoration:none}
   .button:hover{background:var(--red);border-color:var(--red);text-decoration:none}
-  .date-card button:hover,.mail-link:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+  .date-card button:hover,.mail-link:hover,.cal-link:hover{background:var(--ink);color:var(--paper);text-decoration:none}
   .attendance label:hover:not(:has(input:disabled)){border-color:var(--ink)}
   summary:hover{color:var(--red)}
   .direction-card:hover{transform:translateY(-5px);text-decoration:none}
@@ -279,7 +281,9 @@ footer>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-
   nav a:last-child{margin:0;padding:0 16px;font-size:15px}
   .hero{padding-top:16px}
   .edition{font-size:11px;letter-spacing:.12em}
-  .edition span:first-child,.hero-bottom span{display:none}
+  .edition span:last-child,.hero-bottom span{display:none}
+  .edition{flex-wrap:wrap;row-gap:10px}
+  .edition>*{white-space:nowrap}
   .hero-grid,[data-theme=gazette] .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:4px}
   .hero-copy{padding:26px 0 14px}
   h1,[data-theme=letter] h1,[data-theme=gazette] h1{font-size:clamp(60px,20vw,92px)}
@@ -329,7 +333,7 @@ footer>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-
   .ticker-track{margin-inline:auto}
   *,*::before,*::after{transition-duration:.01ms!important}
 }
-@media print{header{position:static}header nav,.review-link,.button,.ticker,#toast,#calendar{display:none}.section{break-inside:avoid}.reply{background:#fff;color:#641b33}.form-paper{box-shadow:none}body{background:#fff}}
+@media print{header{position:static}header nav,.review-link,.button,.ticker,#toast,#calendar,.cal-link{display:none}.section{break-inside:avoid}.reply{background:#fff;color:#641b33}.form-paper{box-shadow:none}body{background:#fff}}
 
 /* Programme: same timeline and icons as the printed invitation (2026-11-17) */
 .tl{list-style:none;padding:0;margin:30px 0 0;max-width:520px;position:relative}
