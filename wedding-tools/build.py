@@ -50,7 +50,7 @@ def page(theme,num,name,prefix):
 <main id="top">
 
 <section class="hero">
-<div class="edition"><span>LØRDAG · 06.03.2027 · KL. 15</span><span>EN DAG MED ALLE VORES MENNESKER</span></div>
+<div class="edition"><span>LØRDAG · 06.03.2027 · KL. 15</span><a class="cal-link" href="{prefix}assets/bryllupsfest.ics">Tilføj til kalender</a><span>EN DAG MED ALLE VORES MENNESKER</span></div>
 <div class="hero-grid">
 <div class="hero-copy">
 <p class="hand">Kære alle jer, vi holder af.</p>
