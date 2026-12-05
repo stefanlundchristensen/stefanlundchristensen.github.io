@@ -23,6 +23,12 @@ A separate project site in a repository called `Bryllup` normally uses `/Bryllup
 
 The included `.github/workflows/wedding-pages.yml` is a **manual preview deployment for this repository**. Set Settings → Pages → Source to GitHub Actions, then run the workflow. It uploads only `wedding-site/wedding`, so that repository's Pages root opens the wedding page and `/variations.html` opens the gallery. This workflow is not intended to replace the personal website's deployment. It does not run automatically on push.
 
+## Wish list
+
+The wishes live in `public/wedding/wishes.yaml`. To add one, copy the example block in that file, remove the `#` signs and fill in `title` (and optionally `note` and an `https` `link`). When someone has reserved a wish, set `reserved: true`: it turns grey, gets a "Reserveret" tag and loses its link. Commit the file (the GitHub web editor is enough); the page reads it when it loads, so no build step is needed. Until the file has at least one wish, the page keeps "Ønskelisten kommer her."
+
+Guests cannot reserve on the page itself: GitHub Pages is static. The page asks them to tell Stefan, who then sets the flag.
+
 ## Enable real RSVPs (Google Sheet + mail)
 
 GitHub Pages hosts static files; it does not receive form submissions. The form posts to a small Google Apps Script (`wedding-tools/rsvp-apps-script.gs`) that adds a row to a Google Sheet and sends a notification mail. It stays closed until the steps below are done.
@@ -42,7 +48,7 @@ The `noindex` directive discourages search indexing; it is not access control. G
 
 ## Verification
 
-Run `python3 wedding-tools/check.py`, `node wedding-tools/check-form.cjs` and `node --check public/wedding/assets/site.js`.
+Run `python3 wedding-tools/check.py`, `node wedding-tools/check-form.cjs`, `node wedding-tools/check-wishes.cjs` and `node --check public/wedding/assets/site.js`.
 Browser verification and live deployment are outstanding: the current execution environment blocks local server sockets and cannot resolve the GitHub API/source host. No live deployment or real RSVP submission is claimed.
 
 References: https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages · https://developers.google.com/apps-script/guides/web
