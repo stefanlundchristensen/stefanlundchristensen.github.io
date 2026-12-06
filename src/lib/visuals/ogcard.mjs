@@ -1,11 +1,3 @@
-/**
- * OG card composition — the original generate-og.mjs layout with a full-bleed
- * right third carved out for the mark, and the title measure narrowed to suit.
- *
- * Kept free of resvg and DOM specifics so the same function serves the PNG
- * script and any browser preview.
- */
-
 import { escapeXml } from './format.mjs';
 
 const DISPLAY = 'Inter Variable, Inter, sans-serif';
@@ -13,11 +5,6 @@ const BODY = 'Inter Variable, Inter, -apple-system, sans-serif';
 
 export const OG_W = 1200;
 export const OG_H = 630;
-
-/** Give an already-rendered mark an origin so it can nest inside another SVG. */
-export function embed(markSvg, x, y) {
-  return markSvg.replace('<svg ', `<svg x="${x}" y="${y}" `);
-}
 
 export function wrapTitle(title, maxChars) {
   const words = title.split(' ');
@@ -38,11 +25,8 @@ export function wrapTitle(title, maxChars) {
 /**
  * @param {{title: string, category?: string}} spec
  * @param {import('./palette.mjs').Palette} P
- * @param {{mark?: (w: number, h: number) => string}} opts
- *   `mark` receives the region size and returns an SVG string.
  */
-export function composeOgCard(spec, P, opts = {}) {
-  // Title steps down as it lengthens, against the 620px measure the mark leaves.
+export function composeOgCard(spec, P) {
   const steps = [
     { max: 40, size: 60, chars: 30 },
     { max: 80, size: 50, chars: 37 },
@@ -54,11 +38,6 @@ export function composeOgCard(spec, P, opts = {}) {
   const titleStartY = 250;
 
   const parts = [`<rect width="${OG_W}" height="${OG_H}" fill="${P.bg}"/>`];
-
-  if (opts.mark) {
-    parts.push(embed(opts.mark(440, OG_H), 760, 0));
-    parts.push(`<line x1="760" y1="0" x2="760" y2="${OG_H}" stroke="${P.ink(0.12)}" stroke-width="1"/>`);
-  }
 
   if (spec.category) {
     parts.push(

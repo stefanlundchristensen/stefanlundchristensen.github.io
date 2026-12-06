@@ -88,9 +88,6 @@ renderPng(defaultSvg, path.join(root, 'public/og-default.png'));
 // Per-post cards
 // ---------------------------------------------------------------------------
 
-// The card layout and the mark both come from src/lib/visuals, so the PNGs
-// stay in step with what the site renders. resvg cannot resolve CSS custom
-// properties, so this path passes the explicit LIGHT palette.
 function postSvg({ title, category }) {
   return composeOgCard({ title, category }, LIGHT);
 }
