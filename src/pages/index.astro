@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { getCollection } from 'astro:content';
-const posts = (await getCollection('posts')).filter(p => !p.data.draft);
+import { getPublishedPosts } from '../lib/publishedPosts';
+const posts = await getPublishedPosts();
 const picks = ['unglamorous-core-of-payments', 'approximations-underrated-in-business', 'physicist-path-to-fintech-leadership', 'org-design-no-clean-answer'];
 const essays = picks.flatMap(id => { const post = posts.find(p => p.id === id); return post ? [post] : []; });
 ---
