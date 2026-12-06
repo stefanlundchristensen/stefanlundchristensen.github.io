@@ -14,8 +14,9 @@
     "check:contact": "node scripts/check-contact.mjs",
     "check:components": "node scripts/check-components.mjs",
     "check:discovery": "node scripts/check-discovery.mjs",
+    "check:mark": "node scripts/check-post-mark.mjs",
     "check:site": "node scripts/check-site.mjs",
-    "validate": "npm run audit && npm run check && npm run check:published && npm run check:contact && npm run check:components && npm run check:discovery && npm run check:og && npm run build && npm run check:site",
+    "validate": "npm run audit && npm run check && npm run check:published && npm run check:contact && npm run check:components && npm run check:discovery && npm run check:mark && npm run check:og && npm run build && npm run check:site",
     "og": "node scripts/generate-og.mjs",
     "favicons": "node scripts/generate-favicons.mjs"
   },

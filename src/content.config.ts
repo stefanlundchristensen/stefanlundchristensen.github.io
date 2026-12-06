@@ -18,9 +18,6 @@ const posts = defineCollection({
       .min(1, 'Add description in frontmatter. Listings, RSS, and the meta description read it.'),
     linkedinPost: z.string().optional(),
     twitterPost: z.string().optional(),
-    // Marks are derived from the post's own structure, so there is nothing to
-    // configure — only to suppress, for a post the mark doesn't suit.
-    visual: z.enum(['auto', 'none']).default('auto'),
   }),
 });
 

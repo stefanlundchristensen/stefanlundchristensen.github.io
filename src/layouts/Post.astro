@@ -15,8 +15,6 @@ interface Props {
   categories?: string[];
   readingTime?: string;
   ogImage?: string;
-  /** Pre-rendered inline SVG mark. Absent when a post sets visual: none. */
-  mark?: string;
   morePosts?: Array<{ slug: string; title: string; description?: string; date: string }>;
 }
 
@@ -173,12 +171,6 @@ const formattedDate = date
     color: var(--ink-70);
     margin: 0 0 36px;
   }
-
-  /* Borderless and full measure: a frame here makes the mark read as an
-     inserted illustration rather than part of the page. */
-
-
-
 
   .post-meta {
     display: flex;
