@@ -2,6 +2,7 @@ import type { APIContext } from 'astro';
 import { STEFAN } from '../data/stefan';
 import { getPublishedPosts } from '../lib/publishedPosts';
 import { profileSection } from '../lib/llmsProfile';
+import { sitePages } from '../lib/sitePages';
 
 export async function GET(context: APIContext) {
   const siteUrl = context.site!.toString().replace(/\/$/, '');
@@ -25,11 +26,14 @@ export async function GET(context: APIContext) {
     '',
     '## Pages',
     '',
-    `- [About](${siteUrl}/about/): background, beliefs, and what's next`,
-    `- [Working with me](${siteUrl}/working-with-me/): communication, feedback, availability, and colleague reflections`,
-    `- [Experience](${siteUrl}/experience/): career history with dates and outcomes`,
-    `- [Now](${siteUrl}/now/): current focus`,
-    `- [Writing index](${siteUrl}/posts/)`,
+    sitePages()
+      .filter((page) => page.path !== '/')
+      .map((page) =>
+        page.blurb
+          ? `- [${page.title}](${siteUrl}${page.path}): ${page.blurb}`
+          : `- [${page.title}](${siteUrl}${page.path})`,
+      )
+      .join('\n'),
     '',
     '## Optional',
     '',

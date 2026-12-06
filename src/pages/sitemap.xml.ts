@@ -1,17 +1,13 @@
 import type { APIContext } from 'astro';
 import { getPublishedPosts } from '../lib/publishedPosts';
-
-// Replaces @astrojs/sitemap: the integration's serialize() never sees post
-// dates, and per-post <lastmod> is the point of having a sitemap at all.
-// Static pages get no lastmod rather than a fabricated build date.
-const STATIC_PAGES = ['/', '/about/', '/working-with-me/', '/experience/', '/now/', '/posts/'];
+import { sitePages } from '../lib/sitePages';
 
 export async function GET(context: APIContext) {
   const siteUrl = context.site!.toString().replace(/\/$/, '');
   const posts = await getPublishedPosts();
 
   const urls = [
-    ...STATIC_PAGES.map((path) => `  <url><loc>${siteUrl}${path}</loc></url>`),
+    ...sitePages().map((page) => `  <url><loc>${siteUrl}${page.path}</loc></url>`),
     ...posts.map((p) => {
       const lastmod = (p.data.updated ?? p.data.date).toISOString();
       return `  <url><loc>${siteUrl}/posts/${p.id}/</loc><lastmod>${lastmod}</lastmod></url>`;
