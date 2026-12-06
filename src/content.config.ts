@@ -11,7 +11,11 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
     categories: z.array(z.string()).default([]),
-    description: z.string().optional(),
+    description: z
+      .string({
+        error: 'Add description in frontmatter. Listings, RSS, and the meta description read it.',
+      })
+      .min(1, 'Add description in frontmatter. Listings, RSS, and the meta description read it.'),
     linkedinPost: z.string().optional(),
     twitterPost: z.string().optional(),
     // Marks are derived from the post's own structure, so there is nothing to
