@@ -1,4 +1,5 @@
 import type { APIContext } from 'astro';
+import { STEFAN } from '../data/stefan';
 import { getPublishedPosts } from '../lib/publishedPosts';
 import { profileSection } from '../lib/llmsProfile';
 
@@ -36,7 +37,7 @@ export async function GET(context: APIContext) {
     `- [RSS feed](${siteUrl}/rss.xml)`,
     `- [CV, PDF](${siteUrl}/files/stefan-christensen-cv.pdf)`,
     `- [CV, JSON](${siteUrl}/cv.json)`,
-    `- [LinkedIn](https://linkedin.com/in/stefanlchristensen)`,
+    `- [LinkedIn](https://${STEFAN.contact.linkedin})`,
     '',
   ].join('\n');
 
