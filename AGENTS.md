@@ -35,7 +35,7 @@ src/
   content/posts/     ← markdown blog posts (content collection)
   content.config.ts  ← collection schema
   data/stefan.ts     ← site-wide content data
-  components/        ← Rail, TagFilter (React islands)
+  components/        ← header, footer, theme toggle, reading progress
   layouts/           ← Base, Post, Page (Astro layouts)
   pages/             ← routes (index, posts/[slug], about, experience, now)
   styles/            ← tokens.css (design tokens), global.css (styles)
@@ -43,8 +43,8 @@ public/              ← CNAME, robots.txt, cv.json, files/
 ```
 
 ### Interactive Components (React Islands)
-- `RailClient.tsx` — collapsible rail with section tracking (client:load)
-- `TagFilter.tsx` — writing section tag filter chips (client:visible)
+- `ThemeToggle.tsx` — light and dark theme (`client:load` from the header)
+- `ReadingProgress.tsx` — reading progress on a post (`client:load`)
 
 ### Design Tokens
 Defined in `src/styles/tokens.css` as CSS custom properties:
