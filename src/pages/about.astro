@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import Schema from '../components/Schema.astro';
+import { STEFAN } from '../data/stefan';
 
 const siteUrl = Astro.site!.toString().replace(/\/$/, '');
 ---
@@ -35,5 +36,5 @@ const siteUrl = Astro.site!.toString().replace(/\/$/, '');
   <p>My father played Neil Young, Pink Floyd, and Bruce Springsteen. He would sit through a full side of vinyl without talking. That was part of how I learned to listen.</p>
   <p>These days I return to Sufjan Stevens, Bill Callahan, and Bonnie “Prince” Billy. I still go to shows. I’m trying to read more books and fewer newsletters. <a href="/posts/what-i-listen-to/">I wrote about the music here</a>.</p>
 
-  <p>You can find me on <a href="https://linkedin.com/in/stefanlchristensen">LinkedIn</a>, or follow the writing through <a href="/rss.xml">RSS</a>.</p>
+  <p>You can find me on <a href={`https://${STEFAN.contact.linkedin}`}>LinkedIn</a>, or follow the writing through <a href="/rss.xml">RSS</a>.</p>
 </Page>

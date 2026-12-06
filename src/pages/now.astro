@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import { STEFAN } from '../data/stefan';
 ---
 
 <Page title="Now" description="What Stefan Christensen is focused on right now.">
@@ -13,7 +14,7 @@ import Page from '../layouts/Page.astro';
 
   <h2>What's next</h2>
 
-  <p>After seven years building Pleo's platform and payments organisation, I'm starting to look at what comes after: executive product and engineering roles in fintechs and scale-ups facing the growth problems I know how to solve. If you're working on one of those, I'd like to hear about it — <a class="link" href="https://linkedin.com/in/stefanlchristensen" target="_blank" rel="noopener noreferrer">LinkedIn</a> is the fastest way to reach me.</p>
+  <p>After seven years building Pleo's platform and payments organisation, I'm starting to look at what comes after: executive product and engineering roles in fintechs and scale-ups facing the growth problems I know how to solve. If you're working on one of those, I'd like to hear about it — <a class="link" href={`https://${STEFAN.contact.linkedin}`} target="_blank" rel="noopener noreferrer">LinkedIn</a> is the fastest way to reach me.</p>
 
   <h2>Writing</h2>
 

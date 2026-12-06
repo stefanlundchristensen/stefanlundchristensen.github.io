@@ -11,7 +11,8 @@
     "check": "astro check",
     "check:og": "node scripts/generate-og.mjs --check",
     "check:published": "node scripts/check-published-posts.mjs",
-    "validate": "npm run audit && npm run check && npm run check:published && npm run check:og && npm run build",
+    "check:contact": "node scripts/check-contact.mjs",
+    "validate": "npm run audit && npm run check && npm run check:published && npm run check:contact && npm run check:og && npm run build",
     "og": "node scripts/generate-og.mjs",
     "favicons": "node scripts/generate-favicons.mjs"
   },
