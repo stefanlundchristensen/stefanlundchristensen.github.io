@@ -8,7 +8,7 @@ function mount(config,fetcher){
  const extras={hidden:true,querySelectorAll:()=>[count,diet]};
  const form={action:'',elements:{attendance:{value:''},guest_count:count},addEventListener:(type,cb)=>listeners[type]=cb,reportValidity:()=>true,querySelector:()=>submit,querySelectorAll:()=>[],classList:{add(){}},reset(){this.resetCalled=true;this.elements.attendance.value=''}};
  const fields={disabled:true};const notice={textContent:''};
- const nodes={'#rsvp-form':form,'#rsvp-fields':fields,'#form-result':status,'#form-notice':notice,'#deadline':{},'#attending-fields':extras,'#calendar':{addEventListener(){}},'#toast':{}};
+ const nodes={'#rsvp-form':form,'#rsvp-fields':fields,'#form-result':status,'#form-notice':notice,'#deadline':{},'#attending-fields':extras};
  let calls=0;
  const ctx={window:{WEDDING_CONFIG:config},document:{querySelector:s=>nodes[s]},fetch:async(...args)=>{calls++;return fetcher(...args)},FormData:class{},URLSearchParams:class{},AbortController,setTimeout,clearTimeout,location:{search:''}};
  vm.runInNewContext(source,ctx);
