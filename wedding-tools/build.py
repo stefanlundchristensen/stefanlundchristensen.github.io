@@ -1,6 +1,10 @@
+import hashlib
 from pathlib import Path
 from icons import PROGRAMME, svg  # shared with the printed invitation (Bryllup/print-suite/icons)
 root=Path(__file__).resolve().parent.parent/'public'/'wedding'
+
+def asset_version(filename):
+    return hashlib.sha256((root/'assets'/filename).read_bytes()).hexdigest()[:8]
 directions=[('supper','01','Supper Club','Et langt bord. Et stort hjerte.','Papircollage, bordeaux og den lange, levende middag.'),('letter','02','Love Letter','Et kærligt brev til jer.','Luftigt, håndskrevet og intimt. Som at folde invitationen ud.'),('gazette','05','Wedding Gazette','En ganske særlig lørdag.','Aviskolonner, små rubrikker og et festligt tillæg.')]
 theme_colors={'supper':'#f3eedf','letter':'#f7f1e7','gazette':'#eae2d1'}
 fonts='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">'
@@ -32,9 +36,9 @@ def page(theme,num,name,prefix):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{prefix}assets/embrace.svg" type="image/svg+xml">
 {fonts}
-<link rel="stylesheet" href="{prefix}assets/site.css?v=20261130a">
-<script defer src="{prefix}assets/config.js?v=20261130a"></script>
-<script defer src="{prefix}assets/site.js?v=20261130a"></script>
+<link rel="stylesheet" href="{prefix}assets/site.css?v={asset_version('site.css')}">
+<script defer src="{prefix}assets/config.js?v={asset_version('config.js')}"></script>
+<script defer src="{prefix}assets/site.js?v={asset_version('site.js')}"></script>
 </head>
 <body>
 <a class="skip" href="#praktisk">Gå til praktisk information</a>
