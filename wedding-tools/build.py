@@ -83,7 +83,7 @@ def page(theme,num,name,prefix):
 <p class="lead">Den 6. marts 2027 kl. 15 samler vi vores yndlingsmennesker på Pakhus 11.</p>
 <p>Her finder I alt det, der ikke kunne være på invitationen. Vi opdaterer siden, efterhånden som detaljerne falder på plads.</p>
 <p class="hand countdown" id="countdown" hidden></p>
-<div class="date-card"><span>LØRDAG</span><b>06.03.27</b><span>START</span><b>kl. 15:00</b><span>STED</span><b>Pakhus 11</b><button type="button" id="calendar">Gem datoen i kalenderen <span aria-hidden="true">↓</span></button></div>
+<div class="date-card"><span>LØRDAG</span><b>06.03.27</b><span>START</span><b>kl. 15:00</b><span>STED</span><b>Pakhus 11</b><a id="calendar" href="{prefix}assets/bryllupsfest.ics" download="S-og-C-bryllup.ics">Gem datoen i kalenderen <span aria-hidden="true">↓</span></a></div>
 <p class="small address">Dampfærgevej 2, 2100 København Ø · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pakhus+11%2C+Dampf%C3%A6rgevej+2%2C+2100+K%C3%B8benhavn+%C3%98" target="_blank" rel="noopener">Se på kort <svg class="ext" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></a></p>
 </div>
 </div>
@@ -179,7 +179,6 @@ def page(theme,num,name,prefix):
 
 </main>
 <footer><a class="logo" href="#top">S + C</a><p>6. marts 2027<br><span class="hand">Vi glæder os til at se jer.</span></p><a href="#top">Til toppen ↑</a></footer>
-<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
 """
