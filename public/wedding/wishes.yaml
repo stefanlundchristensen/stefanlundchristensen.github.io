@@ -1,0 +1,15 @@
+# Ønskelisten på stefanchristensen.me/wedding/
+#
+# Tilføj et ønske: kopiér en blok nedenfor, fjern # foran linjerne, og udfyld.
+# Når nogen har reserveret et ønske: sæt reserved: true, så bliver det gråt på siden.
+# Gem (commit) filen, så er den ude på siden, når GitHub Pages har bygget (et par minutter).
+#
+#   title:    navnet på ønsket (skal være der)
+#   note:     en kort forklaring, fx farve eller størrelse (valgfri)
+#   link:     https-link til hvor det kan købes (valgfri)
+#   reserved: true når det er reserveret, ellers false
+#
+# - title: Eksempel på et ønske
+#   note: Gerne i grøn
+#   link: https://eksempel.dk/produkt
+#   reserved: false
