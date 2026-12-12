@@ -174,20 +174,6 @@
       result.focus();
     }
   });
-  document.querySelector('#calendar').addEventListener('click', () => {
-    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SC Wedding//DA',
-      'BEGIN:VEVENT','UID:sc-wedding-20270306@stefanchristensen.me',
-      'DTSTAMP:20261113T000000Z','DTSTART:20270306T140000Z', // 15:00 Danish time
-      'DTEND:20270307T010000Z','SUMMARY:S + C — Bryllupsfest','LOCATION:Pakhus 11\\, Dampfærgevej 2\\, 2100 København Ø',
-      'DESCRIPTION:Vi begynder kl. 15:00. Festen slutter kl. 02:00.','END:VEVENT','END:VCALENDAR',''].join('\r\n');
-    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url; a.download = 'S-og-C-bryllup.ics'; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    const toast = document.querySelector('#toast');
-    toast.textContent = 'Kalenderfilen er klar \u2665\uFE0E';
-    setTimeout(() => { toast.textContent = ''; }, 5000);
-  });
 })();
 
 // #tale (from the programme, the RSVP thank-you or a shared link) opens the toastmaster answer.
