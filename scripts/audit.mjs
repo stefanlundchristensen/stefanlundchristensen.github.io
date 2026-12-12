@@ -6,6 +6,12 @@ const allow = {
   // picomatch ReDoS (build-time only; static output is unaffected). No patched
   // version exists yet (all <=4.0.7). Added 2026-11-17; drop when picomatch >4.0.7 ships.
   'GHSA-fc5q-39xc-vjpf': '2026-12-31',
+  // css-what selector injection and call-stack overflows. Patched in 8.1.0.
+  // Astro 7 still pulls svgo 4.1.0, which requires css-what ^7, and 7.0.0 is
+  // the last 7.x. Build-time only. Added 2026-12-12; drop when svgo accepts 8.1.0.
+  'GHSA-4x64-245j-54h4': '2027-01-31',
+  'GHSA-2xp8-p559-r942': '2027-01-31',
+  'GHSA-9j36-46c5-8qff': '2027-01-31',
 };
 
 let out;
