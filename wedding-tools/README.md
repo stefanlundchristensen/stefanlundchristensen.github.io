@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. No install, build dependencies, API keys or serv
 - `public/wedding/assets/config.js`: public RSVP settings.
 - `build.py`: generates the HTML from one shared template. Edit copy here and run `python3 wedding-tools/build.py` from repository root. CSS and JS are edited directly in `public/wedding/assets/`. The hero uses `banquet.webp` and `banquet-800.webp` (made with `cwebp` from `banquet.png`, which is no longer referenced by any page).
 
-All directions use the custom generated banquet illustration and preserve differently coloured hands at different heights. Date and initials come from the invitation. Confirmed: Pakhus 11, start 15:00, programme order, casual dress code, toastmaster Jonas Larsen. Also confirmed: Dampfærgevej 2, ends 02:00, RSVP deadline 6 January 2027, adults only except the very youngest, questions to Stefan by phone. Still open: the wish-list link (`wishlistUrl` in `config.js`) and the toastmaster's email (`toastmasterEmail` in `config.js`; the "Skriv til Jonas" button stays hidden until it is set).
+All directions use the custom generated banquet illustration and preserve differently coloured hands at different heights. Date and initials come from the invitation. Confirmed: Pakhus 11, start 15:00, programme order, casual dress code, toastmaster Jonas Larsen. Also confirmed: Dampfærgevej 2, ends 02:00, RSVP deadline 6 January 2027, adults only except the very youngest, questions to Stefan by phone. Still open: the wish-list link (`wishlistUrl` in `config.js`), the wish reservation script (`wishesEndpoint` in `config.js`) and the toastmaster's email (`toastmasterEmail` in `config.js`; the "Skriv til Jonas" button stays hidden until it is set).
 
 ## Local preview
 
@@ -25,9 +25,28 @@ The included `.github/workflows/wedding-pages.yml` is a **manual preview deploym
 
 ## Wish list
 
-The wishes live in `public/wedding/wishes.yaml`. To add one, copy the example block in that file, remove the `#` signs and fill in `title` (and optionally `note` and an `https` `link`). When someone has reserved a wish, set `reserved: true`: it turns grey, gets a "Reserveret" tag and loses its link. Commit the file (the GitHub web editor is enough); the page reads it when it loads, so no build step is needed. Until the file has at least one wish, the page keeps "Ønskelisten kommer her."
+The wishes live in `public/wedding/wishes.yaml`. To add one, copy the example block in that file, remove the `#` signs and fill in `title` (and optionally `note` and an `https` `link`). Setting `reserved: true` yourself marks a wish as taken for good: it turns grey, gets a "Reserveret" tag, loses its link, and guests cannot remove that mark. Commit the file (the GitHub web editor is enough); the page reads it when it loads, so no build step is needed. Until the file has at least one wish, the page keeps "Ønskelisten kommer her."
 
-Guests cannot reserve on the page itself: GitHub Pages is static. The page asks them to tell Stefan, who then sets the flag.
+The file ships with seven **placeholder** wishes (added 14 Dec 2026) so the list is not empty. Replace them with your own.
+
+### Guests reserve and unreserve themselves
+
+Each wish gets a "Reservér" button. A reserved wish turns grey and gets a "Fjern reservation" button, so a guest who clicked by mistake can undo it. It is a trust model: anyone can remove any reservation (they are asked to confirm first), and nothing about the guest is stored, so you cannot see who reserved what.
+
+GitHub Pages cannot store a click, so the reservations live in a second small Google Apps Script (`wedding-tools/wishes-apps-script.gs`), the same kind as the RSVP one. It keeps one tab, "Reserveret", with the title of each reserved wish and when it was reserved. A reservation is stored by the wish's **title**, so renaming a reserved wish in `wishes.yaml` drops its reservation. Deleting a row in the tab removes that reservation.
+
+Until the script is set up, or whenever it does not answer, the page still lists every wish from `wishes.yaml`, without buttons, and says the newest reservations cannot be shown right now.
+
+Setup (once, about ten minutes):
+
+1. Create a **new** Google Sheet (e.g. "S + C ønsker"). Use a new one rather than the RSVP Sheet, so the RSVP script is not touched.
+2. In the Sheet: Extensions → Apps Script. Replace the sample code with the contents of `wishes-apps-script.gs`. Save. Pick `setup` in the function menu and press Run once: it creates the "Reserveret" tab.
+3. Deploy → New deployment → type "Web app". Execute as: **Me**. Who has access: **Anyone**. Approve the permission Google asks for (edit this spreadsheet). The script sends no mail.
+4. Copy the web app URL (`https://script.google.com/macros/s/…/exec`). Opening it in a browser should show `{"ok":true,"service":"S + C ønsker","reserved":[]}`.
+5. Paste the URL into `public/wedding/assets/config.js` as `wishesEndpoint` and commit.
+6. On the page, reserve a wish, reload, open the page on your phone too, then remove the reservation again. Check the row appears and disappears in the "Reserveret" tab.
+
+After changing the script, use Deploy → Manage deployments → edit → Version: New version, which keeps the URL.
 
 ## Enable real RSVPs (Google Sheet + mail)
 
