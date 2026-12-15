@@ -153,14 +153,19 @@ details[open] summary span{transform:rotate(45deg)}
 details p{font-size:16px;margin:0 0 22px;max-width:46ch}
 details p+p{margin-top:-8px}
 .wishes{list-style:none;margin:-8px 0 22px;padding:0;max-width:46ch;font-size:16px}
-.wishes li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 0;border-top:1px solid var(--rule)}
+.wishes li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+.wish-text{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .wishes li:first-child{border-top:0}
 .wishes a{text-decoration:underline;text-underline-offset:3px}
 .wish-note{flex-basis:100%;font-size:14px;opacity:.75}
 .wish-tag{font:600 11px/1.7 var(--sans);letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:0 8px}
-.wishes .is-reserved{opacity:.45}
-.mail-link{display:inline-flex;align-items:center;gap:14px;min-height:48px;border:1px solid var(--ink);padding:10px 20px;font-size:15px;font-weight:500;transition:transform .12s var(--ease),background .15s,color .15s}
-.mail-link:active{transform:scale(.97);background:var(--ink);color:var(--paper)}
+.wishes .is-reserved .wish-text{opacity:.45}
+.wish-action,.mail-link{background:transparent;border:1px solid var(--ink);font-weight:500;transition:transform .12s var(--ease),background .15s,color .15s}
+.wish-action:active,.mail-link:active{transform:scale(.97);background:var(--ink);color:var(--paper)}
+.wish-action{flex:none;min-height:44px;padding:8px 16px;font-size:14px}
+.wish-action:disabled{opacity:.5}
+.wishes-status:empty{display:none}
+.mail-link{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:10px 20px;font-size:15px}
 
 /* Reply */
 .reply{width:auto;margin-bottom:0;background:var(--ink);color:var(--paper);padding:var(--gap) max(var(--gutter),calc((100% - 1080px)/2));border-top:10px solid var(--red)}
