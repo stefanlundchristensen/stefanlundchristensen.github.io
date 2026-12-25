@@ -92,17 +92,21 @@
     const button = list.querySelector(`button[data-index="${wishes.indexOf(wish)}"]`);
     if (button) button.textContent = TEXT.busy;
     status.textContent = '';
+    let message = TEXT.failed;
     try {
       // URL-encoded with no custom headers: a "simple" request, so no CORS preflight.
       const answer = await call({ method: 'POST', body: new URLSearchParams({ action, wish: wish.title }) });
-      status.textContent = answer.ok
+      message = answer.ok
         ? (action === 'reserve' ? TEXT.reserved : TEXT.unreserved)(wish.title)
         : answer.error === 'taken' ? TEXT.taken(wish.title) : TEXT.failed;
     } catch (error) {
-      status.textContent = TEXT.failed;
+      // message already says it failed
     } finally {
       busy = false;
       render();
+      // Answer next to the button that was pressed; below the list it can be off screen on a phone.
+      list.children[wishes.indexOf(wish)].append(status);
+      status.textContent = message;
     }
   }
 
