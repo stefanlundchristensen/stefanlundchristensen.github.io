@@ -1,7 +1,8 @@
 # Ønskelisten på stefanchristensen.me/wedding/
 #
 # Tilføj et ønske: kopiér en blok nedenfor, fjern # foran linjerne, og udfyld.
-# Når nogen har reserveret et ønske: sæt reserved: true, så bliver det gråt på siden.
+# Gæster reserverer selv på siden (se README). Vil du selv markere et ønske som reserveret,
+# så sæt reserved: true. Så bliver det gråt, og gæsterne kan ikke fjerne reservationen.
 # Gem (commit) filen, så er den ude på siden, når GitHub Pages har bygget (et par minutter).
 #
 #   title:    navnet på ønsket (skal være der)
@@ -13,3 +14,42 @@
 #   note: Gerne i grøn
 #   link: https://eksempel.dk/produkt
 #   reserved: false
+#
+# PLADSHOLDERE: ønskerne nedenfor er et forslag til at komme i gang (14. dec. 2026), ikke jeres
+# rigtige liste. Ret, slet eller erstat dem. Retter du titlen på et ønske, som en gæst har
+# reserveret, forsvinder reservationen, fordi den hænger på titlen.
+
+- title: Moccamaster kaffemaskine
+  note: One Switch, sort
+  link: https://www.elgiganten.dk/product/hjem-rengoring-kokkenudstyr/kaffe-te/kaffemaskine/moccamaster-one-switch-kaffemaskine-sort/789125
+  reserved: false
+
+- title: Stelton EM77 termokande
+  note: 1 liter, lysegrå
+  link: https://www.avxperten.dk/termokander/stelton-em77-termokande-1-liter-light-grey.asp
+  reserved: false
+
+- title: Le Creuset støbejernsgryde
+  note: Signature, rund, 24 cm
+  link: https://www.avxperten.dk/le-creuset-signature-gryde-rund-24cm-bla.asp
+  reserved: false
+
+- title: Royal Copenhagen Blå Riflet Mega
+  note: Gerne dybe tallerkener
+  link: https://www.magasin.dk/maerker/royal-copenhagen
+  reserved: false
+
+- title: Kähler Hammershøi vase
+  note: Hvid, 10,5 cm
+  link: https://www.finnishdesignshop.com/en-dk/product/hammershoi-vase-105-mm-white
+  reserved: false
+
+- title: Holmegaard Perfection hvidvinsglas
+  note: 6 stk., 32 cl
+  link: https://www.boozt.com/eu/en/holmegaard/perfection-white-wine-glass-32-cl-6-pcs-_29407533
+  reserved: false
+
+- title: Gavekort til Tivoli
+  note: Til en aften i haven sammen
+  link: https://tivoli.dk/en/billetter-og-tivolikort/gavekort
+  reserved: false
