@@ -1,9 +1,9 @@
 ---
 import Base from './Base.astro';
-import ReadingProgress from '../components/ReadingProgress.tsx';
 import SiteHeader from '../components/SiteHeader.astro';
 import Schema from '../components/Schema.astro';
 import { STEFAN } from '../data/stefan';
+import { topicLabel, type Topic } from '../lib/topics';
 
 interface Props {
   title: string;
@@ -16,21 +16,24 @@ interface Props {
   readingTime?: string;
   ogImage?: string;
   morePosts?: Array<{ slug: string; title: string; description?: string; date: string }>;
+  topic: Topic;
+  entry: number;
 }
 
 const s = STEFAN;
-const { title, description, date, updated, slug, tags, categories, readingTime, ogImage, morePosts } = Astro.props;
+const { title, description, date, updated, slug, tags, categories, readingTime, ogImage, morePosts, topic, entry } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const siteUrl = Astro.site!.toString().replace(/\/$/, '');
 
-const formattedDate = date
-  ? date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-  : undefined;
+const longDate = (value: Date) => value.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+// Personal essays keep a single quiet line instead of the notebook header.
+const personal = categories?.[0] === 'Personal';
 ---
 
 <Base
+  ink={topic}
   title={title}
   description={description}
   ogType="article"
@@ -80,42 +83,41 @@ const formattedDate = date
       href={`/posts/${slug}.md`}
     />
   )}
-  <ReadingProgress client:load />
   <div class="post-page">
     <SiteHeader />
 
-    <article class="post-article" id="main">
-      {categories?.[0] && (
-        <div class="lbl" style="margin-bottom: 18px; color: var(--accent);">
-          {categories[0]}
+    <main id="main">
+    <article class="post-article">
+      <header class:list={['post-head', { personal }]}>
+        {date && (personal ? (
+          <p class="post-line"><span class="post-topic">{topicLabel(topic)}</span> · {longDate(date)}{readingTime && ` · ${readingTime}`}</p>
+        ) : (
+          <dl class="post-meta">
+            <div><dt>Entry</dt><dd>{entry}</dd></div>
+            <div><dt>Topic</dt><dd class="post-topic">{topicLabel(topic)}</dd></div>
+            <div><dt>Written</dt><dd>{longDate(date)}</dd></div>
+            {updated && <div><dt>Last refined</dt><dd>{longDate(updated)}</dd></div>}
+            {readingTime && <div><dt>Length</dt><dd>{readingTime}</dd></div>}
+          </dl>
+        ))}
+        <div class="post-heading">
+          <h1 class="post-title">{title}</h1>
+          {description && <p class="post-dek">{description}</p>}
         </div>
-      )}
+      </header>
 
-      <h1 class="h-display post-title">{title}</h1>
-
-      {description && (
-        <p class="h-display post-dek">{description}</p>
-      )}
-
-
-
-      {formattedDate && (
-        <div class="post-meta">
-          <span>By {s.name}</span>
-          <span>{formattedDate}</span>
-          {readingTime && <span>{readingTime}</span>}
-        </div>
-      )}
-
+      <div class="post-column">
       <div class="post-body">
         <slot />
       </div>
 
-      <div class="author-note">Written by <a href="/about/">{s.name}</a>, in Copenhagen.<br /><a href="/posts/">More writing ↗</a></div>
+      <slot name="after" />
+
+      <div class="author-note">Written by <a href="/about/">{s.name}</a>, in Copenhagen.<br /><a href="/posts/">More writing →</a></div>
 
       {morePosts && morePosts.length > 0 && (
         <div class="post-more">
-          <div class="lbl" style="margin-bottom: 16px;">More writing</div>
+          <div style="margin-bottom:16px;font-size:16px;font-weight:500">More writing</div>
           <div style="display: grid; gap: 14px;">
             {morePosts.map((w) => (
               <a href={`/posts/${w.slug}/`} class="post-more-item">
@@ -125,7 +127,7 @@ const formattedDate = date
                     <div style="font-size: 14px; color: var(--ink-60);">{w.description}</div>
                   )}
                 </div>
-                <div style="font-size: 12px; color: var(--ink-50); white-space: nowrap;">
+                <div style="font-size: 14px; color: var(--ink-50); white-space: nowrap;">
                   {w.date}
                 </div>
               </a>
@@ -133,93 +135,41 @@ const formattedDate = date
           </div>
         </div>
       )}
+      </div>
     </article>
+    </main>
   </div>
 </Base>
 
 <style>
-  .author-note { border-top:1px solid var(--ink-15); padding-top:24px; margin-top:48px; font-size:12px; line-height:1.9; color:var(--ink-65); }
-  .post-page {
-    width: 100%;
+  .post-page { padding:40px 24px 0; }
+  .post-article { max-width:var(--shell-width); margin:0 auto; }
+  .post-head { display:grid; grid-template-columns:var(--margin-width) minmax(0,var(--reading-width)); justify-content:space-between; padding-bottom:36px; margin-bottom:40px; border-bottom:1px solid var(--ink-15); }
+  .post-meta { margin:0; padding-top:8px; font-size:14px; line-height:1.5; font-variant-numeric:tabular-nums; }
+  .post-meta div { margin-bottom:10px; }
+  .post-meta dt { color:var(--ink-55); font-size:13px; }
+  .post-meta dd { margin:0; }
+  .post-topic { color:var(--accent); }
+  .post-title { font-size:var(--page-title-size); font-weight:400; letter-spacing:-.045em; line-height:1.15; margin:0 0 20px; }
+  .post-dek { font-size:18px; line-height:1.6; color:var(--ink-70); margin:0; }
+  .post-column { max-width:var(--reading-width); margin-left:auto; }
 
-    background: var(--bg);
-    font-family: var(--font-body);
-    font-size: 18px;
-    line-height: 1.7;
-    padding: 68px 24px 64px;
+  .post-head.personal { display:block; max-width:var(--reading-width); margin-left:auto; border-bottom:0; padding-bottom:0; }
+  .post-line { font-size:14px; color:var(--ink-55); margin:0 0 14px; }
+
+  .author-note { border-top:1px solid var(--ink-15); padding-top:24px; margin-top:48px; font-size:14px; line-height:1.9; color:var(--ink-65); }
+  .post-more { margin-top:48px; }
+  .post-more-item { display:flex; justify-content:space-between; align-items:baseline; gap:24px; padding:12px 0; border-top:1px solid var(--ink-10); }
+
+  @media (max-width: 860px) {
+    .post-head { grid-template-columns:minmax(0,1fr); padding-bottom:28px; margin-bottom:32px; }
+    .post-heading { order:-1; }
+    .post-meta { display:flex; flex-wrap:wrap; gap:12px 20px; padding-top:24px; }
+    .post-meta div { margin:0; }
+    .post-column, .post-head.personal { margin-left:0; }
   }
-
-
-
-  .post-article {
-    max-width: var(--reading-width);
-    margin: 0 auto;
-  }
-
-  .post-title {
-    font-size: var(--page-title-size);
-    font-family: var(--font-body);
-    font-weight: 400;
-    letter-spacing: -.045em;
-    line-height: 1.2;
-    margin: 0 0 22px;
-  }
-
-  .post-dek {
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--ink-70);
-    margin: 0 0 36px;
-  }
-
-  .post-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    padding-bottom: 28px;
-    margin-bottom: 48px;
-    border-bottom: 1px solid var(--ink-15);
-    font-size: 13px;
-    color: var(--ink-60);
-  }
-
-
-
-
-
-  .post-more {
-    margin-top: 48px;
-  }
-
-  .post-more-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
-    padding: 12px 0;
-    border-top: 1px solid var(--ink-10);
-    text-decoration: none;
-    color: inherit;
-  }
-
   @media (max-width: 719px) {
-    .post-page {
-      padding: 32px 24px 48px;
-    }
-
-    .post-title {
-      font-size: var(--page-title-size);
-    }
-
-    .post-dek {
-      font-size: 18px;
-    }
-
-
-
-    .post-more-item {
-      flex-direction: column;
-      gap: 4px;
-    }
+    .post-page { padding-top:24px; }
+    .post-more-item { flex-direction:column; gap:4px; }
   }
 </style>

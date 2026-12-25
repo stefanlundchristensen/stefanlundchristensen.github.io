@@ -2,64 +2,154 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Record from '../components/Record.astro';
 import { getPublishedPosts } from '../lib/publishedPosts';
+import { readingMinutes } from '../lib/readingTime';
+import { topicLabel, topicOf } from '../lib/topics';
+import { C_SIDE, NOW_ON_THE_TURNTABLE, SLEEVES } from '../data/music';
 const posts = await getPublishedPosts();
 const picks = ['unglamorous-core-of-payments', 'approximations-underrated-in-business', 'physicist-path-to-fintech-leadership', 'org-design-no-clean-answer'];
-const essays = picks.flatMap(id => { const post = posts.find(p => p.id === id); return post ? [post] : []; });
+const essays = picks.flatMap(id => { const post = posts.find(p => p.id === id); return post ? [{ post, minutes: readingMinutes(post.body ?? '') }] : []; });
+const sides = [
+  { id: 'a', weights: essays.map(e => e.minutes) },
+  { id: 'b', weights: SLEEVES.map(() => 1) },
+  { id: 'c', weights: [1] },
+];
 ---
 <Base isHome description="Stefan Christensen. Physicist by training. Product and engineering at Pleo. Writing and music from Copenhagen.">
-  <div class="home-shell sleeve">
+  <noscript slot="head"><style>#panel-b{display:block!important}.side-tabs{display:none!important}</style></noscript>
+  <div class="home-shell" data-side="a">
     <SiteHeader home />
     <main id="main">
-      <section class="identity" aria-label="Introduction">
-        <h1>Stefan Christensen</h1>
-        <p>A physicist by training, and still by nature. I lead product and engineering at Pleo. A dad in Copenhagen who still goes to shows.</p>
-      </section>
+      <div class="hero">
+        <section class="identity" aria-label="Introduction">
+          <h1>Stefan Christensen</h1>
+          <p>A physicist by training, and still by nature. I lead product and engineering at Pleo. A dad in Copenhagen who still goes to shows.</p>
+        </section>
+        <button type="button" class="turn" aria-label="Turn the record over" title="Turn the record over"><Record sides={sides} /></button>
+      </div>
       <div class="side-tabs" role="tablist" aria-label="Choose a side">
-        <button id="tab-a" role="tab" aria-selected="true" aria-controls="panel-a" tabindex="0" data-side-tab="a"><span>A</span> Writing</button>
-        <button id="tab-b" role="tab" aria-selected="false" aria-controls="panel-b" tabindex="-1" data-side-tab="b"><span>B</span> Music</button>
+        <button id="tab-a" role="tab" aria-selected="true" aria-controls="panel-a" tabindex="0" data-side-tab="a"><span>Side A</span> Writing</button>
+        <button id="tab-b" role="tab" aria-selected="false" aria-controls="panel-b" tabindex="-1" data-side-tab="b"><span>Side B</span> Music</button>
+        <button id="tab-c" role="tab" aria-selected="false" aria-controls="panel-c" tabindex="-1" data-side-tab="c" hidden><span>Side C</span> Live</button>
       </div>
       <section id="panel-a" role="tabpanel" aria-labelledby="tab-a" tabindex="0" class="side-panel">
-        <ul class="essays">{essays.map(post => <li><a href={`/posts/${post.id}/`}>{post.data.title}</a></li>)}</ul>
+        <ol class="tracks">{essays.map(({ post, minutes }, i) => (
+          <li data-topic={topicOf(post)}>
+            <a href={`/posts/${post.id}/`}>
+              <span class="track-no" aria-hidden="true">A{i + 1}</span>
+              <span class="track-title">{post.data.title}</span>
+              <span class="track-meta"><span class="track-topic">{topicLabel(topicOf(post))}</span> <span>{minutes} min</span></span>
+            </a>
+          </li>
+        ))}</ol>
         <a class="more" href="/posts/">All writing →</a>
-        <a class="working" href="/working-with-me/"><h2>Working with me <span aria-hidden="true">→</span></h2><p>Ideas, feedback, and what to expect.</p></a>
+        <div class="doors">
+          <a class="working" href="/working-with-me/"><h2>Working with me <span aria-hidden="true">→</span></h2><p>Ideas, feedback, and what to expect.</p></a>
+          <a class="working" href="/experience/"><h2>Experience <span aria-hidden="true">→</span></h2><p>Career history with dates and outcomes.</p></a>
+        </div>
       </section>
-      <section id="panel-b" role="tabpanel" aria-labelledby="tab-b" tabindex="0" class="side-panel music" hidden>
-        <p>My father played records the way other people read. That was part of how I learned to listen.</p>
-        <dl>
-          <div><dt>Growing up</dt><dd>Neil Young · Pink Floyd · Bruce Springsteen</dd></div>
-          <div><dt>Finding my own way</dt><dd>The National · The Walkmen</dd></div>
-          <div><dt>Coming back to</dt><dd>Sufjan Stevens · Bill Callahan · Bonnie “Prince” Billy</dd></div>
-        </dl>
+      <section id="panel-b" role="tabpanel" aria-labelledby="tab-b" tabindex="0" class="side-panel" hidden>
+        <p class="lead">My father played records the way other people read. That was part of how I learned to listen.</p>
+        <p class="turntable"><span>Now on the turntable</span> {NOW_ON_THE_TURNTABLE}</p>
+        <fieldset class="sleeves">
+          <legend class="sr-only">Pull a record from its sleeve</legend>
+          {SLEEVES.map((sleeve, i) => (<>
+            <label class="sleeve">
+              <input type="radio" name="sleeve" class="sr-only" value={sleeve.id} checked={i === 0} />
+              <span class="cover" aria-hidden="true">
+                <span class="disc"></span>
+                <svg viewBox="0 0 100 100" class={`art art-${i + 1}`}>
+                  {i === 0 && <><circle cx="50" cy="50" r="34" class="solid" /><circle cx="50" cy="50" r="11" class="hole" /></>}
+                  {i === 1 && [34, 27, 20, 13, 6].map((r, n) => <circle cx={50 + n * 5} cy="50" r={r} class="line" />)}
+                  {i === 2 && <><circle cx="50" cy="50" r="34" class="line" /><circle cx="50" cy="50" r="5" class="solid" /></>}
+                </svg>
+              </span>
+              <span class="sleeve-text">
+                <span class="sleeve-title">{sleeve.title}</span>
+                {sleeve.artists.map(artist => <span class="artist">{artist}</span>)}
+              </span>
+            </label>
+            <p class="note">{sleeve.note}</p>
+          </>))}
+        </fieldset>
+        <a class="more" href="/posts/what-i-listen-to/">What I listen to →</a>
+      </section>
+      <section id="panel-c" role="tabpanel" aria-labelledby="tab-c" tabindex="0" class="side-panel" hidden>
+        <p class="lead">{C_SIDE}</p>
         <a class="more" href="/posts/what-i-listen-to/">What I listen to →</a>
       </section>
     </main>
-    <SiteFooter />
   </div>
+  <SiteFooter />
   <script>
-    const sleeve=document.querySelector<HTMLElement>('.sleeve');
-    const tabs=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-side-tab]'));
-    function chooseSide(side:string,focus=false,updateUrl=true){
-      const next=side==='b'?'b':'a';
-      if(sleeve)sleeve.dataset.side=next;
-      tabs.forEach(tab=>{const active=tab.dataset.sideTab===next;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;if(active&&focus)tab.focus();});
-      ['a','b'].forEach(id=>{const panel=document.getElementById('panel-'+id);if(panel)panel.hidden=id!==next;});
-      if(updateUrl)history.replaceState(null,'',next==='b'?'#side-b':location.pathname+location.search);
+    const shell = document.querySelector<HTMLElement>('.home-shell')!;
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-side-tab]'));
+    const order = ['a', 'b', 'c'];
+    const after = (side: string) => order[(order.indexOf(side) + 1) % order.length];
+    function chooseSide(next: string, focus = false, updateUrl = true) {
+      shell.dataset.side = next;
+      tabs.forEach(tab => {
+        const active = tab.dataset.sideTab === next;
+        // Side C is not on the label. It shows once someone has turned past B.
+        if (active) tab.hidden = false;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active && focus) tab.focus();
+      });
+      order.forEach(id => { document.getElementById(`panel-${id}`)!.hidden = id !== next; });
+      if (updateUrl) history.replaceState(null, '', next === 'b' ? '#side-b' : location.pathname + location.search);
     }
-    tabs.forEach(tab=>{tab.addEventListener('click',()=>chooseSide(tab.dataset.sideTab!));tab.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();chooseSide(e.key==='Home'?'a':e.key==='End'?'b':tab.dataset.sideTab==='a'?'b':'a',true);}});});
-    chooseSide(location.hash==='#side-b'?'b':'a',false,false);
-    window.addEventListener('hashchange',()=>{if(['','#side-a','#side-b'].includes(location.hash))chooseSide(location.hash==='#side-b'?'b':'a',false,false);});
+    tabs.forEach(tab => {
+      const side = tab.dataset.sideTab!;
+      tab.addEventListener('click', () => chooseSide(side));
+      tab.addEventListener('keydown', e => {
+        const target = { ArrowRight: after(side), ArrowLeft: side === 'c' ? 'b' : side === 'b' ? 'a' : 'b', Home: 'a', End: 'b' }[e.key];
+        if (!target) return;
+        e.preventDefault();
+        chooseSide(target, true);
+      });
+    });
+    document.querySelector('.turn')!.addEventListener('click', () => chooseSide(after(shell.dataset.side!)));
+    chooseSide(location.hash === '#side-b' ? 'b' : 'a', false, false);
+    window.addEventListener('hashchange', () => { if (['', '#side-a', '#side-b'].includes(location.hash)) chooseSide(location.hash === '#side-b' ? 'b' : 'a', false, false); });
   </script>
 </Base>
 <style>
-.home-shell{max-width:736px;margin:auto;padding:48px 28px 0}
-.identity{margin:72px 0 48px}h1{font:400 clamp(32px,5vw,48px)/1.15 var(--font-body);letter-spacing:-.045em;margin:0 0 24px}.identity p{max-width:570px;font-size:18px;line-height:1.75;color:var(--ink-65);margin:0}
-.side-tabs{display:flex;gap:32px;border-bottom:1px solid var(--ink-15)}.side-tabs button{border:0;border-bottom:2px solid transparent;background:none;color:var(--ink-65);font:400 15px/1.5 var(--font-body);padding:0 0 15px;cursor:pointer}.side-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}.side-tabs span{font-size:11px;color:var(--accent);margin-right:10px}.side-panel[hidden]{display:none}.side-panel{outline-offset:6px}
-.essays{list-style:none;padding:0;margin:12px 0 0}.essays li{border-bottom:1px solid var(--ink-10)}.essays a{display:block;padding:22px 0;font-size:21px;line-height:1.45;letter-spacing:-.025em}.essays a:hover,.working:hover h2{color:var(--accent)}.more{display:inline-block;margin-top:24px;font-size:14px;color:var(--accent)}
-.working{display:block;margin-top:44px;padding-top:28px;border-top:1px solid var(--ink-15)}.working h2{font-size:20px;font-weight:400;letter-spacing:-.025em;margin:0}.working h2 span{font-size:15px;color:var(--accent);margin-left:8px}.working p{font-size:14px;color:var(--ink-65);margin:8px 0 0}
-.music{padding-top:24px}.music>p{font-size:18px;line-height:1.75;margin:0 0 30px}.music dl{margin:0}.music dl>div{padding:16px 0;border-bottom:1px solid var(--ink-10)}.music dt{font-size:12px;color:var(--ink-65);margin-bottom:8px}.music dd{font-size:17px;line-height:1.7;margin:0}
-.home-shell :global(.global-footer){max-width:none;margin:48px 0 0}.home-shell :global(.site-name){font-size:12px}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-@media(max-width:580px){.home-shell{padding:28px 24px 0}.identity{margin:44px 0 36px}.identity p{font-size:17px}.essays a{font-size:19px;padding:20px 0}}
-@media print{#panel-a,#panel-b{display:block!important}.side-tabs{display:none}}
+.home-shell{max-width:calc(var(--shell-width) + 48px);margin:auto;padding:40px 24px 0}
+.hero{display:grid;grid-template-columns:1fr 264px;gap:56px;align-items:center;margin-bottom:56px}
+h1{font:400 clamp(34px,5.6vw,60px)/1.08 var(--font-body);letter-spacing:-.05em;margin:0 0 24px}.identity p{max-width:500px;font-size:19px;line-height:1.7;color:var(--ink-65);margin:0}
+.turn{border:0;padding:0;background:none;border-radius:50%;cursor:pointer;display:block;width:100%}
+.home-shell :global(.pressing){display:none}
+.home-shell[data-side=a] :global(.pressing-a),.home-shell[data-side=b] :global(.pressing-b),.home-shell[data-side=c] :global(.pressing-c){display:block}
+/* The music sides are pressed in the music ink, unless the reader has picked one. */
+:global(html:not([data-ink])) .home-shell:not([data-side=a]){--accent:var(--topic-music)}
+.side-tabs{display:flex;gap:32px;border-bottom:1px solid var(--ink-15)}.side-tabs button{border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--ink-65);font:400 17px/1.5 var(--font-body);padding:8px 0 14px;cursor:pointer}.side-tabs button[hidden]{display:none}.side-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}.side-tabs span{font-size:13px;color:var(--accent);margin-right:8px}
+.side-panel[hidden]{display:none}.side-panel{outline-offset:6px}
+.tracks{list-style:none;padding:0;margin:0}.tracks li{border-bottom:1px solid var(--ink-10)}
+.tracks a{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:baseline;padding:22px 0}
+.track-no{font-size:14px;color:var(--topic);font-variant-numeric:tabular-nums}.track-title{font-size:22px;line-height:1.4;letter-spacing:-.025em}.track-meta{display:flex;gap:18px;font-size:14px;color:var(--ink-55);font-variant-numeric:tabular-nums}
+.track-meta>:last-child{min-width:46px;text-align:right}.track-topic{color:var(--topic)}
+.tracks a:hover .track-title{color:var(--topic)}
+.more{display:inline-block;margin-top:20px;padding:8px 0;font-size:15px;color:var(--accent)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;margin-top:40px;padding-top:28px;border-top:1px solid var(--ink-15)}.working{display:block}.working h2{font-size:20px;font-weight:400;letter-spacing:-.025em;margin:0}.working h2 span{font-size:15px;color:var(--accent);margin-left:8px}.working p{font-size:15px;color:var(--ink-65);margin:8px 0 0}.working:hover h2{color:var(--accent)}
+.lead{font-size:20px;line-height:1.65;letter-spacing:-.012em;max-width:620px;margin:32px 0 28px}
+.turntable{margin:0 0 36px;font-size:15px;color:var(--ink-65)}.turntable span{color:var(--accent);margin-right:10px}
+.sleeves{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 64px}
+.sleeve{cursor:pointer;display:block;position:relative;grid-row:1}
+.cover{position:relative;display:block;aspect-ratio:1;margin-bottom:18px}
+.art{position:relative;display:block;width:100%;height:100%;background:var(--sleeve);border:1px solid var(--ink-15)}
+.solid{fill:var(--accent)}.hole{fill:var(--sleeve)}.line{fill:none;stroke:var(--accent);stroke-width:.8}
+.disc{position:absolute;inset:3%;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 2%,var(--accent) 2.6% 23%,var(--record) 23.6%);border:1px solid var(--record-edge);display:none}
+.sleeve:has(:checked) .disc{display:block;transform:translateX(18%)}
+.sleeve:has(:focus-visible){outline:2px solid var(--accent);outline-offset:8px}
+.sleeve-title{display:block;font-size:17px;letter-spacing:-.02em;margin-bottom:6px;text-decoration:underline var(--ink-20);text-underline-offset:6px}.sleeve:has(:checked) .sleeve-title{text-decoration-color:var(--accent)}.sleeve:hover .sleeve-title{color:var(--accent)}
+.artist{display:block;font-size:15px;line-height:1.65;color:var(--ink-65)}
+.note{display:none;grid-row:2;grid-column:1/-1;margin:0;max-width:620px;font-size:16px;line-height:1.7}.sleeve:has(:checked)+.note{display:block}
+@media(max-width:719px){.home-shell{padding-top:24px}.doors{grid-template-columns:1fr}
+.hero{grid-template-columns:1fr 72px;gap:20px 16px;margin-bottom:28px}.identity{display:contents}h1{font-size:30px;margin:0}.identity p{font-size:17px;grid-row:2;grid-column:1/-1}
+.tracks a{grid-template-columns:28px 1fr;gap:4px 12px;padding:16px 0}.track-meta{grid-column:2}.track-title{font-size:18px}
+.lead{font-size:18px}.turntable span{display:block;margin-bottom:4px}
+.sleeves{grid-template-columns:1fr;gap:20px}.note{grid-row:auto}.sleeve{grid-row:auto;display:grid;grid-template-columns:104px 1fr;gap:36px;align-items:center}.cover{margin:0}}
+@media print{#panel-a,#panel-b{display:block!important}.side-tabs,.turn{display:none}.note{display:block}}
 </style>

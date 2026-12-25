@@ -16,30 +16,29 @@ const { title, description, noindex } = Astro.props;
   <div class="page-wrap">
     <SiteHeader />
 
-    <article class="page-article" id="main">
+    <main class="page-article" id="main">
       <h1 class="h-display page-title">{title}</h1>
       <div class="page-body">
         <slot />
       </div>
-    </article>
+    </main>
   </div>
 </Base>
 
 <style>
   .page-wrap {
     width: 100%;
-
     background: var(--bg);
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.7;
-    padding: 68px 24px 64px;
+    padding: 40px 24px 0;
   }
 
 
 
   .page-article {
-    max-width: var(--reading-width);
+    max-width: var(--shell-width);
     margin: 0 auto;
   }
 
@@ -49,16 +48,16 @@ const { title, description, noindex } = Astro.props;
     font-weight: 400;
     letter-spacing: -.04em;
     line-height: 1.1;
-    margin: 0 0 36px;
+    margin: 0 0 36px calc(var(--shell-width) - var(--reading-width));
+  }
+
+  @media (max-width: 860px) {
+    .page-title { margin-left: 0; }
   }
 
   @media (max-width: 719px) {
     .page-wrap {
-      padding: 32px 24px 48px;
-    }
-
-    .page-title {
-      font-size: var(--page-title-size);
+      padding: 24px 24px 0;
     }
   }
 </style>

@@ -1,0 +1,13 @@
+---
+// A section with its heading in the notebook margin. Stacks on small screens.
+interface Props { title: string; meta?: string; id?: string }
+const { title, meta, id } = Astro.props;
+---
+<section class="entry" id={id}>
+  <div class="margin">
+    <slot name="mark" />
+    <h2>{title}</h2>
+    {meta && <p class="margin-meta">{meta}</p>}
+  </div>
+  <div class="entry-body"><slot /></div>
+</section>

@@ -1,8 +1,10 @@
 ---
 import { render } from 'astro:content';
 import Post from '../../layouts/Post.astro';
-import { getPublishedPosts } from '../../lib/publishedPosts';
+import PaymentWalk from '../../components/PaymentWalk.astro';
+import { entryNumbers, getPublishedPosts } from '../../lib/publishedPosts';
 import { readingTime } from '../../lib/readingTime';
+import { topicOf } from '../../lib/topics';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -12,7 +14,9 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
-const published = (await getPublishedPosts()).filter((p) => p.id !== post.id);
+const all = await getPublishedPosts();
+const published = all.filter((p) => p.id !== post.id);
+const hasWalk = post.id === 'unglamorous-core-of-payments';
 
 const morePosts = published.slice(0, 3).map((p) => ({
   slug: p.id,
@@ -34,6 +38,9 @@ const morePosts = published.slice(0, 3).map((p) => ({
   readingTime={readingTime(post.body ?? '')}
   ogImage={`/og/${post.id}.png`}
   morePosts={morePosts}
+  topic={topicOf(post)}
+  entry={entryNumbers(all).get(post.id)!}
 >
   <Content />
+  {hasWalk && <PaymentWalk slot="after" />}
 </Post>

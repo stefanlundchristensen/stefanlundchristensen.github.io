@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal professional website for Stefan Christensen, built with Astro and deployed to GitHub Pages. The design is "Copenhagen fog": soft white and blue-grey, a slate dark theme, and Inter typography. The homepage uses Side A (Work & ideas) and Side B (Music & life), with quiet record details. Interior pages share a 640px reading column and common header/footer.
+Personal professional website for Stefan Christensen, built with Astro and deployed to GitHub Pages. The design is "Copenhagen fog": soft white and blue-grey, a slate dark theme, and Inter typography. The homepage is a record: Side A (Writing), Side B (Music), and a Side C that is found by turning past B. Interior pages share an 880px shell with a notebook margin on the left and a 640px reading column, plus a common header/footer. Nothing plays sound and nothing moves on scroll.
 
 ## Development Commands
 
@@ -35,7 +35,7 @@ src/
   content/posts/     ← markdown blog posts (content collection)
   content.config.ts  ← collection schema
   data/stefan.ts     ← site-wide content data
-  components/        ← header, footer, theme toggle, reading progress
+  components/        ← header, footer, theme toggle, record, notebook entry
   layouts/           ← Base, Post, Page (Astro layouts)
   pages/             ← routes (index, posts/[slug], about, experience, now)
   styles/            ← tokens.css (design tokens), global.css (styles)
@@ -44,7 +44,10 @@ public/              ← CNAME, robots.txt, cv.json, files/
 
 ### Interactive Components (React Islands)
 - `ThemeToggle.tsx` — light and dark theme (`client:load` from the header)
-- `ReadingProgress.tsx` — reading progress on a post (`client:load`)
+
+The rest is plain Astro with small inline scripts: `InkDots.astro` (accent picker), `CopenhagenTime.astro` (family-time line, logic in `src/lib/copenhagenTime.ts`), `PaymentWalk.astro` (steps under the payments essay).
+
+Each essay takes its accent from its topic, derived from frontmatter in `src/lib/topics.ts`. The "now on the turntable" line and the sleeve notes are edited by hand in `src/data/music.ts`. Set `updated:` in a post's frontmatter to show "Last refined".
 
 ### Design Tokens
 Defined in `src/styles/tokens.css` as CSS custom properties:
@@ -133,7 +136,7 @@ Link to external reports and sources (DX, DORA, Lenny's podcast, specific people
 None. GoatCounter was removed in July 2026; the site currently runs without analytics.
 
 ## URL Structure
-- `/` — two-sided homepage; `/#side-b` opens Music & life
+- `/` — two-sided homepage; `/#side-b` opens Music
 - `/about/`, `/experience/`, `/now/` — static pages
 - `/posts/` — writing index
 - `/posts/[slug]/` — individual posts

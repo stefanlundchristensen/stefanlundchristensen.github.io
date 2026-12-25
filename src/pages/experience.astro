@@ -1,4 +1,5 @@
 ---
+import Entry from '../components/Entry.astro';
 import Page from '../layouts/Page.astro';
 import { STEFAN } from '../data/stefan';
 ---
@@ -8,35 +9,38 @@ import { STEFAN } from '../data/stefan';
 
   <p><a href="/files/stefan-christensen-cv.pdf">Download CV (PDF) →</a></p>
 
-  <h2>Pleo · 2019 — Present</h2>
-
+  <Entry title="Pleo" meta="2019 — Present">
   <p>Pleo is a corporate spend management platform — Series C, ~850 employees, operating across 15+ European markets. Joined at ~100 people to get hands-on after years in an advisory role.</p>
 
-  <p><strong>SVP Product & Engineering</strong> (Sep 2024 — Present)</p>
+  <p class="role"><strong>SVP Product & Engineering</strong> <span>(Sep 2024 — Present)</span></p>
   <p>Leading ~70 people across platform engineering, data, AI infrastructure, and regulated entities. Achieved 70% reduction in card scheme costs through strategic renegotiation. Driving the company-wide AI agenda: internal productivity tooling and infrastructure for future product capabilities. Formal accountability to UK financial regulator (EMD licence); member of executive committee and risk committee.</p>
 
-  <p><strong>VP, Head of Platform</strong> (Aug 2023 — Sep 2024)</p>
+  <p class="role"><strong>VP, Head of Platform</strong> <span>(Aug 2023 — Sep 2024)</span></p>
   <p>Led 100+ people across payments, data analytics, developer experience, core infrastructure, security, and TechOps. Part of the transformation that delivered 300% increase in engineering throughput with flat headcount. Built the platform systems that product teams depend on to ship fast.</p>
 
-  <p><strong>VP, Head of Payments</strong> (Jun 2021 — Aug 2023)</p>
+  <p class="role"><strong>VP, Head of Payments</strong> <span>(Jun 2021 — Aug 2023)</span></p>
   <p>Built Pleo's payments organisation from scratch with ~25 people across engineering, partnerships, compliance, and operations. Scaled from 5 to 15 markets in 11 months. Shifted engineering from end-to-end features to modular platform architecture.</p>
 
-  <p><strong>Director, Head of Business Development</strong> (Jan 2021 — Jun 2021)</p>
+  <p class="role"><strong>Director, Head of Business Development</strong> <span>(Jan 2021 — Jun 2021)</span></p>
   <p>Built the business case and initial operating model for Pleo's standalone payments organisation. Key member of our Series C round.</p>
 
-  <p><strong>Entrepreneur in Residence</strong> (Aug 2019 — Jan 2021)</p>
+  <p class="role"><strong>Entrepreneur in Residence</strong> <span>(Aug 2019 — Jan 2021)</span></p>
   <p>Migrated 20,000+ corporate customers to a new payment processor; unlocked 20 percentage point margin uplift. Led PSD2 compliance on a compressed timeline.</p>
+  </Entry>
 
-  <h2>McKinsey & Company · 2014 — 2019</h2>
-
+  <Entry title="McKinsey & Company" meta="2014 — 2019">
   <p>Five years advising European financial institutions. Learned how banking works, what regulators care about, and why most transformations fail. Led the founding of a pan-European payment infrastructure company across 5+ jurisdictions. Built AML transformation programmes and payment product roadmaps for Tier 1 banks across the Nordics and Western Europe.</p>
+  </Entry>
 
-  <h2>Education</h2>
-
+  <Entry title="Education">
   <p><strong>PhD in Physics</strong> · University of Copenhagen · 2014</p>
   <p>Built atomic clocks beyond the quantum limit and foundational components for quantum computing networks. Physics teaches you to work with ambiguity — designing experiments, interpreting contradictory data, building frameworks when none exist.</p>
   <p>Four peer-reviewed publications, including <em>Physical Review Letters</em> — full list on <a class="link" href={`https://${STEFAN.contact.linkedin}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
 
   <p><strong>M.Sc in Physics</strong> · University of Copenhagen · 2011</p>
   <p><strong>B.Sc in Physics</strong> · University of Copenhagen · 2009</p>
+  </Entry>
 </Page>
+<style>
+.role.role{margin:36px 0 4px}.role span{white-space:nowrap;font-size:14px;color:var(--ink-55);font-variant-numeric:tabular-nums}
+</style>
