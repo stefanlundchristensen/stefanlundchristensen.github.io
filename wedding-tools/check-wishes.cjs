@@ -46,6 +46,8 @@ function issues(text){
   if(titles.has(w.title))out.push(`duplicate title: ${w.title}`);
   titles.add(w.title);
   if(w.link&&!/^https:\/\/\S+$/.test(w.link))out.push(`link must be an https URL when present: ${w.link}`);
+  if('quantity' in w&&!/^[1-9]\d*$/.test(w.quantity))out.push(`quantity must be a positive whole number: ${w.quantity}`);
+  if(/ · \d+$/.test(w.title))out.push(`title must not end in " · <number>", the form reserved pieces are stored under: ${w.title}`);
   if('reserved' in w&&!/^(true|false)$/i.test(w.reserved))out.push(`reserved must be true or false: ${w.reserved}`);
  }
  for(const w of parse(text)){
@@ -58,6 +60,9 @@ const hits=(text,needle)=>assert.ok(issues(text).some(p=>p.includes(needle)),`ex
 hits('- title: A\n  link: https://x.dk/a\n- title: A\n  link: https://x.dk/b','duplicate title');
 hits('- title: A\n  link: javascript:alert(1)','https');
 hits('- title: A\n  reserved: ja','reserved');
+for(const bad of ['0','-1','2.5','syv',''])hits(`- title: A\n  quantity: ${bad}`,'quantity');
+hits('- title: A · 1','title must not end');
+assert.deepEqual(issues('- title: A\n  quantity: 7'),[]);
 assert.deepEqual(issues('- title: A\n  reserved: true\n- title: B\n  note: uden link\n  reserved: false'),[]);
 // Reservation state: guest reservations come from the script; reserved: true in the YAML always wins.
 const state=ctx.window.wishState,open={title:'A',link:'https://x.dk/a',reserved:false},own={title:'B',link:'https://x.dk/b',reserved:true};
@@ -67,8 +72,26 @@ assert.equal(view(open,['A'],true),JSON.stringify({reserved:true,linked:false,ac
 assert.equal(view(open,['A'],false),JSON.stringify({reserved:true,linked:false,action:''}));
 assert.equal(view(open,[],false),JSON.stringify({reserved:false,linked:true,action:''}),'no service: no buttons, list still shown');
 assert.equal(view(own,[],true),JSON.stringify({reserved:true,linked:false,action:''}),'guests cannot unreserve what Stefan marked');
+// Quantity wishes: one stored title per reserved piece ("A · 1"); a plain title still means all of it.
+const [plates]=parse('- title: A\n  link: https://x.dk/a\n  quantity: 3');
+assert.equal(plates.quantity,3);
+const some=(w,t,l=true)=>{const s=ctx.window.quantityState(w,new Set(t),l);return [s.count,s.free,s.reserved,s.linked,s.action,s.canReserve,s.canUnreserve]};
+const eq=(a,b,m)=>assert.equal(JSON.stringify(a),JSON.stringify(b),m);
+eq(some(plates,[]),[0,3,false,true,'',true,false]);
+eq(some(plates,['A · 1','A · 3','AB · 2','A · x']),[2,1,false,true,'',true,true],'only its own pieces count');
+eq(some(plates,['A · 1','A · 2','A · 3']),[3,0,true,true,'',false,true],'full: grey, but the link stays for those who still have to buy');
+eq(some(plates,['A']),[3,0,true,false,'unreserve',false,false],'reserved by plain title: all of it');
+eq(some({...plates,reserved:true},['A · 1']),[3,0,true,false,'',false,false],'guests cannot unreserve what Stefan marked');
+eq(some(plates,['A · 1'],false),[1,2,false,true,'',false,false],'no service: no buttons');
+const next=(t,a)=>ctx.window.nextUnit(plates,new Set(t),a);
+assert.equal(next([],'reserve'),'A · 1');
+assert.equal(next(['A · 1','A · 3'],'reserve'),'A · 2','gaps are filled');
+assert.equal(next(['A · 1','A · 2','A · 3'],'reserve'),'');
+assert.equal(next(['A · 4','A · 5','A · 6'],'reserve'),'','quantity lowered below what is reserved');
+assert.equal(next(['A · 10','A · 9'],'unreserve'),'A · 10','numeric order');
+assert.equal(next([],'unreserve'),'');
 const endpoint=ctx.window.wishesEndpoint;
 assert.equal(endpoint({wishesEndpoint:'https://script.google.com/macros/s/AKfycbTESTtestTESTtestTEST/exec'}),'https://script.google.com/macros/s/AKfycbTESTtestTESTtestTEST/exec');
 for(const bad of ['','https://example.com/exec','http://script.google.com/macros/s/AKfycbTESTtestTESTtestTEST/exec'])assert.equal(endpoint({wishesEndpoint:bad}),'');
 assert.equal(endpoint(undefined),'');
-console.log(`PASS: wishes.yaml (${shipped.length} wishes) has unique titles, https links when present, and boolean reserved flags; parser, reservation state and endpoint check.`);
+console.log(`PASS: wishes.yaml (${shipped.length} wishes) has unique titles, https links when present, boolean reserved flags and whole-number quantities; parser, reservation state, partial reservations and endpoint check.`);

@@ -27,13 +27,13 @@ The included `.github/workflows/wedding-pages.yml` is a **manual preview deploym
 
 The wishes live in `public/wedding/wishes.yaml`. To add one, copy the example block in that file, remove the `#` signs and fill in `title` (and optionally `note` and an `https` `link`). Setting `reserved: true` yourself marks a wish as taken for good: it turns grey, gets a "Reserveret" tag, loses its link, and guests cannot remove that mark. Commit the file (the GitHub web editor is enough); the page reads it when it loads, so no build step is needed. Until the file has at least one wish, the page keeps "Ønskelisten kommer her."
 
-The file ships with seven **placeholder** wishes (added 14 Dec 2026) so the list is not empty. Replace them with your own.
+Add `quantity: 7` to a wish that guests may reserve in part, such as seven plates. The page then shows "2 af 7 reserveret, 5 tilbage" and asks how many when a guest reserves or removes. When all are reserved it turns grey but keeps its link, because several guests may still have to buy theirs. Without `quantity`, one reservation covers the whole wish.
 
 ### Guests reserve and unreserve themselves
 
 Each wish gets a "Reservér" button. A reserved wish turns grey and gets a "Fjern reservation" button, so a guest who clicked by mistake can undo it. It is a trust model: anyone can remove any reservation (they are asked to confirm first), and nothing about the guest is stored, so you cannot see who reserved what.
 
-GitHub Pages cannot store a click, so the reservations live in a second small Google Apps Script (`wedding-tools/wishes-apps-script.gs`), the same kind as the RSVP one. It keeps one tab, "Reserveret", with the title of each reserved wish and when it was reserved. A reservation is stored by the wish's **title**, so renaming a reserved wish in `wishes.yaml` drops its reservation. Deleting a row in the tab removes that reservation.
+GitHub Pages cannot store a click, so the reservations live in a second small Google Apps Script (`wedding-tools/wishes-apps-script.gs`), the same kind as the RSVP one. It keeps one tab, "Reserveret", with the title of each reserved wish and when it was reserved. A reservation is stored by the wish's **title**, so renaming a reserved wish in `wishes.yaml` drops its reservation. Deleting a row in the tab removes that reservation. A wish with a `quantity` gets one row per reserved piece, titled `<title> · 1`, `<title> · 2` and so on; the script itself treats them as ordinary titles.
 
 Until the script is set up, or whenever it does not answer, the page still lists every wish from `wishes.yaml`, without buttons, and says the newest reservations cannot be shown right now.
 
