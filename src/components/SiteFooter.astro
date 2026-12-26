@@ -1,46 +1,23 @@
 ---
 import { STEFAN } from '../data/stefan';
-
-const s = STEFAN;
+import InkDots from './InkDots.astro';
+const current = Astro.url.pathname;
 ---
 
 <footer class="global-footer">
-  <nav class="global-footer-links" aria-label="Site">
-    <a class="link" href={`https://${s.contact.linkedin}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a class="link" href="/rss.xml">RSS</a>
+  <nav aria-label="Site">
+    <a href="/working-with-me/" aria-current={current === '/working-with-me/' ? 'page' : undefined}>Working with me</a>
+    <a href="/experience/" aria-current={current === '/experience/' ? 'page' : undefined}>Experience</a>
+    <a href={`https://${STEFAN.contact.linkedin}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="/rss.xml">RSS</a>
   </nav>
+  <InkDots />
 </footer>
 
 <style>
-  .global-footer {
-    max-width: 640px;
-    margin: 48px auto 0;
-    padding: 24px 0 40px;
-    border-top: 1px solid var(--ink-15);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 12px 18px;
-    font-family: var(--font-body);
-    font-size: 11px;
-  }
-
-  .global-footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 18px;
-  }
-
-  .global-footer-meta {
-    width:100%;
-    color: var(--ink-50);
-  }
-
-  @media (max-width: 688px) {
-    .global-footer { margin-left:24px; margin-right:24px; }
-    :global(.home-shell) .global-footer { margin-left:0; margin-right:0; }
-    .global-footer-meta {
-      margin-left: 0;
-    }
-  }
+  .global-footer { max-width:var(--shell-width); margin:72px auto 0; padding:20px 0 40px; border-top:1px solid var(--ink-15); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px; font-size:13px; color:var(--ink-65); }
+  nav { display:flex; flex-wrap:wrap; gap:0 20px; }
+  nav a { padding:8px 0; }
+  nav a[aria-current] { color:var(--ink); text-decoration:underline; text-underline-offset:6px; text-decoration-color:var(--accent); }
+  @media (max-width: 928px) { .global-footer { margin-left:24px; margin-right:24px; } }
 </style>

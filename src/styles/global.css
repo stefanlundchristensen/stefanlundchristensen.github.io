@@ -292,19 +292,6 @@ a.link:hover {
   color: var(--ink);
 }
 
-/* Reading progress bar */
-
-.reading-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 0%;
-  height: 3px;
-  background: var(--accent);
-  z-index: 100;
-  transition: width 0.1s linear;
-}
-
 /* Personal collection: quiet chrome, direct links, continuous reading. */
 body { font-size:15px; -webkit-font-smoothing:antialiased; }
 body::before { display:none; }
@@ -330,5 +317,17 @@ a:hover { color:var(--accent); }
 .post-body table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:14px}.post-body th,.post-body td{padding:12px;border-bottom:1px solid var(--ink-15);text-align:left}
 .post-body,.page-body{overflow-wrap:break-word}.post-body pre code{overflow-wrap:normal}
 button,a{-webkit-tap-highlight-color:transparent}.theme-toggle{min-width:36px;min-height:36px}
-.reading-progress{height:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+/* The notebook margin: labels and numbers left, reading column right. */
+.entry{display:grid;grid-template-columns:var(--margin-width) minmax(0,var(--reading-width));gap:0 calc(var(--shell-width) - var(--margin-width) - var(--reading-width));padding-top:28px;margin-top:28px;border-top:1px solid var(--ink-15);scroll-margin-top:20px}
+.entry .margin h2{font-size:16px;font-weight:500;line-height:1.45;letter-spacing:-.02em;margin:0 0 4px;padding-top:2px;padding-right:12px}
+.margin-meta{font-size:14px!important;line-height:1.6;color:var(--ink-55);margin:0!important;font-variant-numeric:tabular-nums}
+.entry .chapter-mark{margin-bottom:18px}
+.entry-body>p:last-child{margin-bottom:0}
+.page-body>p{margin-left:calc(var(--shell-width) - var(--reading-width))}
+@media(max-width:860px){
+.entry{grid-template-columns:minmax(0,1fr);row-gap:14px}
+.page-body>p{margin-left:0}
+.entry .margin h2{font-size:20px}
+}

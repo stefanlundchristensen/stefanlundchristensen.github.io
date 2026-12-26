@@ -1,4 +1,5 @@
 ---
+import Entry from '../components/Entry.astro';
 import Page from '../layouts/Page.astro';
 import { STEFAN } from '../data/stefan';
 ---
@@ -8,23 +9,23 @@ import { STEFAN } from '../data/stefan';
 
   <p>Last updated: July 2026</p>
 
-  <h2>At work</h2>
-
+  <Entry title="At work">
   <p>I'm SVP at Pleo, leading platform, data, IT, and our AI infrastructure buildout. The current focus is on three things: AI infrastructure — building the foundation for AI-powered product capabilities, alongside internal productivity tooling that's already changing how we work. Cost structure — we renegotiated our card scheme partnerships and took 70% out of scheme costs; now the rest of the processing stack gets the same treatment. And growing leaders — I've got a leadership team of 7 running 100+ professionals, and my job is making sure they have the context, autonomy, and support to make great decisions without me.</p>
+  </Entry>
 
-  <h2>What's next</h2>
-
+  <Entry title="What's next">
   <p>After seven years building Pleo's platform and payments organisation, I'm starting to look at what comes after: executive product and engineering roles in fintechs and scale-ups facing the growth problems I know how to solve. If you're working on one of those, I'd like to hear about it — <a class="link" href={`https://${STEFAN.contact.linkedin}`} target="_blank" rel="noopener noreferrer">LinkedIn</a> is the fastest way to reach me.</p>
+  </Entry>
 
-  <h2>Writing</h2>
-
+  <Entry title="Writing">
   <p>I'm writing about the things I've learned building and scaling at Pleo — organisational design, payments infrastructure, platform engineering, and leadership. You can find it all on the <a class="link" href="/posts/">blog</a>.</p>
+  </Entry>
 
-  <h2>Exploring</h2>
-
+  <Entry title="Exploring">
   <p>How AI reshapes fintech infrastructure — not the product layer but the boring important stuff: fraud detection, transaction monitoring, reconciliation, compliance automation. European payment convergence — SEPA Instant is now mandatory, PSD3 is taking shape, and A2A payments are gaining real traction. And what "platform engineering" actually means — the industry is coalescing around this term but most implementations miss the point.</p>
+  </Entry>
 
-  <h2>Outside work</h2>
-
+  <Entry title="Outside work">
   <p>Listening to a lot of live music. Being a dad. Trying to read more books and fewer newsletters.</p>
+  </Entry>
 </Page>

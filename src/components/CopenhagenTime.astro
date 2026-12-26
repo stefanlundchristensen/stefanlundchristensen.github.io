@@ -1,0 +1,25 @@
+---
+// Filled in by the browser, so nothing is claimed when scripts are off.
+interface Props { short?: boolean }
+const { short = false } = Astro.props;
+---
+<span class="cph-time" data-cph-time={short ? 'short' : 'full'}></span>
+<script>
+  import { copenhagenNow } from '../lib/copenhagenTime';
+  const slots = document.querySelectorAll<HTMLElement>('[data-cph-time]');
+  function tick() {
+    const { time, family } = copenhagenNow(new Date());
+    slots.forEach((slot) => {
+      const text = slot.dataset.cphTime === 'short'
+        ? time
+        : family
+          ? `It is ${time} in Copenhagen. Stefan is off with family until 20:00.`
+          : `It is ${time} in Copenhagen.`;
+      if (slot.textContent !== text) slot.textContent = text;
+    });
+  }
+  tick();
+  setInterval(tick, 15_000);
+  document.addEventListener('visibilitychange', tick);
+</script>
+<style>.cph-time{font-variant-numeric:tabular-nums}</style>

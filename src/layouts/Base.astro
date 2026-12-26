@@ -3,6 +3,7 @@ import '@fontsource-variable/fraunces';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { STEFAN } from '../data/stefan';
+import type { Topic } from '../lib/topics';
 import Schema from '../components/Schema.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
@@ -16,6 +17,7 @@ interface Props {
   modifiedTime?: Date;
   articleTags?: string[];
   noindex?: boolean;
+  ink?: Topic;
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   modifiedTime,
   articleTags,
   noindex = false,
+  ink,
 } = Astro.props;
 
 const fullTitle = isHome ? STEFAN.name : `${title} — ${STEFAN.name}`;
@@ -94,7 +97,7 @@ const siteGraph = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ink={ink} data-page-ink={ink}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -149,6 +152,10 @@ const siteGraph = {
         if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
+        try {
+          var ink = localStorage.getItem('ink');
+          if (ink) document.documentElement.setAttribute('data-ink', ink);
+        } catch (e) {}
       })();
     </script>
 

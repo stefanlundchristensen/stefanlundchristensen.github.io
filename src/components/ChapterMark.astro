@@ -1,0 +1,27 @@
+---
+// One circle, five ways: clock, frame, network, overlap, record. Static.
+interface Props { mark: 'clock' | 'frame' | 'network' | 'overlap' | 'record' }
+const { mark } = Astro.props;
+const ticks = Array.from({ length: 24 }, (_, i) => i * 15);
+const nodes = Array.from({ length: 6 }, (_, i) => {
+  const a = (i * Math.PI) / 3;
+  return [32 + 28 * Math.sin(a), 32 - 28 * Math.cos(a)].map((n) => n.toFixed(1));
+});
+---
+<svg class="chapter-mark" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
+  {mark !== 'overlap' && <circle cx="32" cy="32" r="28" />}
+  {mark === 'clock' && ticks.map((deg) => <line x1="32" y1="4" x2="32" y2={deg % 90 ? 8 : 13} transform={`rotate(${deg} 32 32)`} />)}
+  {mark === 'clock' && <path d="M32 32V16M32 32l9 6" class="strong" />}
+  {mark === 'frame' && <path d="M32 4v56M4 32h56" />}
+  {mark === 'frame' && <path d="M12.2 12.2h39.6v39.6H12.2z" class="strong" />}
+  {mark === 'network' && nodes.map(([x, y]) => <line x1="32" y1="32" x2={x} y2={y} />)}
+  {mark === 'network' && nodes.map(([x, y]) => <circle cx={x} cy={y} r="2.6" class="dot" />)}
+  {mark === 'network' && <circle cx="32" cy="32" r="4" class="dot" />}
+  {mark === 'overlap' && <><circle cx="23" cy="32" r="19" /><circle cx="41" cy="32" r="19" /><path d="M32 15.3a19 19 0 0 1 0 33.4a19 19 0 0 1 0-33.4z" class="fill" /></>}
+  {mark === 'record' && [24, 20.5, 17, 13.5].map((r) => <circle cx="32" cy="32" r={r} />)}
+  {mark === 'record' && <circle cx="32" cy="32" r="8" class="dot" />}
+</svg>
+<style>
+.chapter-mark{display:block;fill:none;stroke:var(--ink-55);stroke-width:1}
+.strong{stroke:var(--accent);stroke-width:1.6}.dot{fill:var(--accent);stroke:none}.fill{fill:var(--accent);fill-opacity:.35;stroke:none}
+</style>

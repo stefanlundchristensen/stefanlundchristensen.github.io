@@ -1,0 +1,36 @@
+---
+import { TOPICS } from '../lib/topics';
+---
+<div class="ink-dots" role="group" aria-label="Accent ink" hidden>
+  <span class="ink-name" aria-hidden="true">Accent ink</span>
+  {TOPICS.map(({ id, label }) => (
+    <button type="button" data-ink-dot={id} data-topic={id} aria-pressed="false" aria-label={`${label} ink`} title={label}><span></span></button>
+  ))}
+</div>
+<script>
+  const root = document.documentElement;
+  const group = document.querySelector<HTMLElement>('.ink-dots');
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-ink-dot]'));
+  const picked = () => { try { return localStorage.getItem('ink'); } catch { return null; } };
+  let choice = picked();
+  function show() {
+    dots.forEach((dot) => dot.setAttribute('aria-pressed', String(dot.dataset.inkDot === (choice ?? root.dataset.pageInk))));
+  }
+  dots.forEach((dot) => dot.addEventListener('click', () => {
+    // Pressing the chosen dot again hands the page back to its own ink.
+    choice = choice === dot.dataset.inkDot ? null : dot.dataset.inkDot!;
+    const ink = choice ?? root.dataset.pageInk;
+    if (ink) root.dataset.ink = ink; else delete root.dataset.ink;
+    try { if (choice) localStorage.setItem('ink', choice); else localStorage.removeItem('ink'); } catch {}
+    show();
+  }));
+  show();
+  if (group) group.hidden = false;
+</script>
+<style>
+.ink-dots{display:flex;align-items:center;gap:0}.ink-dots[hidden]{display:none}.ink-name{margin-right:6px;color:var(--ink-55)}
+button{width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+button span{width:11px;height:11px;border-radius:50%;background:var(--topic)}
+button[aria-pressed=true] span{outline:1.5px solid var(--topic);outline-offset:3px}
+button:focus-visible{outline-offset:0}
+</style>

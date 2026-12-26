@@ -1,0 +1,44 @@
+---
+// A record drawn from data: each side has one band per track, and the width of
+// a band follows its weight (reading time on Side A).
+interface Props {
+  sides: Array<{ id: string; weights: number[] }>;
+}
+const { sides } = Astro.props;
+const INNER = 40;
+const OUTER = 94;
+const GAP = 3.4;
+
+function grooves(weights: number[]) {
+  const total = weights.reduce((sum, w) => sum + w, 0);
+  const space = OUTER - INNER - GAP * (weights.length - 1);
+  const radii: number[] = [];
+  let edge = OUTER;
+  for (const weight of weights) {
+    const width = (weight / total) * space;
+    const lines = Math.max(2, Math.round(width / 1.9));
+    for (let i = 0; i < lines; i++) radii.push(edge - (i * width) / (lines - 1));
+    edge -= width + GAP;
+  }
+  return radii;
+}
+---
+<svg class="record" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  <circle class="disc" cx="100" cy="100" r="98.5" />
+  {sides.map(({ id, weights }) => (
+    <g class={`pressing pressing-${id}`}>
+      {grooves(weights).map((r) => <circle class="groove" cx="100" cy="100" r={r.toFixed(2)} />)}
+      <circle class="label" cx="100" cy="100" r="33" />
+      <text x="100" y="89" text-anchor="middle">{id.toUpperCase()}</text>
+    </g>
+  ))}
+  <circle class="spindle" cx="100" cy="100" r="2.6" />
+</svg>
+<style>
+.record{display:block;width:100%;height:auto}
+.disc{fill:var(--record);stroke:var(--record-edge)}
+.groove{fill:none;stroke:var(--record-groove);stroke-width:.45;opacity:.6}
+.label{fill:var(--accent)}
+text{fill:var(--bg);font:500 15px var(--font-body)}
+.spindle{fill:var(--bg)}
+</style>

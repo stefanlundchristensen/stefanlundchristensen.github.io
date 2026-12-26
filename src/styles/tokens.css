@@ -29,6 +29,15 @@
   --bg-wash-1: rgba(180, 160, 130, 0.06);
   --bg-wash-2: rgba(120, 100, 80, 0.05);
   --record: #343d40;
+  --record-edge: #343d40;
+  --sleeve: #e4e7e4;
+
+  /* Inks: one per essay topic. All clear 4.5:1 on --bg. */
+  --topic-physics: #3f6189;
+  --topic-payments: #3f6f5c;
+  --topic-leadership: #7a5c2e;
+  --topic-music: #8b4a4f;
+
   --record-groove: #7c8a90;
   --record-label: #829aa5;
 
@@ -37,6 +46,8 @@
   --font-body: 'Inter Variable', -apple-system, sans-serif;
 
   --reading-width: 640px;
+  --margin-width: 168px;
+  --shell-width: 880px;
   --page-title-size: clamp(32px, 4.5vw, 42px);
 
   /* Spacing */
@@ -59,7 +70,13 @@
 /* Dark mode */
 [data-theme='dark'] {
   color-scheme: dark;
-  --record: #222a2e;
+  --record: #171d20;
+  --record-edge: #52616a;
+  --sleeve: #2c363b;
+  --topic-physics: #9dbbe0;
+  --topic-payments: #9cc7b1;
+  --topic-leadership: #d6b988;
+  --topic-music: #e0a9a8;
   --record-groove: #52616a;
   --record-label: #a6bac3;
   --bg: #222a2e;
@@ -87,6 +104,16 @@
   --bg-wash-1: rgba(60, 50, 40, 0.15);
   --bg-wash-2: rgba(50, 45, 35, 0.12);
 }
+
+/* The page's ink, and the ink of a single entry in a list. */
+[data-ink='physics'] { --accent: var(--topic-physics); }
+[data-ink='payments'] { --accent: var(--topic-payments); }
+[data-ink='leadership'] { --accent: var(--topic-leadership); }
+[data-ink='music'] { --accent: var(--topic-music); }
+[data-topic='physics'] { --topic: var(--topic-physics); }
+[data-topic='payments'] { --topic: var(--topic-payments); }
+[data-topic='leadership'] { --topic: var(--topic-leadership); }
+[data-topic='music'] { --topic: var(--topic-music); }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
