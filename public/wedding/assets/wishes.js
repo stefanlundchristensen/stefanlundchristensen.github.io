@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   // Reads the wish list from ../wishes.yaml (a small YAML subset: a list of flat "key: value" items)
-  // and shows it in the "Gaver & ønsker" section. Reserved wishes are greyed out and not linked.
+  // and shows it as a grid on the wish list page (oenskeliste/). Reserved wishes are greyed out and not linked.
   //
   // Guests reserve and unreserve on the page through a small Google Apps Script
   // (wedding-tools/wishes-apps-script.gs, URL in config.js as wishesEndpoint). It stores only
@@ -28,6 +28,7 @@
         note: w.note || '',
         link: /^https:\/\/\S+$/.test(w.link || '') ? w.link : '',
         reserved: /^(true|yes|ja)$/i.test(w.reserved || ''),
+        ...(/^[a-z0-9-]+$/.test(w.drawing || '') && { drawing: w.drawing }),
         ...(/^[1-9]\d*$/.test(w.quantity || '') && { quantity: Number(w.quantity) })
       }));
   }
@@ -119,6 +120,7 @@
   if (!list) return;
   const hint = document.querySelector('#wishes-hint');
   const status = document.querySelector('#wishes-status');
+  const root = list.dataset.root; // the path from this page to /wedding/
   const endpoint = endpointFrom(window.WEDDING_CONFIG);
   let wishes = [];
   let taken = new Set();
@@ -247,6 +249,15 @@
       const state = (wish.quantity ? quantityState : wishState)(wish, taken, live);
       const li = document.createElement('li');
       if (state.reserved) li.className = 'is-reserved';
+      const drawing = document.createElement('img');
+      drawing.className = 'wish-drawing';
+      drawing.alt = '';
+      drawing.width = 240;
+      drawing.height = 180;
+      drawing.loading = 'lazy';
+      // A wish added without a drawing gets our heart.
+      drawing.src = root + (wish.drawing ? `assets/oensker/${wish.drawing}.svg` : 'assets/hjerte.webp');
+      li.append(drawing);
       const text = document.createElement('span');
       text.className = 'wish-text';
       li.append(text);
@@ -295,7 +306,7 @@
     hint.hidden = false;
   }
 
-  fetch('wishes.yaml', { cache: 'no-cache' })
+  fetch(`${root}wishes.yaml`, { cache: 'no-cache' })
     .then((response) => (response.ok ? response.text() : ''))
     .then((text) => {
       wishes = parseWishes(text);
