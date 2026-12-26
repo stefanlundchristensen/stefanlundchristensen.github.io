@@ -48,6 +48,7 @@ function issues(text){
   if(w.link&&!/^https:\/\/\S+$/.test(w.link))out.push(`link must be an https URL when present: ${w.link}`);
   if('quantity' in w&&!/^[1-9]\d*$/.test(w.quantity))out.push(`quantity must be a positive whole number: ${w.quantity}`);
   if(/ · \d+$/.test(w.title))out.push(`title must not end in " · <number>", the form reserved pieces are stored under: ${w.title}`);
+  if('drawing' in w&&!fs.existsSync(`${__dirname}/../public/wedding/assets/oensker/${w.drawing}.svg`))out.push(`no such drawing in assets/oensker: ${w.drawing}`);
   if('reserved' in w&&!/^(true|false)$/i.test(w.reserved))out.push(`reserved must be true or false: ${w.reserved}`);
  }
  for(const w of parse(text)){
@@ -61,6 +62,9 @@ hits('- title: A\n  link: https://x.dk/a\n- title: A\n  link: https://x.dk/b','d
 hits('- title: A\n  link: javascript:alert(1)','https');
 hits('- title: A\n  reserved: ja','reserved');
 for(const bad of ['0','-1','2.5','syv',''])hits(`- title: A\n  quantity: ${bad}`,'quantity');
+hits('- title: A\n  drawing: findes-ikke','no such drawing');
+assert.equal(parse('- title: A\n  drawing: kagefad')[0].drawing,'kagefad');
+assert.equal('drawing' in parse('- title: A\n  drawing: ../x')[0],false);
 hits('- title: A · 1','title must not end');
 assert.deepEqual(issues('- title: A\n  quantity: 7'),[]);
 assert.deepEqual(issues('- title: A\n  reserved: true\n- title: B\n  note: uden link\n  reserved: false'),[]);

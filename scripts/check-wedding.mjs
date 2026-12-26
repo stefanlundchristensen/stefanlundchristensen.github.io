@@ -10,7 +10,8 @@ const root = rootFlag === -1
   ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
   : path.resolve(process.argv[rootFlag + 1]);
 
-const fix = 'public/wedding/index.html does not match wedding-tools/build.py. Edit wedding-tools/build.py or its inputs and run python3 wedding-tools/build.py.';
+const pages = ['index.html', 'oenskeliste/index.html'];
+const fix = 'public/wedding does not match wedding-tools/build.py. Edit wedding-tools/build.py or its inputs and run python3 wedding-tools/build.py.';
 const tmp = mkdtempSync(path.join(tmpdir(), 'wedding-build-'));
 
 try {
@@ -26,13 +27,15 @@ try {
     process.exit(1);
   }
 
-  const generated = readFileSync(path.join(outWedding, 'index.html'), 'utf8');
-  const committed = readFileSync(path.join(root, 'public', 'wedding', 'index.html'), 'utf8');
-  if (generated !== committed) {
-    console.error(fix);
-    process.exit(1);
+  for (const page of pages) {
+    const generated = readFileSync(path.join(outWedding, page), 'utf8');
+    const committed = readFileSync(path.join(root, 'public', 'wedding', page), 'utf8');
+    if (generated !== committed) {
+      console.error(`${page}: ${fix}`);
+      process.exit(1);
+    }
   }
-  console.log('wedding: public/wedding/index.html matches wedding-tools/build.py');
+  console.log('wedding: index.html and oenskeliste/index.html match wedding-tools/build.py');
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

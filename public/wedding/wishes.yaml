@@ -1,4 +1,4 @@
-# Ønskelisten på stefanchristensen.me/wedding/
+# Ønskelisten på stefanchristensen.me/wedding/oenskeliste/
 #
 # Tilføj et ønske: kopiér en blok nedenfor, fjern # foran linjerne, og udfyld.
 # Gæster reserverer selv på siden (se README). Vil du selv markere et ønske som reserveret,
@@ -9,6 +9,7 @@
 #   note:     en kort forklaring, fx farve eller størrelse (valgfri)
 #   link:     https-link til hvor det kan købes (valgfri)
 #   reserved: true når det er reserveret, ellers false
+#   drawing:  navnet på en tegning i assets/oensker/ uden .svg, fx kagefad (valgfri, ellers vises hjertet)
 #   quantity: antal, hvis gæster skal kunne reservere en del af ønsket, fx 7 tallerkener (valgfri)
 #
 # Retter du titlen på et ønske, som en gæst har reserveret, forsvinder reservationen,
@@ -22,146 +23,175 @@
 - title: MAC Pro knivsæt, 3 dele
   note: Kokkekniv 21 cm, urtekniv 12 cm og keramisk strygestål
   link: https://www.jpknive.dk/produkter/mac-pro-set-3-01/
+  drawing: knivsaet
   reserved: false
 
 - title: MAC Chef udbenerkniv
   note: 16 cm, til kød og fjerkræ
   link: https://www.jpknive.dk/produkter/mac-chef-bns-60/
+  drawing: udbenerkniv
   reserved: false
 
 - title: MAC Chef brødkniv
   note: 23 cm
   link: https://www.jpknive.dk/produkter/mac-chef-bs-90/
+  drawing: broedkniv
   reserved: false
 
 - title: Bisbell knivmagnet i eg
   note: 35 cm, plads til 5-6 knive
   link: https://www.kunstogkokkentoj.dk/product/knivmagnet-eg-bisbell
+  drawing: knivmagnet
   reserved: false
 
 - title: Naniwa Advance slibesten
   note: Korn 1000
   link: https://www.kunstogkokkentoj.dk/product/naniwa-slibesten-advance-s2410-korn-1000
+  drawing: slibesten
   reserved: false
 
 - title: Gabriel-Glas StandArt vinglas
   note: Universalglas til al vin. Vi ønsker os 18 stk. (3 æsker à 6 glas). Man kan sagtens give en enkelt æske.
   link: https://www.vintagekeeping.dk/vare/gabriel-glas-standart-maskinblaest-glas-6-stk-i-hvid-kasse/
+  drawing: vinglas
   reserved: false
 
 - title: Zwiesel Vervino champagneglas
   note: Vi ønsker os 16 stk. (8 æsker à 2 glas). Man kan sagtens give en enkelt æske.
   link: https://www.zwiesel-glas.com/dk/shop/champagne-glasses/champagne-glasses/vervino-champagne-flute
+  drawing: champagneglas
   reserved: false
 
 - title: Gastrotools madpincet
   note: 18/10 rustfrit stål
   link: https://bahne.dk/products/gastrotools-madpincet-18-10-rustfrit-stal-5745000147403
+  drawing: madpincet
   reserved: false
 
 - title: Kampmanns serveringske
   note: L30 cm
   link: https://bahne.dk/products/kampmanns-serveringske-l30-cm-5744006560070
+  drawing: serveringske
   reserved: false
 
 - title: Serax Silhouette High Oval tallerken
   note: Hvid, L30,2 cm
   link: https://bahne.dk/products/serax-silhouette-high-oval-tallerken-hvid-l30-2-cm-22742b5225019-001white
+  drawing: ovalt-fad
   reserved: false
 
 - title: HAY vandglas, 8 stk.
   note: H6 + H9 cm
   link: https://bahne.dk/products/hay-vandglas-h6-h9-cm-8-stk
+  drawing: vandglas
   reserved: false
 
 - title: House Doctor morter med støder, HDArb
   note: Brun
   link: https://www.housedoctor.com/products/mortar-w-pestle-hd-arb-brown-210461010
+  drawing: morter
   reserved: false
 
 - title: Holmegaard Perfection vinkaraffel
   note: Til at ilte rødvinen
   link: https://www.illumsbolighus.dk/bolig/borddaekning/kander-og-karafler/vinkarafler/perfection-vinkaraffel-900391972.html
+  drawing: karaffel
   reserved: false
 
 - title: Royal Copenhagen Hvid Riflet tallerken, 27 cm
   note: 7 stk. flade tallerkener, så vi har 16. Hvid Riflet, uden dekoration. I må gerne reservere nogle af dem.
   link: https://bahne.dk/products/royal-copenhagen-hvid-riflet-tallerken-27-cm-5705140683155
   quantity: 7
+  drawing: flad-tallerken
   reserved: false
 
 - title: Royal Copenhagen Hvid Riflet dyb tallerken, 24 cm
   note: 13 stk. dybe tallerkener, så vi har 16. Hvid Riflet, uden dekoration. I må gerne reservere nogle af dem.
   link: https://bahne.dk/products/royal-copenhagen-hvid-riflet-dyb-tallerken-24-cm-5705140711162
   quantity: 13
+  drawing: dyb-tallerken
   reserved: false
 
 - title: Rosti Margrethe røreskålesæt, 4 dele
   note: Earth Grey
   link: https://bahne.dk/products/rosti-margrethe-roreskalesaet-4-dele-earth-grey-5722000385349
+  drawing: roereskaale
   reserved: false
 
 - title: House Doctor kagefad, HDServe
   note: Off-white
   link: https://www.housedoctor.com/products/cake-dish-hd-serve-off-white-900001937
+  drawing: kagefad
   reserved: false
 
 - title: Crushgrind Amsterdam salt- og peberkværnsæt
   note: Eg
   link: https://bahne.dk/products/crushgrind-amsterdam-salt-og-peberkvaernsaet-eg-5712898002282
+  drawing: kvaerne
   reserved: false
 
 - title: Gastrotools foldbart rivejern
   note: Rustfrit stål, H24,1 cm
   link: https://bahne.dk/products/gastrotools-foldbart-rivejern-h24-1-cm-rustfrit-stal-5745000147557
+  drawing: rivejern
   reserved: false
 
 - title: Gastrotools redskabssæt, 4 dele
   note: Piskeris, madpincet, grydeske og palet
   link: https://www.gastrotools.dk/products/redskabssaet
+  drawing: redskabssaet
   reserved: false
 
 - title: Royal Copenhagen Stjerne Riflet sukkerskål med låg
   note: 15 cl
   link: https://bahne.dk/products/royal-copenhagen-stjerne-riflet-sukkerskal-med-lag-15-cl-5705140729624
+  drawing: sukkerskaal
   reserved: false
 
 - title: Scanpan TO GO stempelkande
   note: Sort
   link: https://www.scanpan.dk/products/stempelkande
+  drawing: stempelkande
   reserved: false
 
 - title: Scanpan CS+ gryde
   note: 6,5 L, 26 cm
   link: https://www.scanpan.dk/products/cs-gryde
+  drawing: gryde
   reserved: false
 
 - title: Riceknife end grain skærebræt
   note: 22,5 × 32 × 4,5 cm
   link: https://bahne.dk/products/riceknife-end-grain-skaerebraet-l22-5-cm-5745001040451
+  drawing: skaerebraet
   reserved: false
 
 - title: House Doctor bestiksæt, HDOx
   note: Sort/sølv
   link: https://www.housedoctor.com/products/cutlery-set-hd-ox-black-silver-900000756
+  drawing: bestik
   reserved: false
 
 - title: Scanpan Classic Induction paellapande
   note: 8,5 L, 36 cm
   link: https://www.scanpan.dk/products/classic-induction-paellapande
+  drawing: paellapande
   reserved: false
 
 - title: STOFF Nagel lysestage, 3-pak
   note: Bruneret messing
   link: https://bahne.dk/products/stoff-nagel-nagel-lysestage-bruneret-messing-3-pak-5745000848140
+  drawing: lysestager
   reserved: false
 
 - title: Gastrotools emaljeret støbejernsgryde
   note: 4,5 L
   link: https://www.gastrotools.dk/products/gryde-4l
+  drawing: stoebejernsgryde
   reserved: false
 
 - title: Riceknife Eclipses III steakbestiksæt, 8 dele
   note: Giv gerne sammen med andre
   link: https://bahne.dk/products/riceknife-eclipses-iii-steakbestiksaet-8-dele-5745001040680
+  drawing: steakbestik
   reserved: false
