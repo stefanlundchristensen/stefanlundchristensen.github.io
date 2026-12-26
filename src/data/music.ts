@@ -1,5 +1,5 @@
 // Updated by hand. Change this line when the record changes.
-export const NOW_ON_THE_TURNTABLE = '[album – Stefan to fill in]';
+export const NOW_ON_THE_TURNTABLE = 'Damien Jurado — Maraqopa';
 
 // The notes are sentences from src/content/posts/what-i-listen-to.md.
 export const SLEEVES = [
