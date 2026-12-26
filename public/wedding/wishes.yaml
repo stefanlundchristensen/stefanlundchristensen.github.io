@@ -9,12 +9,15 @@
 #   note:     en kort forklaring, fx farve eller størrelse (valgfri)
 #   link:     https-link til hvor det kan købes (valgfri)
 #   reserved: true når det er reserveret, ellers false
+#   quantity: antal, hvis gæster skal kunne reservere en del af ønsket, fx 7 tallerkener (valgfri)
+#
+# Retter du titlen på et ønske, som en gæst har reserveret, forsvinder reservationen,
+# fordi den hænger på titlen.
 #
 # - title: Eksempel på et ønske
 #   note: Gerne i grøn
 #   link: https://eksempel.dk/produkt
 #   reserved: false
-#
 
 - title: MAC Pro knivsæt, 3 dele
   note: Kokkekniv 21 cm, urtekniv 12 cm og keramisk strygestål
@@ -51,41 +54,114 @@
   link: https://www.zwiesel-glas.com/dk/shop/champagne-glasses/champagne-glasses/vervino-champagne-flute
   reserved: false
 
-# PLADSHOLDERE: ønskerne nedenfor er et forslag til at komme i gang (14. dec. 2026), ikke jeres
-# rigtige liste. Ret, slet eller erstat dem. Retter du titlen på et ønske, som en gæst har
-# reserveret, forsvinder reservationen, fordi den hænger på titlen.
-
-- title: Moccamaster kaffemaskine
-  note: One Switch, sort
-  link: https://www.elgiganten.dk/product/hjem-rengoring-kokkenudstyr/kaffe-te/kaffemaskine/moccamaster-one-switch-kaffemaskine-sort/789125
+- title: Gastrotools madpincet
+  note: 18/10 rustfrit stål
+  link: https://bahne.dk/products/gastrotools-madpincet-18-10-rustfrit-stal-5745000147403
   reserved: false
 
-- title: Stelton EM77 termokande
-  note: 1 liter, lysegrå
-  link: https://www.avxperten.dk/termokander/stelton-em77-termokande-1-liter-light-grey.asp
+- title: Kampmanns serveringske
+  note: L30 cm
+  link: https://bahne.dk/products/kampmanns-serveringske-l30-cm-5744006560070
   reserved: false
 
-- title: Le Creuset støbejernsgryde
-  note: Signature, rund, 24 cm
-  link: https://www.avxperten.dk/le-creuset-signature-gryde-rund-24cm-bla.asp
+- title: Serax Silhouette High Oval tallerken
+  note: Hvid, L30,2 cm
+  link: https://bahne.dk/products/serax-silhouette-high-oval-tallerken-hvid-l30-2-cm-22742b5225019-001white
   reserved: false
 
-- title: Royal Copenhagen Blå Riflet Mega
-  note: Gerne dybe tallerkener
-  link: https://www.magasin.dk/maerker/royal-copenhagen
+- title: HAY vandglas, 8 stk.
+  note: H6 + H9 cm
+  link: https://bahne.dk/products/hay-vandglas-h6-h9-cm-8-stk
   reserved: false
 
-- title: Kähler Hammershøi vase
-  note: Hvid, 10,5 cm
-  link: https://www.finnishdesignshop.com/en-dk/product/hammershoi-vase-105-mm-white
+- title: House Doctor morter med støder, HDArb
+  note: Brun
+  link: https://www.housedoctor.com/products/mortar-w-pestle-hd-arb-brown-210461010
   reserved: false
 
-- title: Holmegaard Perfection hvidvinsglas
-  note: 6 stk., 32 cl
-  link: https://www.boozt.com/eu/en/holmegaard/perfection-white-wine-glass-32-cl-6-pcs-_29407533
+- title: Holmegaard Perfection vinkaraffel
+  note: Til at ilte rødvinen
+  link: https://www.illumsbolighus.dk/bolig/borddaekning/kander-og-karafler/vinkarafler/perfection-vinkaraffel-900391972.html
   reserved: false
 
-- title: Gavekort til Tivoli
-  note: Til en aften i haven sammen
-  link: https://tivoli.dk/en/billetter-og-tivolikort/gavekort
+- title: Royal Copenhagen Hvid Riflet tallerken, 27 cm
+  note: 7 stk. flade tallerkener, så vi har 16. Hvid Riflet, uden dekoration. I må gerne reservere nogle af dem.
+  link: https://bahne.dk/products/royal-copenhagen-hvid-riflet-tallerken-27-cm-5705140683155
+  quantity: 7
+  reserved: false
+
+- title: Royal Copenhagen Hvid Riflet dyb tallerken, 24 cm
+  note: 13 stk. dybe tallerkener, så vi har 16. Hvid Riflet, uden dekoration. I må gerne reservere nogle af dem.
+  link: https://bahne.dk/products/royal-copenhagen-hvid-riflet-dyb-tallerken-24-cm-5705140711162
+  quantity: 13
+  reserved: false
+
+- title: Rosti Margrethe røreskålesæt, 4 dele
+  note: Earth Grey
+  link: https://bahne.dk/products/rosti-margrethe-roreskalesaet-4-dele-earth-grey-5722000385349
+  reserved: false
+
+- title: House Doctor kagefad, HDServe
+  note: Off-white
+  link: https://www.housedoctor.com/products/cake-dish-hd-serve-off-white-900001937
+  reserved: false
+
+- title: Crushgrind Amsterdam salt- og peberkværnsæt
+  note: Eg
+  link: https://bahne.dk/products/crushgrind-amsterdam-salt-og-peberkvaernsaet-eg-5712898002282
+  reserved: false
+
+- title: Gastrotools foldbart rivejern
+  note: Rustfrit stål, H24,1 cm
+  link: https://bahne.dk/products/gastrotools-foldbart-rivejern-h24-1-cm-rustfrit-stal-5745000147557
+  reserved: false
+
+- title: Gastrotools redskabssæt, 4 dele
+  note: Piskeris, madpincet, grydeske og palet
+  link: https://www.gastrotools.dk/products/redskabssaet
+  reserved: false
+
+- title: Royal Copenhagen Stjerne Riflet sukkerskål med låg
+  note: 15 cl
+  link: https://bahne.dk/products/royal-copenhagen-stjerne-riflet-sukkerskal-med-lag-15-cl-5705140729624
+  reserved: false
+
+- title: Scanpan TO GO stempelkande
+  note: Sort
+  link: https://www.scanpan.dk/products/stempelkande
+  reserved: false
+
+- title: Scanpan CS+ gryde
+  note: 6,5 L, 26 cm
+  link: https://www.scanpan.dk/products/cs-gryde
+  reserved: false
+
+- title: Riceknife end grain skærebræt
+  note: 22,5 × 32 × 4,5 cm
+  link: https://bahne.dk/products/riceknife-end-grain-skaerebraet-l22-5-cm-5745001040451
+  reserved: false
+
+- title: House Doctor bestiksæt, HDOx
+  note: Sort/sølv
+  link: https://www.housedoctor.com/products/cutlery-set-hd-ox-black-silver-900000756
+  reserved: false
+
+- title: Scanpan Classic Induction paellapande
+  note: 8,5 L, 36 cm
+  link: https://www.scanpan.dk/products/classic-induction-paellapande
+  reserved: false
+
+- title: STOFF Nagel lysestage, 3-pak
+  note: Bruneret messing
+  link: https://bahne.dk/products/stoff-nagel-nagel-lysestage-bruneret-messing-3-pak-5745000848140
+  reserved: false
+
+- title: Gastrotools emaljeret støbejernsgryde
+  note: 4,5 L
+  link: https://www.gastrotools.dk/products/gryde-4l
+  reserved: false
+
+- title: Riceknife Eclipses III steakbestiksæt, 8 dele
+  note: Giv gerne sammen med andre
+  link: https://bahne.dk/products/riceknife-eclipses-iii-steakbestiksaet-8-dele-5745001040680
   reserved: false
