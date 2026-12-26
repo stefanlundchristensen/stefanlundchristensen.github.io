@@ -26,3 +26,6 @@ Thumbs.db
 # Local-only working folders
 generated_images/
 work/
+
+# Verification evidence (npm run verify)
+verification/evidence/

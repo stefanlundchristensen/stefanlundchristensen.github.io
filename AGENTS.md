@@ -19,6 +19,10 @@ npm run validate
 npm run preview
 ```
 
+## Verification
+
+Every pull request runs `npm run verify`: it builds the site, drives the mapped visitor journeys in a browser and saves screenshots as evidence. Run it before you open one. [verification/README.md](verification/README.md) says how it works and when to update the journey map.
+
 ## Architecture
 
 ### Framework
