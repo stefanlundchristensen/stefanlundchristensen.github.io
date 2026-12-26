@@ -1,0 +1,12 @@
+# Files a Tier A pull request may change. PROPOSED, not approved yet (PER-53).
+# One glob per line. A pull request that touches anything else is Tier B.
+
+public/wedding/wishes.yaml
+src/content/posts/**
+
+# Static images. SVG is left out because it can carry scripts; PDF because the CV is one.
+public/**/*.png
+public/**/*.jpg
+public/**/*.jpeg
+public/**/*.webp
+public/**/*.avif

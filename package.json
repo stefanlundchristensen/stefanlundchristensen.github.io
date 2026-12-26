@@ -19,7 +19,9 @@
     "check:site": "node scripts/check-site.mjs",
     "validate": "npm run audit && npm run check && npm run check:published && npm run check:contact && npm run check:components && npm run check:discovery && npm run check:mark && npm run check:wedding && npm run check:og && npm run build && npm run check:site",
     "og": "node scripts/generate-og.mjs",
-    "favicons": "node scripts/generate-favicons.mjs"
+    "favicons": "node scripts/generate-favicons.mjs",
+    "verify": "rm -rf verification/evidence && playwright test -c verification/playwright.config.mjs",
+    "verify:tier": "node verification/classify.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.0.0",
@@ -34,6 +36,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@playwright/test": "1.63.0",
     "@resvg/resvg-js": "^2.6.2",
     "@types/markdown-it": "^14.1.2",
     "@types/sanitize-html": "^2.13.0",
