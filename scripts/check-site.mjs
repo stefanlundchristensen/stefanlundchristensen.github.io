@@ -47,6 +47,14 @@ function fileFor(urlPath) {
   return null;
 }
 
+// python's http.server answers a folder that has no index.html with a 200
+// directory listing, where GitHub Pages answers 404. So a 200 does not prove
+// the build wrote the page; the route must also map to a file in dist/.
+function listingError(request, urlPath) {
+  const missing = path.posix.join('dist', urlPath, 'index.html');
+  return `${request} answered 200 with python's folder listing, not a built page: ${missing} is missing. GitHub Pages would answer 404.`;
+}
+
 function refs(html) {
   return [...html.matchAll(/\s(?:href|src)=["']([^"']+)["']/gi)].map(
     (match) => match[1],
@@ -176,6 +184,8 @@ try {
     log.push(`GET ${loc} ${response.status}`);
     if (!response.ok)
       errors.push(`sitemap loc ${loc} returned ${response.status}.`);
+    else if (!fileFor(loc))
+      errors.push(listingError(`sitemap loc ${loc}`, loc));
   }
 
   const required = [
@@ -194,6 +204,7 @@ try {
     const body = await response.text();
     log.push(`GET ${route} ${response.status} ${body.length} bytes`);
     if (!response.ok) errors.push(`GET ${route} returned ${response.status}.`);
+    else if (!fileFor(route)) errors.push(listingError(`GET ${route}`, route));
     if (route === '/' && !body.includes('Stefan Christensen')) {
       errors.push('GET / did not include the name Stefan Christensen.');
     }
