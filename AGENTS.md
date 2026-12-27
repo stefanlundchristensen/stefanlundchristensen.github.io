@@ -72,7 +72,7 @@ Custom domain: `stefanchristensen.me` (configured via `public/CNAME`)
 ### Node and dependencies
 
 - Node is pinned in one place: `volta.node` and `engines.node` in `package.json`. CI's `setup-node` reads that file, so local and CI use the same version. Bump both fields together.
-- Dependabot opens one grouped monthly pull request each for npm and GitHub Actions (`.github/dependabot.yml`).
+- Dependabot opens one grouped monthly pull request each for npm and GitHub Actions (`.github/dependabot.yml`). It skips TypeScript major versions: `@astrojs/check` and `typescript-eslint` declare TypeScript peer ranges that stop before the next major, and one out-of-range major makes `npm ci` fail for the whole group. Move TypeScript to a new major by hand once both accept it.
 
 ## /wedding
 
