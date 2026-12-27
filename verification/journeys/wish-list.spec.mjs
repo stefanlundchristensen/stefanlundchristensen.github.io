@@ -3,8 +3,7 @@ import { test, expect } from '../site.mjs';
 test('wish-list', async ({ page, shot, google }) => {
   page.on('dialog', (dialog) => dialog.accept()); // "Fjern reservationen?"
   const open = async () => {
-    await page.goto('/wedding/');
-    await page.locator('summary', { hasText: 'Gaver & ønsker' }).click();
+    await page.goto('/wedding/oenskeliste/');
     await expect(page.locator('#wishes-hint')).toBeVisible(); // shown once reservations have loaded
   };
   const wish = (title) => page.locator('#wishes li').filter({ has: page.getByText(title, { exact: true }) });

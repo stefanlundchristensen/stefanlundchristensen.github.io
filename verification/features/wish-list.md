@@ -1,12 +1,12 @@
 # Wish list
 
-A guest reserves a gift, and can undo it. The list is on `/wedding/` under "Gaver & ønsker".
+A guest reserves a gift, and can undo it. The list has its own page, `/wedding/oenskeliste/`.
 
 Script: [`journeys/wish-list.spec.mjs`](../journeys/wish-list.spec.mjs)
 
 ## Steps
 
-1. Open the wish list.
+1. Open `/wedding/oenskeliste/`.
 2. Reserve the first free wish, reload, then remove the reservation.
 3. Reserve one piece of a wish that has a quantity.
 
