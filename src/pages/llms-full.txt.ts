@@ -18,9 +18,14 @@ export async function GET(context: APIContext) {
     ].join('\n'),
   );
 
-  const body = [profileSection(siteUrl), '', '## Writing (full text)', '', fullPosts.join('\n\n---\n\n'), ''].join(
-    '\n',
-  );
+  const body = [
+    profileSection(siteUrl),
+    '',
+    '## Writing (full text)',
+    '',
+    fullPosts.join('\n\n---\n\n'),
+    '',
+  ].join('\n');
 
   return new Response(body, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

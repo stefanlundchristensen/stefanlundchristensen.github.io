@@ -7,7 +7,9 @@ export async function GET(context: APIContext) {
   const posts = await getPublishedPosts();
 
   const urls = [
-    ...sitePages().map((page) => `  <url><loc>${siteUrl}${page.path}</loc></url>`),
+    ...sitePages().map(
+      (page) => `  <url><loc>${siteUrl}${page.path}</loc></url>`,
+    ),
     ...posts.map((p) => {
       const lastmod = (p.data.updated ?? p.data.date).toISOString();
       return `  <url><loc>${siteUrl}/posts/${p.id}/</loc><lastmod>${lastmod}</lastmod></url>`;

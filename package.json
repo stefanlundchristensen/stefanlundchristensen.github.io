@@ -8,6 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "audit": "node scripts/audit.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "check": "astro check",
     "check:og": "node scripts/generate-og.mjs --check",
     "check:published": "node scripts/check-published-posts.mjs",
@@ -18,7 +21,7 @@
     "check:wedding": "node scripts/check-wedding.mjs",
     "check:wedding-tools": "python3 wedding-tools/check.py && node wedding-tools/check-form.cjs && node wedding-tools/check-wishes.cjs && node --check public/wedding/assets/site.js",
     "check:site": "node scripts/check-site.mjs",
-    "validate": "npm run audit && npm run check && npm run check:published && npm run check:contact && npm run check:components && npm run check:discovery && npm run check:mark && npm run check:wedding && npm run check:wedding-tools && npm run check:og && npm run build && npm run check:site",
+    "validate": "npm run audit && npm run lint && npm run format:check && npm run check && npm run check:published && npm run check:contact && npm run check:components && npm run check:discovery && npm run check:mark && npm run check:wedding && npm run check:wedding-tools && npm run check:og && npm run build && npm run check:site",
     "og": "node scripts/generate-og.mjs",
     "favicons": "node scripts/generate-favicons.mjs"
   },
@@ -38,10 +41,17 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@eslint/js": "^10.0.1",
     "@resvg/resvg-js": "^2.6.2",
     "@types/markdown-it": "^14.1.2",
     "@types/sanitize-html": "^2.13.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
     "wawoff2": "^2.0.1"
   },
   "volta": {

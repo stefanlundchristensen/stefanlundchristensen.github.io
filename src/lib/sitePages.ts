@@ -2,9 +2,21 @@ export type SitePage = { path: string; title: string; blurb?: string };
 
 // Titles and blurbs for the routes under src/pages. `/` is discovered, not listed.
 export const PAGE_INDEX: SitePage[] = [
-  { path: '/about/', title: 'About', blurb: "background, beliefs, and what's next" },
-  { path: '/working-with-me/', title: 'Working with me', blurb: 'communication, feedback, availability, and colleague reflections' },
-  { path: '/experience/', title: 'Experience', blurb: 'career history with dates and outcomes' },
+  {
+    path: '/about/',
+    title: 'About',
+    blurb: "background, beliefs, and what's next",
+  },
+  {
+    path: '/working-with-me/',
+    title: 'Working with me',
+    blurb: 'communication, feedback, availability, and colleague reflections',
+  },
+  {
+    path: '/experience/',
+    title: 'Experience',
+    blurb: 'career history with dates and outcomes',
+  },
   { path: '/now/', title: 'Now', blurb: 'current focus' },
   { path: '/posts/', title: 'Writing index' },
 ];

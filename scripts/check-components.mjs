@@ -6,9 +6,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const rootFlag = process.argv.indexOf('--root');
-const root = rootFlag === -1
-  ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-  : path.resolve(process.argv[rootFlag + 1]);
+const root =
+  rootFlag === -1
+    ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+    : path.resolve(process.argv[rootFlag + 1]);
 
 function walk(dir, out = []) {
   if (!statSync(dir, { throwIfNoEntry: false })?.isDirectory()) return out;
@@ -22,7 +23,9 @@ function walk(dir, out = []) {
 }
 
 const componentsDir = path.join(root, 'src/components');
-const components = readdirSync(componentsDir).filter((name) => /\.(astro|tsx|ts)$/.test(name));
+const components = readdirSync(componentsDir).filter((name) =>
+  /\.(astro|tsx|ts)$/.test(name),
+);
 const sources = walk(path.join(root, 'src')).map((file) => ({
   file,
   text: readFileSync(file, 'utf8'),
@@ -32,9 +35,14 @@ const hits = [];
 for (const name of components) {
   const stem = name.replace(/\.(astro|tsx|ts)$/, '');
   const marker = `/${stem}`;
-  const used = sources.some(({ file, text }) => !file.endsWith(path.join('components', name)) && text.includes(marker));
+  const used = sources.some(
+    ({ file, text }) =>
+      !file.endsWith(path.join('components', name)) && text.includes(marker),
+  );
   if (!used) {
-    hits.push(`${path.join('src/components', name)}: nothing imports it. Delete it, or import it from a page. RailClient, TagFilter, and SectionObserver were left behind after the homepage stopped rendering them.`);
+    hits.push(
+      `${path.join('src/components', name)}: nothing imports it. Delete it, or import it from a page. RailClient, TagFilter, and SectionObserver were left behind after the homepage stopped rendering them.`,
+    );
   }
 }
 

@@ -9,7 +9,8 @@
  */
 
 function rgba(r, g, b) {
-  return (alpha) => (alpha >= 1 ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${alpha})`);
+  return (alpha) =>
+    alpha >= 1 ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${alpha})`;
 }
 
 /** @type {Palette} */

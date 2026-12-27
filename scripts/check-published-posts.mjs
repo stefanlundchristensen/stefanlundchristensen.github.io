@@ -6,9 +6,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const rootFlag = process.argv.indexOf('--root');
-const root = rootFlag === -1
-  ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-  : path.resolve(process.argv[rootFlag + 1]);
+const root =
+  rootFlag === -1
+    ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+    : path.resolve(process.argv[rootFlag + 1]);
 
 const owner = path.normalize('src/lib/publishedPosts.ts');
 
@@ -26,11 +27,18 @@ for (const file of walk(path.join(root, 'src'))) {
   const rel = path.normalize(path.relative(root, file));
   if (rel === owner) continue;
   const text = readFileSync(file, 'utf8');
-  if (text.includes("getCollection('posts')") || text.includes('getCollection("posts")')) {
-    hits.push(`${rel}: calls getCollection('posts'). Use getPublishedPosts from src/lib/publishedPosts.ts.`);
+  if (
+    text.includes("getCollection('posts')") ||
+    text.includes('getCollection("posts")')
+  ) {
+    hits.push(
+      `${rel}: calls getCollection('posts'). Use getPublishedPosts from src/lib/publishedPosts.ts.`,
+    );
   }
   if (/\.data\.draft\b/.test(text)) {
-    hits.push(`${rel}: reads .data.draft. Use getPublishedPosts from src/lib/publishedPosts.ts so one page cannot publish a draft the others hide.`);
+    hits.push(
+      `${rel}: reads .data.draft. Use getPublishedPosts from src/lib/publishedPosts.ts so one page cannot publish a draft the others hide.`,
+    );
   }
 }
 

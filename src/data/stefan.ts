@@ -1,9 +1,11 @@
 export const STEFAN = {
   name: 'Stefan Christensen',
   role: 'SVP Product & Engineering',
-  subtitle: 'Product & engineering leader. Payments, platforms, the org work underneath.',
+  subtitle:
+    'Product & engineering leader. Payments, platforms, the org work underneath.',
   city: 'Copenhagen',
-  headline: 'I own the platform and the P&L, and build the organisation that connects them.',
+  headline:
+    'I own the platform and the P&L, and build the organisation that connects them.',
   tagline:
     'Stefan Christensen. Writing on physics, payments, working with people, and music. Based in Copenhagen.',
   longBio: [
