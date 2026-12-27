@@ -1,0 +1,7 @@
+dist/
+.astro/
+node_modules/
+public/
+wedding-tools/
+src/content/posts/
+package-lock.json

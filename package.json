@@ -9,6 +9,8 @@
     "preview": "astro preview",
     "audit": "node scripts/audit.mjs",
     "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "check": "astro check",
     "check:og": "node scripts/generate-og.mjs --check",
     "check:published": "node scripts/check-published-posts.mjs",
@@ -19,7 +21,7 @@
     "check:wedding": "node scripts/check-wedding.mjs",
     "check:wedding-tools": "python3 wedding-tools/check.py && node wedding-tools/check-form.cjs && node wedding-tools/check-wishes.cjs && node --check public/wedding/assets/site.js",
     "check:site": "node scripts/check-site.mjs",
-    "validate": "npm run audit && npm run check && npm run check:published && npm run check:contact && npm run check:components && npm run check:discovery && npm run check:mark && npm run check:wedding && npm run check:wedding-tools && npm run check:og && npm run build && npm run check:site",
+    "validate": "npm run audit && npm run lint && npm run format:check && npm run check && npm run check:published && npm run check:contact && npm run check:components && npm run check:discovery && npm run check:mark && npm run check:wedding && npm run check:wedding-tools && npm run check:og && npm run build && npm run check:site",
     "og": "node scripts/generate-og.mjs",
     "favicons": "node scripts/generate-favicons.mjs"
   },
