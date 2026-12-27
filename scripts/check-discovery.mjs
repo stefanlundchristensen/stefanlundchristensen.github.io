@@ -25,7 +25,7 @@ export function checkDiscovery(root) {
   }
   const robots = readFileSync(robotsPath, 'utf8');
   const advertised = robots.match(/^Sitemap:\s*\S+/m)?.[0].split(/\s+/)[1];
-  let advertisedPath = '';
+  let advertisedPath;
   try {
     advertisedPath = advertised ? new URL(advertised).pathname : '';
   } catch {

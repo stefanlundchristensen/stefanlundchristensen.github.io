@@ -11,7 +11,9 @@ export default function ThemeToggle() {
     const next = !dark;
     setDark(next);
     document.documentElement.setAttribute('data-theme', next ? 'dark' : '');
-    try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch {}
+    try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch {
+      // Storage throws when the browser blocks it. The theme still changes for this page.
+    }
   };
 
   return (
