@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. No install, build dependencies, API keys or serv
 - `public/wedding/assets/config.js`: public RSVP settings.
 - `build.py`: generates the HTML from one shared template. Edit copy here and run `python3 wedding-tools/build.py` from repository root. CSS and JS are edited directly in `public/wedding/assets/`. The hero uses `banquet.webp` and `banquet-800.webp` (made with `cwebp` from `banquet.png`, which is no longer referenced by any page).
 
-All directions use the custom generated banquet illustration and preserve differently coloured hands at different heights. Date and initials come from the invitation. Confirmed: Pakhus 11, start 15:00, programme order, casual dress code, toastmaster Jonas Larsen. Also confirmed: Dampfærgevej 2, ends 02:00, RSVP deadline 6 January 2027, adults only except the very youngest, questions to Stefan by phone. Still open: the wish-list link (`wishlistUrl` in `config.js`) and the wish reservation script (`wishesEndpoint` in `config.js`). The toastmaster's email is set in `config.js`, so the "Skriv til Jonas" button is shown.
+All directions use the custom generated banquet illustration and preserve differently coloured hands at different heights. Date and initials come from the invitation. Confirmed: Pakhus 11, start 15:00, programme order, casual dress code, toastmaster Jonas Larsen. Also confirmed: Dampfærgevej 2, ends 02:00, RSVP deadline 6 January 2027, adults only except the very youngest, questions to Stefan by phone. Still open: the wish reservation script (`wishesEndpoint` in `config.js`). The toastmaster's email is set in `config.js`, so the "Skriv til Jonas" button is shown.
 
 ## Local preview
 
@@ -25,7 +25,9 @@ The included `.github/workflows/wedding-pages.yml` is a **manual preview deploym
 
 ## Wish list
 
-The wishes live in `public/wedding/wishes.yaml`. To add one, copy the example block in that file, remove the `#` signs and fill in `title` (and optionally `note` and an `https` `link`). Setting `reserved: true` yourself marks a wish as taken for good: it turns grey, gets a "Reserveret" tag, loses its link, and guests cannot remove that mark. Commit the file (the GitHub web editor is enough); the page reads it when it loads, so no build step is needed. Until the file has at least one wish, the page keeps "Ønskelisten kommer her."
+The wish list is its own page, `/wedding/oenskeliste/` (built by `build.py`), and the front page links to it. The wishes live in `public/wedding/wishes.yaml`. To add one, copy the example block in that file, remove the `#` signs and fill in `title` (and optionally `note` and an `https` `link`). Setting `reserved: true` yourself marks a wish as taken for good: it turns grey, gets a "Reserveret" tag, loses its link, and guests cannot remove that mark. Commit the file (the GitHub web editor is enough); the page reads it when it loads, so no build step is needed. Until the file has at least one wish, the page keeps "Ønskelisten kommer her."
+
+Each wish has a small ink drawing: `drawing: kagefad` shows `public/wedding/assets/oensker/kagefad.svg`. Without `drawing` the card shows the heart. The drawings are made by `wedding-tools/drawings.py`; add a function there and run it to draw a new one.
 
 Add `quantity: 7` to a wish that guests may reserve in part, such as seven plates. The page then shows "2 af 7 reserveret, 5 tilbage" and asks how many when a guest reserves or removes. When all are reserved it turns grey but keeps its link, because several guests may still have to buy theirs. Without `quantity`, one reservation covers the whole wish.
 

@@ -35,13 +35,6 @@
     const pending = document.querySelector('#toastmaster-pending');
     if (pending) pending.hidden = true;
   }
-  const wishlist = document.querySelector('#wishlist-link');
-  if (wishlist && /^https:\/\/\S+$/.test(config.wishlistUrl || '')) {
-    wishlist.href = config.wishlistUrl;
-    wishlist.hidden = false;
-    const pending = document.querySelector('#wishlist-pending');
-    if (pending) pending.hidden = true;
-  }
   // Countdown to the party (15:00 Danish time). Hidden once the day has passed.
   const countdown = document.querySelector('#countdown');
   if (countdown) {
