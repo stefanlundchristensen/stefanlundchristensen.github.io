@@ -62,7 +62,7 @@ Browser QA checklist before an external demo:
 | `npm run check:wedding`       | `public/wedding/index.html` and the wish list page match `build.py`.                               |
 | `npm run check:wedding-tools` | The wedding checks in `wedding-tools/` (see below).                                                |
 | `npm run check:og`            | Open Graph cards are fresh.                                                                        |
-| `npm run check:site`          | Serves `dist/` and checks that pages and internal links resolve.                                   |
+| `npm run check:site`          | Serves `dist/` and checks pages, internal links and each post's rendered body in `rss.xml`.        |
 | `npm run og`                  | Regenerates the Open Graph cards in `public/og/`.                                                  |
 | `npm run favicons`            | Regenerates the PNG favicon fallbacks from `favicon.svg`.                                          |
 

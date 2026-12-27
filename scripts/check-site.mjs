@@ -131,6 +131,92 @@ function startServer() {
   });
 }
 
+// Feed readers get each post's whole body from <content:encoded>, which
+// src/pages/rss.xml.ts renders with markdown-it. markdown-it majors arrive in
+// the grouped Dependabot pull request (14 to 15 did) and can empty or unrender
+// those bodies while /rss.xml still answers 200. The headings in each post's
+// markdown are the expected value: every one must come out as an <hN> of the
+// same level and text, in order.
+const decodeEntities = (text) =>
+  text
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;|&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+const plainHeading = (text) =>
+  text
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`]/g, '')
+    .trim();
+
+function markdownHeadings(markdown) {
+  const body = markdown.replace(/^---\n[\s\S]*?\n---\n/, '');
+  const headings = [];
+  let fenced = false;
+  for (const line of body.split('\n')) {
+    if (/^(```|~~~)/.test(line)) fenced = !fenced;
+    const match = !fenced && line.match(/^(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/);
+    if (match) headings.push(`h${match[1].length} ${plainHeading(match[2])}`);
+  }
+  return headings;
+}
+
+function htmlHeadings(html) {
+  return [...html.matchAll(/<(h[1-6])>([\s\S]*?)<\/\1>/g)].map(
+    ([, tag, inner]) =>
+      `${tag} ${plainHeading(decodeEntities(inner.replace(/<[^>]+>/g, '')))}`,
+  );
+}
+
+function feedErrors(feedXml) {
+  const errors = [];
+  const items = new Map();
+  for (const [, item] of feedXml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const link = item.match(/<link>([^<]+)<\/link>/)?.[1] ?? '';
+    const encoded = item.match(
+      /<content:encoded>([\s\S]*?)<\/content:encoded>/,
+    )?.[1];
+    items.set(new URL(link, `https://${siteHost}`).pathname, encoded);
+  }
+  const published = readdirSync(path.join(dist, 'posts')).filter((name) =>
+    existsSync(path.join(dist, 'posts', name, 'index.html')),
+  );
+  for (const slug of published) {
+    const route = `/posts/${slug}/`;
+    if (!items.has(route)) {
+      errors.push(`rss.xml has no <item> for the published post ${route}.`);
+      continue;
+    }
+    const encoded = items.get(route);
+    if (encoded === undefined) {
+      errors.push(`rss.xml item ${route} has no <content:encoded> body.`);
+      continue;
+    }
+    const html = decodeEntities(encoded);
+    if (!/<p>[\s\S]*?\S[\s\S]*?<\/p>/.test(html)) {
+      errors.push(
+        `rss.xml item ${route} has no rendered paragraph. Its body did not come out of markdown-it as HTML.`,
+      );
+    }
+    const source = path.join(root, 'src/content/posts', `${slug}.md`);
+    if (!existsSync(source)) {
+      errors.push(
+        `dist has the post ${route}, but ${path.relative(root, source)} is missing, so its feed headings cannot be compared.`,
+      );
+      continue;
+    }
+    const expected = markdownHeadings(readFileSync(source, 'utf8'));
+    const actual = htmlHeadings(html);
+    if (expected.join('\n') !== actual.join('\n')) {
+      errors.push(
+        `rss.xml item ${route} has headings [${actual.join(' | ')}], but ${path.relative(root, source)} has [${expected.join(' | ')}].`,
+      );
+    }
+  }
+  return { errors, posts: published.length };
+}
+
 const discoveryErrors = checkDiscovery(root);
 if (discoveryErrors.length) {
   console.error(discoveryErrors.join('\n'));
@@ -149,6 +235,7 @@ const { server, origin } = await startServer().catch((error) => {
 });
 const errors = [];
 const log = [];
+let feedPosts;
 
 try {
   const htmlFiles = walk(dist).filter((file) => file.endsWith('.html'));
@@ -201,6 +288,9 @@ try {
       errors.push('GET /posts/ did not include a published essay title.');
     }
   }
+  const feed = feedErrors(await (await fetch(`${origin}/rss.xml`)).text());
+  errors.push(...feed.errors);
+  feedPosts = feed.posts;
 
   const seen = new Set();
   for (const file of htmlFiles) {
@@ -247,5 +337,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `site: served dist/ on ${origin} and resolved ${log.length} routes. Log: ${evidenceDir}/check-site.log`,
+  `site: served dist/ on ${origin} and resolved ${log.length} routes; rss.xml carries a rendered body for ${feedPosts} published posts. Log: ${evidenceDir}/check-site.log`,
 );
