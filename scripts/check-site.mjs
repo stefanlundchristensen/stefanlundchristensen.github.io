@@ -16,8 +16,7 @@ import { checkDiscovery } from './check-discovery.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const port = 8765;
-const origin = `http://127.0.0.1:${port}`;
+const serverStartLimitMs = 10_000;
 const evidenceDir = '/tmp/verify-site-evidence';
 const siteHost = 'stefanchristensen.me';
 
@@ -60,19 +59,76 @@ function ids(html) {
   );
 }
 
-async function waitForServer() {
-  for (let i = 0; i < 40; i++) {
-    try {
-      const response = await fetch(`${origin}/`);
-      if (response.ok) return;
-    } catch {
-      // the process is still binding the port
-    }
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  }
-  throw new Error(
-    `Nothing answered on ${origin}. The checker starts python3 -m http.server itself; do not reuse that port.`,
-  );
+// The server asks for port 0, so the system gives it a free port, and the
+// check reads that port from python's "Serving HTTP on ... port N" line, which
+// http.server prints only once it has bound. With a fixed port, a program
+// already holding it would answer instead, and the check would report that
+// program's pages as this build's. -u keeps the line out of python's pipe
+// buffer, which would otherwise hold it until the server exits.
+function startServer() {
+  return new Promise((resolve, reject) => {
+    const server = spawn(
+      'python3',
+      [
+        '-u',
+        '-m',
+        'http.server',
+        '0',
+        '--bind',
+        '127.0.0.1',
+        '--directory',
+        dist,
+      ],
+      { stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    let settled = false;
+    let stdout = '';
+    let stderr = '';
+    const fail = (reason) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      server.kill();
+      // A traceback ends with the error itself, such as OSError: [Errno 48]
+      // Address already in use; the frames above it do not help the reader.
+      const lastLine = stderr.trim().split('\n').at(-1);
+      const detail = lastLine ? `\npython3 said: ${lastLine}` : '';
+      reject(
+        new Error(
+          `check:site could not start its own server for dist/: ${reason}${detail}`,
+        ),
+      );
+    };
+    const timer = setTimeout(
+      () =>
+        fail(
+          `python3 -m http.server did not report a port within ${serverStartLimitMs / 1000} s.`,
+        ),
+      serverStartLimitMs,
+    );
+    server.on('error', (error) =>
+      fail(`python3 did not run (${error.message}). Install Python 3.`),
+    );
+    server.on('close', (code, signal) =>
+      fail(
+        `python3 -m http.server stopped (${signal ?? `exit code ${code}`}) before it served.`,
+      ),
+    );
+    // python logs every request to stderr for as long as it runs; reading it
+    // keeps a full pipe from stalling the server, and the tail explains a failure.
+    server.stderr.on('data', (chunk) => {
+      stderr = (stderr + chunk).slice(-4000);
+    });
+    server.stdout.on('data', (chunk) => {
+      stdout += chunk;
+      const port = stdout.match(/Serving HTTP on \S+ port (\d+)/)?.[1];
+      if (port && !settled) {
+        settled = true;
+        clearTimeout(timer);
+        resolve({ server, origin: `http://127.0.0.1:${port}` });
+      }
+    });
+  });
 }
 
 const discoveryErrors = checkDiscovery(root);
@@ -87,26 +143,14 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
-const server = spawn(
-  'python3',
-  [
-    '-m',
-    'http.server',
-    String(port),
-    '--bind',
-    '127.0.0.1',
-    '--directory',
-    dist,
-  ],
-  {
-    stdio: 'ignore',
-  },
-);
+const { server, origin } = await startServer().catch((error) => {
+  console.error(error.message);
+  process.exit(1);
+});
 const errors = [];
 const log = [];
 
 try {
-  await waitForServer();
   const htmlFiles = walk(dist).filter((file) => file.endsWith('.html'));
   const routes = htmlFiles.map(routeOf);
   const sitemap = await fetch(`${origin}/sitemap.xml`);
