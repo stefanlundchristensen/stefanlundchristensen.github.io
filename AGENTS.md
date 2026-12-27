@@ -12,7 +12,7 @@ Personal professional website for Stefan Christensen, built with Astro and deplo
 # Local development server
 npm run dev
 
-# Production validation gate: audit, Astro check, content and wedding checks, OG freshness, build
+# Production validation gate: audit, lint, format check, Astro check, content and wedding checks, OG freshness, build
 npm run validate
 
 # Preview production build locally
@@ -91,7 +91,7 @@ These ten standards are adopted for this repository. Later tasks hold to them wi
 
 1. The gate (`npm run validate`) runs on every pull request and push.
 2. Node is pinned in one place (`package.json`), the same locally and in CI.
-3. Lint and format are checked in the gate. Pending: part B of the homepage plan.
+3. Lint and format are checked in the gate.
 4. No secrets are committed, and push protection stays on.
 5. Pull requests are squash merged, with conventional commit titles.
 6. `main` changes only through pull requests with passing checks and no bypass. Pending: branch rules, part C.
