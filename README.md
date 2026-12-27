@@ -4,8 +4,8 @@ Personal website built with [Astro](https://astro.build). Copenhagen fog design:
 
 ## Requirements
 
-- Node.js 22.12 or newer (the GitHub Pages workflow uses Node 22)
-- npm
+- Node.js 22.23.4 or newer. `package.json` pins it for [Volta](https://volta.sh) (`volta.node`) and states it as `engines.node`. The GitHub Actions workflow reads the same field, so local and CI use one version.
+- npm (installed with Node)
 
 ## Quick start
 
@@ -41,9 +41,31 @@ Browser QA checklist before an external demo:
 - CV PDF link resolves.
 - RSS, sitemap, `llms.txt`, and markdown post mirrors return HTTP 200.
 
+## npm scripts
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Local development server at `http://localhost:4321`. |
+| `npm run build` | Static site in `dist/`. |
+| `npm run preview` | Serves the last build locally. |
+| `npm run validate` | The full gate; see below. CI runs it on every pull request and push. |
+| `npm run audit` | `npm audit`, failing on any advisory not on the dated allowlist in `scripts/audit.mjs`. |
+| `npm run check` | Astro type and content checks (`astro check`). |
+| `npm run check:published` | Pages read published posts only through the shared helper, so drafts stay hidden. |
+| `npm run check:contact` | The profile URL matches `src/data/stefan.ts` on every page that repeats it. |
+| `npm run check:components` | No component file sits unused. |
+| `npm run check:discovery` | `robots.txt` names the sitemap the build emits. |
+| `npm run check:mark` | The post page and layout keep the post mark. |
+| `npm run check:wedding` | `public/wedding/index.html` and the wish list page match `build.py`. |
+| `npm run check:wedding-tools` | The wedding checks in `wedding-tools/` (see below). |
+| `npm run check:og` | Open Graph cards are fresh. |
+| `npm run check:site` | Serves `dist/` and checks that pages and internal links resolve. |
+| `npm run og` | Regenerates the Open Graph cards in `public/og/`. |
+| `npm run favicons` | Regenerates the PNG favicon fallbacks from `favicon.svg`. |
+
 ## Validation and release checklist
 
-`npm run validate` runs `npm audit`, Astro type/content checks, verifies OG cards are fresh for the default card and published posts, and builds the static site.
+`npm run validate` runs, in order: `audit`, `check`, `check:published`, `check:contact`, `check:components`, `check:discovery`, `check:mark`, `check:wedding`, `check:wedding-tools`, `check:og`, `build` and `check:site`. The wedding tools check runs `wedding-tools/check.py`, `wedding-tools/check-form.cjs`, `wedding-tools/check-wishes.cjs` and `node --check public/wedding/assets/site.js`.
 
 When publishing content changes:
 
@@ -51,7 +73,27 @@ When publishing content changes:
 2. Re-run `npm run validate`.
 3. Commit the markdown/content changes and any refreshed `public/og/*.png` files together.
 
-The GitHub Actions workflow runs `npm ci` and `npm run validate`, then deploys `dist/` to GitHub Pages on pushes to `main` or manual dispatch. Actual Pages settings, DNS for `stefanchristensen.me`, and HTTPS enforcement need to be checked in GitHub/domain admin tools; do not put secrets in this repository.
+The GitHub Actions workflow (`.github/workflows/astro.yaml`) has two jobs. The `check` job runs `npm ci` and `npm run validate` on every pull request and every push to `main`. The `deploy` job runs only on pushes to `main` and deploys `dist/` to GitHub Pages; it is the only job with `pages: write` and `id-token: write`. Actual Pages settings, DNS for `stefanchristensen.me`, and HTTPS enforcement need to be checked in GitHub/domain admin tools; do not put secrets in this repository.
+
+Dependabot (`.github/dependabot.yml`) opens one grouped monthly pull request for npm and one for GitHub Actions.
+
+## How /wedding is built
+
+`/wedding/` is a static page inside this repository, in `public/wedding/`. Its two generated pages, `index.html` and `oenskeliste/index.html`, come from `wedding-tools/build.py`; run `python3 wedding-tools/build.py` from the repository root after changing them. `npm run check:wedding` fails if the committed HTML differs from what the script writes. The wish list is read from `public/wedding/wishes.yaml` when the page loads, so changing it needs no build. The RSVP form and the wish reservations use two Google Apps Scripts, set up as described in [wedding-tools/README.md](wedding-tools/README.md). Guest-facing print previews live in `public/wedding/tryk/`.
+
+## Where the private Bryllup repository fits
+
+The wedding work is split across two repositories:
+
+- **This repository** owns the live wedding site at `/wedding/`, deployed with the rest of the site.
+- **Bryllup** is a private repository that owns the print and design sources: the invitation, print pages, icons and the guest list. It is not public, so guest data never lives here.
+- Copies go **one way only, from Bryllup to this repository**, by hand. The print pages and `wedding-tools/icons.py` are the copied files. Nothing is copied back.
+
+## Pull request conventions
+
+- Pull requests are **squash merged**. The squash commit takes the pull request title, so the title is the commit message on `main`.
+- Titles follow Conventional Commits: `type(scope): summary` or `type: summary`, with `type` one of `feat`, `fix`, `chore`, `test`, `refactor`, `docs` or `perf`.
+- The `check` job must pass before a pull request is merged.
 
 ## Public copy decisions before external demos
 

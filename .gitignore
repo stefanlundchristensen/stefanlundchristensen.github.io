@@ -18,3 +18,11 @@ scripts/.fonts/
 
 # OS
 Thumbs.db
+
+# Secrets and local environment
+.env
+.env.*
+
+# Local-only working folders
+generated_images/
+work/
