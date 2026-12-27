@@ -5,7 +5,14 @@ import astro from 'eslint-plugin-astro';
 
 export default [
   {
-    ignores: ['dist/', '.astro/', 'node_modules/', 'public/', 'wedding-tools/', 'src/content/posts/'],
+    ignores: [
+      'dist/',
+      '.astro/',
+      'node_modules/',
+      'public/',
+      'wedding-tools/',
+      'src/content/posts/',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

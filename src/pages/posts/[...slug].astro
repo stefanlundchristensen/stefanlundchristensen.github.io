@@ -18,9 +18,11 @@ const morePosts = published.slice(0, 3).map((p) => ({
   slug: p.id,
   title: p.data.title,
   description: p.data.description,
-  date: p.data.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+  date: p.data.date.toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  }),
 }));
-
 ---
 
 <Post

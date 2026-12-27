@@ -1,4 +1,10 @@
-import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import {
+  existsSync,
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+  readdirSync,
+} from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
@@ -21,15 +27,24 @@ async function woff2ToTtf(woff2Path, outName) {
 }
 
 const fraunces = await woff2ToTtf(
-  path.join(root, 'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2'),
+  path.join(
+    root,
+    'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2',
+  ),
   'fraunces.ttf',
 );
 const inter = await woff2ToTtf(
-  path.join(root, 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'),
+  path.join(
+    root,
+    'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  ),
   'inter.ttf',
 );
 const interExt = await woff2ToTtf(
-  path.join(root, 'node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2'),
+  path.join(
+    root,
+    'node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2',
+  ),
   'inter-ext.ttf',
 );
 
@@ -110,7 +125,9 @@ const ogDir = path.join(root, 'public/og');
 mkdirSync(ogDir, { recursive: true });
 
 for (const file of readdirSync(postsDir).filter((f) => f.endsWith('.md'))) {
-  const meta = parseFrontmatter(readFileSync(path.join(postsDir, file), 'utf8'));
+  const meta = parseFrontmatter(
+    readFileSync(path.join(postsDir, file), 'utf8'),
+  );
   if (!meta?.title) {
     console.warn(`Skipped (no title parsed): ${file}`);
     continue;
@@ -132,5 +149,7 @@ if (checkMode) {
     process.exit(1);
   }
 
-  console.log('OG assets are fresh for the site default card and published posts.');
+  console.log(
+    'OG assets are fresh for the site default card and published posts.',
+  );
 }

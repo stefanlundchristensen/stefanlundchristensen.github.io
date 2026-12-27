@@ -43,25 +43,25 @@ Browser QA checklist before an external demo:
 
 ## npm scripts
 
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | Local development server at `http://localhost:4321`. |
-| `npm run build` | Static site in `dist/`. |
-| `npm run preview` | Serves the last build locally. |
-| `npm run validate` | The full gate; see below. CI runs it on every pull request and push. |
-| `npm run audit` | `npm audit`, failing on any advisory not on the dated allowlist in `scripts/audit.mjs`. |
-| `npm run check` | Astro type and content checks (`astro check`). |
-| `npm run check:published` | Pages read published posts only through the shared helper, so drafts stay hidden. |
-| `npm run check:contact` | The profile URL matches `src/data/stefan.ts` on every page that repeats it. |
-| `npm run check:components` | No component file sits unused. |
-| `npm run check:discovery` | `robots.txt` names the sitemap the build emits. |
-| `npm run check:mark` | The post page and layout keep the post mark. |
-| `npm run check:wedding` | `public/wedding/index.html` and the wish list page match `build.py`. |
-| `npm run check:wedding-tools` | The wedding checks in `wedding-tools/` (see below). |
-| `npm run check:og` | Open Graph cards are fresh. |
-| `npm run check:site` | Serves `dist/` and checks that pages and internal links resolve. |
-| `npm run og` | Regenerates the Open Graph cards in `public/og/`. |
-| `npm run favicons` | Regenerates the PNG favicon fallbacks from `favicon.svg`. |
+| Script                        | What it does                                                                            |
+| ----------------------------- | --------------------------------------------------------------------------------------- |
+| `npm run dev`                 | Local development server at `http://localhost:4321`.                                    |
+| `npm run build`               | Static site in `dist/`.                                                                 |
+| `npm run preview`             | Serves the last build locally.                                                          |
+| `npm run validate`            | The full gate; see below. CI runs it on every pull request and push.                    |
+| `npm run audit`               | `npm audit`, failing on any advisory not on the dated allowlist in `scripts/audit.mjs`. |
+| `npm run check`               | Astro type and content checks (`astro check`).                                          |
+| `npm run check:published`     | Pages read published posts only through the shared helper, so drafts stay hidden.       |
+| `npm run check:contact`       | The profile URL matches `src/data/stefan.ts` on every page that repeats it.             |
+| `npm run check:components`    | No component file sits unused.                                                          |
+| `npm run check:discovery`     | `robots.txt` names the sitemap the build emits.                                         |
+| `npm run check:mark`          | The post page and layout keep the post mark.                                            |
+| `npm run check:wedding`       | `public/wedding/index.html` and the wish list page match `build.py`.                    |
+| `npm run check:wedding-tools` | The wedding checks in `wedding-tools/` (see below).                                     |
+| `npm run check:og`            | Open Graph cards are fresh.                                                             |
+| `npm run check:site`          | Serves `dist/` and checks that pages and internal links resolve.                        |
+| `npm run og`                  | Regenerates the Open Graph cards in `public/og/`.                                       |
+| `npm run favicons`            | Regenerates the PNG favicon fallbacks from `favicon.svg`.                               |
 
 ## Validation and release checklist
 
@@ -111,14 +111,13 @@ Create `src/content/posts/your-post-slug.md`:
 
 ```yaml
 ---
-title: "Your Post Title"
+title: 'Your Post Title'
 date: 2026-05-07
 draft: true
-tags: ["topic"]
-categories: ["Category"]
-description: "One-line description."
+tags: ['topic']
+categories: ['Category']
+description: 'One-line description.'
 ---
-
 Your markdown content here.
 ```
 

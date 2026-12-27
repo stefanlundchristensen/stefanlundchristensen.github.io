@@ -7,7 +7,10 @@ const root = process.argv.includes('--root')
   ? process.argv[process.argv.indexOf('--root') + 1]
   : join(dirname(fileURLToPath(import.meta.url)), '..');
 
-const page = readFileSync(join(root, 'src/pages/posts/[...slug].astro'), 'utf8');
+const page = readFileSync(
+  join(root, 'src/pages/posts/[...slug].astro'),
+  'utf8',
+);
 const layout = readFileSync(join(root, 'src/layouts/Post.astro'), 'utf8');
 const drawn = layout.includes('set:html={mark}');
 const built = page.includes('renderVisual');

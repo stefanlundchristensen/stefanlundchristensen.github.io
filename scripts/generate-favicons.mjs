@@ -21,7 +21,10 @@ async function woff2ToTtf(woff2Path, outName) {
 }
 
 const fraunces = await woff2ToTtf(
-  path.join(root, 'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2'),
+  path.join(
+    root,
+    'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2',
+  ),
   'fraunces.ttf',
 );
 
@@ -35,7 +38,9 @@ function renderPng(size, outPath, background) {
   });
   const pngBuffer = resvg.render().asPng();
   writeFileSync(outPath, pngBuffer);
-  console.log(`Generated: ${path.relative(root, outPath)} (${pngBuffer.length} bytes)`);
+  console.log(
+    `Generated: ${path.relative(root, outPath)} (${pngBuffer.length} bytes)`,
+  );
 }
 
 // Tab icon stays transparent like the SVG; the touch icon gets the site

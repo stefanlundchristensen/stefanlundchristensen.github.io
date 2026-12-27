@@ -26,7 +26,10 @@ const allow = {
 
 let out;
 try {
-  out = execFileSync('npm', ['audit', '--json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+  out = execFileSync('npm', ['audit', '--json'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
 } catch (e) {
   out = e.stdout;
 }
@@ -42,7 +45,8 @@ for (const v of Object.values(report.vulnerabilities || {})) {
     else blocking.add(`${id} (${via.name}, ${via.severity}): ${via.title}`);
   }
 }
-for (const id of allowed) console.warn(`audit: allowed until ${allow[id]}: ${id}`);
+for (const id of allowed)
+  console.warn(`audit: allowed until ${allow[id]}: ${id}`);
 if (blocking.size) {
   console.error('audit: blocking advisories:\n  ' + [...blocking].join('\n  '));
   process.exit(1);
