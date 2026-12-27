@@ -12,7 +12,7 @@ Personal professional website for Stefan Christensen, built with Astro and deplo
 # Local development server
 npm run dev
 
-# Production validation gate: audit, Astro check, OG freshness, build
+# Production validation gate: audit, Astro check, content and wedding checks, OG freshness, build
 npm run validate
 
 # Preview production build locally
@@ -55,11 +55,41 @@ Defined in `src/styles/tokens.css` as CSS custom properties:
 
 ### Deployment
 GitHub Actions workflow at `.github/workflows/astro.yaml`:
-1. Triggers on push to `main` or manual dispatch
-2. `npm ci` → `npm run validate`
-3. Deploys `dist/` to GitHub Pages
+1. Triggers on pull requests to `main`, pushes to `main` and manual dispatch
+2. The `check` job runs `npm ci` → `npm run validate` on every trigger, with Node read from `package.json`
+3. The `deploy` job deploys `dist/` to GitHub Pages only on a push to `main`; it alone holds `pages: write` and `id-token: write`
 
 Custom domain: `stefanchristensen.me` (configured via `public/CNAME`)
+
+### Node and dependencies
+- Node is pinned in one place: `volta.node` and `engines.node` in `package.json`. CI's `setup-node` reads that file, so local and CI use the same version. Bump both fields together.
+- Dependabot opens one grouped monthly pull request each for npm and GitHub Actions (`.github/dependabot.yml`).
+
+## /wedding
+
+`/wedding/` is a one-off wedding page inside this repository, served from `public/wedding/` with the rest of the site.
+
+- Generated pages: `public/wedding/index.html` and `public/wedding/oenskeliste/index.html` come from `wedding-tools/build.py`. Edit `build.py` (or its inputs), run `python3 wedding-tools/build.py`, and commit the output. `npm run check:wedding` fails when they differ.
+- Hand-edited files: `public/wedding/assets/` (CSS and JavaScript), `public/wedding/tryk/` (print previews), `public/wedding/wishes.yaml` (the wish list, read at page load) and `public/wedding/assets/config.js` (public RSVP and wish endpoints).
+- Checks in the gate: `npm run check:wedding-tools` runs `wedding-tools/check.py`, `check-form.cjs`, `check-wishes.cjs` and `node --check` on `site.js`.
+- Google Apps Scripts (`wedding-tools/rsvp-apps-script.gs`, `wedding-tools/wishes-apps-script.gs`) are deployed in Google Sheets, not from this repository. Do not change their deployed URLs without updating `config.js`.
+- Guest data stays out of this repository. Print and design sources live in the private Bryllup repository; `wedding-tools/icons.py` and the print pages are copied one way, from Bryllup to here.
+- The page is public. `noindex` is not access control, so do not add guest lists or private event details.
+
+## Standards for this project
+
+These ten standards are adopted for this repository. Later tasks hold to them without being asked. Each one is met today unless noted.
+
+1. The gate (`npm run validate`) runs on every pull request and push.
+2. Node is pinned in one place (`package.json`), the same locally and in CI.
+3. Lint and format are checked in the gate. Pending: part B of the homepage plan.
+4. No secrets are committed, and push protection stays on.
+5. Pull requests are squash merged, with conventional commit titles.
+6. `main` changes only through pull requests with passing checks and no bypass. Pending: branch rules, part C.
+7. Dependencies and CI actions are kept current by Dependabot.
+8. README and AGENTS.md describe the current state, `/wedding` included.
+9. No stale branches; a branch is deleted on merge. Pending: repository settings and branch cleanup, part C.
+10. The custom domain is verified for GitHub Pages. Pending: the DNS record, part C.
 
 ## Content Guidelines
 
