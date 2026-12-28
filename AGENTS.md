@@ -94,11 +94,11 @@ These ten standards are adopted for this repository. Later tasks hold to them wi
 3. Lint and format are checked in the gate.
 4. No secrets are committed, and push protection stays on.
 5. Pull requests are squash merged, with conventional commit titles.
-6. `main` changes only through pull requests with passing checks and no bypass. Pending: branch rules, part C.
+6. `main` changes only through pull requests with passing checks and no bypass.
 7. Dependencies and CI actions are kept current by Dependabot.
 8. README and AGENTS.md describe the current state, `/wedding` included.
-9. No stale branches; a branch is deleted on merge. Pending: repository settings and branch cleanup, part C.
-10. The custom domain is verified for GitHub Pages. Pending: the DNS record, part C.
+9. No stale branches; a branch is deleted on merge.
+10. The custom domain is verified for GitHub Pages.
 
 ## Content Guidelines
 
