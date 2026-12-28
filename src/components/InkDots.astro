@@ -51,7 +51,9 @@ import { TOPICS } from '../lib/topics';
       try {
         if (choice) localStorage.setItem('ink', choice);
         else localStorage.removeItem('ink');
-      } catch {}
+      } catch {
+        // Storage throws when the browser blocks it. The choice then lasts for this page only.
+      }
       show();
     }),
   );

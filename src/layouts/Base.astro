@@ -171,9 +171,11 @@ const siteGraph = {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
         try {
-          var ink = localStorage.getItem('ink');
+          const ink = localStorage.getItem('ink');
           if (ink) document.documentElement.setAttribute('data-ink', ink);
-        } catch (e) {}
+        } catch {
+          // Storage throws when the browser blocks it. The page keeps its own ink.
+        }
       })();
     </script>
 
