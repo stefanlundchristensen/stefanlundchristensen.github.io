@@ -12,7 +12,7 @@ Preview locally from the repository root with `python3 -m http.server 8000 --dir
 
 ## Wish list
 
-The wish list is its own page, `/wedding/oenskeliste/` (built by `build.py`), and the front page links to it. The wishes live in `public/wedding/wishes.yaml`. To add one, copy the example block in that file, remove the `#` signs and fill in `title` (and optionally `note` and an `https` `link`). Setting `reserved: true` yourself marks a wish as taken for good: it turns grey, gets a "Reserveret" tag, loses its link, and guests cannot remove that mark. Commit the file through a pull request (the GitHub web editor can open one); its checks must pass before the change goes live. The page reads it when it loads, so no build step is needed. Until the file has at least one wish, the page keeps "Ønskelisten kommer her."
+The wish list is its own page, `/wedding/oenskeliste/` (built by `build.py`), and the front page links to it. The wishes live in `public/wedding/wishes.yaml`. To add one, copy the example block in that file, remove the `#` signs and fill in `title` (and optionally `note` and an `https` `link`). Setting `reserved: true` yourself marks a wish as taken for good: it turns grey, gets a "Reserveret" tag, loses its link, and guests cannot remove that mark. Commit the file through a pull request (the GitHub web editor can open one); once its check passes and it is merged, the change goes live. The page reads the file when it loads, so no build step is needed. Until the file has at least one wish, the page keeps "Ønskelisten kommer her."
 
 Each wish has a small ink drawing: `drawing: kagefad` shows `public/wedding/assets/oensker/kagefad.svg`. Without `drawing` the card shows the heart.
 
