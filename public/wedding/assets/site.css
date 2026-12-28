@@ -188,6 +188,7 @@ details p+p{margin-top:-8px}
   .wish-title{font-size:17px}
 }
 .mail-link{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:10px 20px;font-size:15px}
+.mail-link:not([href]){opacity:.5;pointer-events:none}
 
 /* Reply */
 .reply{width:auto;margin-bottom:0;background:var(--ink);color:var(--paper);padding:var(--gap) max(var(--gutter),calc((100% - 1080px)/2));border-top:10px solid var(--red)}
