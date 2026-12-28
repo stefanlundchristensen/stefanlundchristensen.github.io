@@ -8,6 +8,14 @@ updates:
       npm-dependencies:
         patterns:
           - '*'
+    ignore:
+      # @astrojs/check and typescript-eslint each declare a peer range for
+      # typescript that stops before the next major (in December 2026,
+      # ^5 || ^6 and <6.1.0). A TypeScript major in the group makes npm ci
+      # fail with ERESOLVE and holds back every other update. Move TypeScript
+      # to a new major by hand once both packages accept it.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
