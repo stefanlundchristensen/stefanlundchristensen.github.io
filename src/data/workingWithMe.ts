@@ -1,31 +1,3 @@
-export const colleagueQuotes = [
-  {
-    quote:
-      'Stefan is one of the strongest colleagues I have ever worked with. He navigates gnarly migrations, is an excellent org designer, and is a leader everyone wants to follow — because he genuinely cares for every individual on his team.',
-    role: 'VP Engineering, Pleo',
-  },
-  {
-    quote:
-      "He doesn't just solve technical problems; he solves business problems with technology. On complex decisions, Stefan brings both the technical rigor and the business judgment needed to get the right outcome.",
-    role: 'Senior Finance Business Partner',
-  },
-  {
-    quote:
-      'One of the most capable leaders I have encountered in fintech engineering. When we were stuck, he made the tough decisions that moved us forward immediately — but never at the expense of long-term stability.',
-    role: 'Staff Engineer & Architect',
-  },
-  {
-    quote:
-      'A true force multiplier. Stefan knew how to ask the right questions and provide the right guidance. He empowered people to do their best work rather than stepping in to do it for them.',
-    role: 'Data Lead, direct report',
-  },
-  {
-    quote:
-      'He knows when to coach, when to challenge, and when to roll up his sleeves and help. Stefan combines strong strategic thinking with deep empathy for the people around him — a rare combination in leadership.',
-    role: 'Product Lead, direct report',
-  },
-];
-
 export const workingGuide = [
   {
     id: 'communication',
