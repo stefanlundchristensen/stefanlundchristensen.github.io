@@ -82,7 +82,7 @@ Dependabot (`.github/dependabot.yml`) opens one grouped monthly pull request for
 
 ## How /wedding is built
 
-`/wedding/` is a static page inside this repository, in `public/wedding/`. Its two generated pages, `index.html` and `oenskeliste/index.html`, come from `wedding-tools/build.py`; run `python3 wedding-tools/build.py` from the repository root after changing them. `npm run check:wedding` fails if the committed HTML differs from what the script writes. The wish list is read from `public/wedding/wishes.yaml` when the page loads, so changing it needs no build. The RSVP form and the wish reservations use two Google Apps Scripts, set up as described in [wedding-tools/README.md](wedding-tools/README.md). Guest-facing print previews live in `public/wedding/tryk/`.
+`/wedding/` is a static page inside this repository, in `public/wedding/`. Its two generated pages, `index.html` and `oenskeliste/index.html`, come from `wedding-tools/build.py`; run `python3 wedding-tools/build.py` from the repository root after changing them. `npm run check:wedding` fails if the committed HTML differs from what the script writes. The wish list is read from `public/wedding/wishes.yaml` when the page loads, so changing it needs no build. The RSVP form and the wish reservations use two Google Apps Scripts, set up as described in [wedding-tools/README.md](wedding-tools/README.md). Guest-facing print previews live in `public/wedding/tryk/`: `index.html` is a copy of the print overview in the private Bryllup repository, and `filer/` holds its name-free print PDFs. Edit the source there, then copy.
 
 ## Where the private Bryllup repository fits
 
