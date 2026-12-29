@@ -78,7 +78,7 @@ When publishing content changes:
 
 The GitHub Actions workflow (`.github/workflows/astro.yaml`) has two jobs. The `check` job runs `npm ci` and `npm run validate` on every pull request and every push to `main`. The `deploy` job runs only on pushes to `main` and deploys `dist/` to GitHub Pages; it is the only job with `pages: write` and `id-token: write`. Actual Pages settings, DNS for `stefanchristensen.me`, and HTTPS enforcement need to be checked in GitHub/domain admin tools; do not put secrets in this repository.
 
-Dependabot (`.github/dependabot.yml`) opens one grouped monthly pull request for npm and one for GitHub Actions. It skips TypeScript major versions, because `@astrojs/check` and `typescript-eslint` declare TypeScript peer ranges that stop before the next major, and one out-of-range major makes `npm ci` fail for the whole group. Move TypeScript to a new major by hand once both accept it.
+Dependabot (`.github/dependabot.yml`) opens one grouped monthly pull request for npm and one for GitHub Actions. It skips TypeScript major versions, because `@astrojs/check` and `typescript-eslint` declare TypeScript peer ranges that stop before the next major, and one out-of-range major makes `npm ci` fail for the whole group. Move TypeScript to a new major by hand once both accept it. `package.json` overrides pin css-select 7.0.0, css-what 8.1.0 and domutils 4.1.2; Dependabot will not move those pins, and they come out once svgo declares css-what ^8.1 and css-select ^7.
 
 ## How /wedding is built
 
