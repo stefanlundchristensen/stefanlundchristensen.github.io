@@ -38,7 +38,7 @@ Browser QA checklist before an external demo:
 - Desktop and mobile widths render without horizontal overflow.
 - Side A / Side B navigation, direct Side B links, and theme toggle work.
 - The record and the arrow keys turn the sides; the ink dots change the accent in both themes.
-- CV PDF link resolves.
+- The CV PDF linked from `llms.txt` resolves.
 - RSS, sitemap, `llms.txt`, and markdown post mirrors return HTTP 200.
 
 ## npm scripts
