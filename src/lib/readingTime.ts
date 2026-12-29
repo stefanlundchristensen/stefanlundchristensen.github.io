@@ -1,5 +1,8 @@
-export function readingTime(body: string): string {
+export function readingMinutes(body: string): number {
   const words = body.trim().split(/\s+/).length;
-  const mins = Math.max(1, Math.round(words / 250));
-  return `${mins} min read`;
+  return Math.max(1, Math.round(words / 250));
+}
+
+export function readingTime(body: string): string {
+  return `${readingMinutes(body)} min read`;
 }

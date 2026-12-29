@@ -1,6 +1,6 @@
 # stefanchristensen.me
 
-Personal website built with [Astro](https://astro.build). Copenhagen fog design: soft white and blue-grey, a slate dark theme, Inter typography, and markdown-based essays. The homepage has two sides: Work & ideas and Music & life.
+Personal website built with [Astro](https://astro.build). Copenhagen fog design: soft white and blue-grey, a slate dark theme, Inter typography, and markdown-based essays. The homepage has two sides: Writing and Music.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ Browser QA checklist before an external demo:
 
 - Desktop and mobile widths render without horizontal overflow.
 - Side A / Side B navigation, direct Side B links, and theme toggle work.
-- Post reading progress moves while scrolling a post.
+- The record and the arrow keys turn the sides; the ink dots change the accent in both themes.
 - CV PDF link resolves.
 - RSS, sitemap, `llms.txt`, and markdown post mirrors return HTTP 200.
 
