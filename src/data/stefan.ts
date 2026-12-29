@@ -22,7 +22,7 @@ export const STEFAN = {
   metrics: [
     { value: '5 → 15', label: 'European markets, 11 months' },
     { value: '3×', label: 'Engineering throughput, flat headcount' },
-    { value: '70%', label: 'Card scheme cost reduction' },
+    { value: 'More than 50%', label: 'Lower yearly card scheme cost' },
     { value: '20 pts', label: 'Margin uplift on a processor migration' },
   ],
   experience: [
@@ -30,7 +30,7 @@ export const STEFAN = {
       years: '2024 — now',
       role: 'SVP Product & Engineering',
       org: 'Pleo',
-      note: 'Series C spend management. 70+ people across platform engineering, data, AI infrastructure, and regulated entities. 70% reduction in card scheme costs.',
+      note: 'Series C spend management. 70+ people across platform engineering, data, AI infrastructure, and regulated entities. More than 50% lower yearly card scheme cost.',
     },
     {
       years: '2023 — 2024',
@@ -64,7 +64,7 @@ export const STEFAN = {
     },
     {
       title: 'European payments, end-to-end',
-      body: "Built Pleo's payments platform from scratch, scaled it from 5 to 15 markets in 11 months, and took 70% out of card scheme costs in a duopoly through direct negotiation. The kind of infrastructure work that decides whether the company can scale at all.",
+      body: "Built Pleo's payments platform from scratch, scaled it from 5 to 15 markets in 11 months, and secured more than 50% lower yearly card scheme cost in a duopoly through direct negotiation. The kind of infrastructure work that decides whether the company can scale at all.",
     },
     {
       title: 'Making AI the default way a company operates',
