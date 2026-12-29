@@ -1,6 +1,6 @@
 ---
 name: verify-site
-description: Drive stefanchristensen.me locally over HTTP and prove pages, feeds, and internal links resolve. Use when changing routes, markup, the sitemap, or the wedding pages.
+description: Drive stefanchristensen.me locally over HTTP and prove pages and internal links resolve. Use when changing routes, markup, the sitemap, or the wedding pages.
 ---
 
 # Verify the site

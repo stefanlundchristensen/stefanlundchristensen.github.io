@@ -31,7 +31,7 @@ Open `http://127.0.0.1:4322/` and walk the main demo surface:
 - `/now/`
 - `/posts/`
 - a representative `/posts/<slug>/`
-- `/rss.xml`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`
+- `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`
 
 Browser QA checklist before an external demo:
 
@@ -39,7 +39,7 @@ Browser QA checklist before an external demo:
 - Side A / Side B navigation, direct Side B links, and theme toggle work.
 - The record and the arrow keys turn the sides; the ink dots change the accent in both themes.
 - The CV PDF linked from `llms.txt` resolves.
-- RSS, sitemap, `llms.txt`, and markdown post mirrors return HTTP 200.
+- Sitemap, `llms.txt`, and markdown post mirrors return HTTP 200.
 
 ## npm scripts
 
@@ -62,7 +62,7 @@ Browser QA checklist before an external demo:
 | `npm run check:wedding`       | `public/wedding/index.html` and the wish list page match `build.py`.                               |
 | `npm run check:wedding-tools` | The wedding checks in `wedding-tools/` (see below).                                                |
 | `npm run check:og`            | Open Graph cards are fresh.                                                                        |
-| `npm run check:site`          | Serves `dist/` and checks pages, internal links and each post's rendered body in `rss.xml`.        |
+| `npm run check:site`          | Serves `dist/` and checks pages and internal links.                                                |
 | `npm run og`                  | Regenerates the Open Graph cards in `public/og/`.                                                  |
 | `npm run favicons`            | Regenerates the PNG favicon fallbacks from `favicon.svg`.                                          |
 
@@ -135,5 +135,5 @@ Set `draft: false` when ready to publish.
 - Social images: `npm run og`; favicon fallbacks: `npm run favicons`.
 
 Before publishing, run `npm run build` and check the homepage, archive, an essay,
-and a personal page on mobile and desktop in both themes. Existing URLs, RSS,
+and a personal page on mobile and desktop in both themes. Existing URLs,
 Markdown mirrors, and structured metadata are retained.
