@@ -10,7 +10,7 @@ export const PAGE_INDEX: SitePage[] = [
   {
     path: '/working-with-me/',
     title: 'Working with me',
-    blurb: 'communication, feedback, availability, and colleague reflections',
+    blurb: 'communication, feedback, and availability',
   },
   {
     path: '/experience/',
