@@ -82,7 +82,7 @@ Custom domain: `stefanchristensen.me` (configured via `public/CNAME`)
 `/wedding/` is a one-off wedding page inside this repository, served from `public/wedding/` with the rest of the site.
 
 - Generated pages: `public/wedding/index.html` and `public/wedding/oenskeliste/index.html` come from `wedding-tools/build.py`. Edit `build.py` (or its inputs), run `python3 wedding-tools/build.py`, and commit the output. `npm run check:wedding` fails when they differ.
-- Hand-edited files: `public/wedding/assets/` (CSS and JavaScript), `public/wedding/tryk/` (print previews), `public/wedding/wishes.yaml` (the wish list, read at page load) and `public/wedding/assets/config.js` (public RSVP and wish endpoints).
+- Hand-edited files: `public/wedding/assets/` (CSS and JavaScript), `public/wedding/wishes.yaml` (the wish list, read at page load) and `public/wedding/assets/config.js` (public RSVP and wish endpoints).
 - Checks in the gate: `npm run check:wedding-tools` runs `wedding-tools/check.py`, `check-form.cjs`, `check-wishes.cjs` and `node --check` on `site.js`.
 - Google Apps Scripts (`wedding-tools/rsvp-apps-script.gs`, `wedding-tools/wishes-apps-script.gs`) are deployed in Google Sheets, not from this repository. Do not change their deployed URLs without updating `config.js`.
 - Guest data stays out of this repository. Print and design sources live in the private Bryllup repository; `wedding-tools/icons.py` and the print pages are copied one way, from Bryllup to here.
