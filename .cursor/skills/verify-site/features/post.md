@@ -6,7 +6,6 @@ A post page shows the essay, a link to its markdown mirror, and related posts.
 
 - `post-html`: `/posts/unglamorous-core-of-payments/` returns the essay.
 - `post-markdown`: the `.md` mirror returns the same title.
-- `post-feed`: `/rss.xml` contains the title.
 
 ## How to get to it (user POV)
 
@@ -20,8 +19,6 @@ Preconditions: preview is up on `http://127.0.0.1:4322`.
 - `curl -sS -o /tmp/verify-site-evidence/post.html -w '%{http_code}\n' http://127.0.0.1:4322/posts/unglamorous-core-of-payments/`
   Code `200`. Body contains `The Unglamorous Core of Payments` and `href="/posts/unglamorous-core-of-payments.md"`.
 - `curl -sS -o /tmp/verify-site-evidence/post.md -w '%{http_code}\n' http://127.0.0.1:4322/posts/unglamorous-core-of-payments.md`
-  Code `200`. Body contains the title.
-- `curl -sS -o /tmp/verify-site-evidence/rss.xml -w '%{http_code}\n' http://127.0.0.1:4322/rss.xml`
   Code `200`. Body contains the title.
 
 ## Gotchas

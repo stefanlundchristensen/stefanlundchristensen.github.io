@@ -14,11 +14,11 @@ const posts = defineCollection({
     description: z
       .string({
         error:
-          'Add description in frontmatter. Listings, RSS, and the meta description read it.',
+          'Add description in frontmatter. Listings and the meta description read it.',
       })
       .min(
         1,
-        'Add description in frontmatter. Listings, RSS, and the meta description read it.',
+        'Add description in frontmatter. Listings and the meta description read it.',
       ),
     linkedinPost: z.string().optional(),
     twitterPost: z.string().optional(),

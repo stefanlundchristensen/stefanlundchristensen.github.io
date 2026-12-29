@@ -193,7 +193,6 @@ None. GoatCounter was removed in July 2026; the site currently runs without anal
 - `/posts/` — writing index
 - `/posts/[slug]/` — individual posts
 - `/posts/[slug].md` — markdown mirror of each published post (for AI retrieval)
-- `/rss.xml` — RSS feed (full post content)
 - `/llms.txt`, `/llms-full.txt` — AI-readable site index / full corpus, generated from `stefan.ts` + the content collection
 - `/sitemap.xml` — custom endpoint (`src/pages/sitemap.xml.ts`) with per-post `<lastmod>`; not `@astrojs/sitemap`
 
