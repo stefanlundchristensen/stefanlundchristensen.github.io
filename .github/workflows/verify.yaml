@@ -1,0 +1,96 @@
+name: Verify pull request
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+
+  journeys:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium-headless-shell
+      - run: npm run verify
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-evidence
+          path: verification/evidence/
+          retention-days: 30
+
+  tier:
+    needs: [validate, journeys]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    outputs:
+      tier: ${{ steps.classify.outputs.tier }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Classify
+        id: classify
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          VALIDATE_RESULT: ${{ needs.validate.result }}
+          JOURNEYS_RESULT: ${{ needs.journeys.result }}
+        # The rules come from main, so a pull request cannot loosen the rules it is judged by.
+        # Only the pull request that introduces them uses its own copy.
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE"
+          rules="$RUNNER_TEMP/base/verification/classify.mjs"
+          [ -f "$rules" ] || rules=verification/classify.mjs
+          node "$rules" --base "$BASE" --head "$HEAD"
+
+  # OFF. Runs only when the repository variable TIER_A_AUTO_MERGE is exactly "true".
+  # The variable does not exist, so this job is skipped until Stefan creates it.
+  auto-merge:
+    needs: tier
+    if: >-
+      vars.TIER_A_AUTO_MERGE == 'true'
+      && needs.tier.outputs.tier == 'A'
+      && !github.event.pull_request.draft
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # The checks have passed in this run, so this merges directly. `--auto` would also need the
+      # repository's auto-merge setting. --match-head-commit refuses a commit that was not checked.
+      - run: gh pr merge ${{ github.event.pull_request.number }} --squash --match-head-commit ${{ github.event.pull_request.head.sha }}
+      # A merge made with the workflow token does not start the push-triggered deploy.
+      - run: gh workflow run astro.yaml --ref main
