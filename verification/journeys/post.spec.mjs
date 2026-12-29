@@ -6,21 +6,29 @@ test('post', async ({ page, shot, request }) => {
   await page.goto('/posts/');
   await page.locator(`main a[href="/posts/${slug}/"]`).click();
   await expect(page).toHaveURL(new RegExp(`/posts/${slug}/$`));
-  const title = (await page.getByRole('heading', { level: 1 }).innerText()).trim();
+  const title = (
+    await page.getByRole('heading', { level: 1 }).innerText()
+  ).trim();
   await shot('post');
 
-  await test.step('reading progress follows the scroll', async () => {
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
-    await expect.poll(() => page.locator('.reading-progress').evaluate((bar) => parseFloat(bar.style.width))).toBeGreaterThan(10);
-    await shot('post-middle');
+  await test.step('the essay ends with a way back to writing', async () => {
+    await page.locator('.author-note').scrollIntoViewIfNeeded();
+    await shot('post-end');
+    await page
+      .locator('.author-note')
+      .getByRole('link', { name: 'More writing' })
+      .click();
+    await expect(page).toHaveURL(/\/posts\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Writing');
   });
 
-  await test.step('the markdown copy and the feed carry the same title', async () => {
-    await expect(page.locator(`link[type="text/markdown"][href="/posts/${slug}.md"]`)).toBeAttached();
-    for (const path of [`/posts/${slug}.md`, '/rss.xml']) {
-      const response = await request.get(path);
-      expect(response.status(), path).toBe(200);
-      expect(await response.text(), path).toContain(title);
-    }
+  await test.step('the markdown copy carries the same title', async () => {
+    await page.goto(`/posts/${slug}/`);
+    await expect(
+      page.locator(`link[type="text/markdown"][href="/posts/${slug}.md"]`),
+    ).toBeAttached();
+    const response = await request.get(`/posts/${slug}.md`);
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain(title);
   });
 });

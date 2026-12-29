@@ -1,5 +1,6 @@
 // The test object every journey uses: a page that cannot reach the internet, plus `shot` for evidence.
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { test as base, expect } from '@playwright/test';
 
@@ -28,12 +29,15 @@ function fakeWishes() {
     setFrozenRows() {},
     getRange: (row, column, count) => ({
       setFontWeight() {},
-      getValues: () => rows.slice(row - 1, row - 1 + count).map((r) => [r[column - 1]]),
+      getValues: () =>
+        rows.slice(row - 1, row - 1 + count).map((r) => [r[column - 1]]),
     }),
   };
   const context = {
     console,
-    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => sheet }) },
+    SpreadsheetApp: {
+      getActiveSpreadsheet: () => ({ getSheetByName: () => sheet }),
+    },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     ContentService: {
       MimeType: { JSON: 'json' },
@@ -50,39 +54,63 @@ function fakeWishes() {
 
 export const test = base.extend({
   // What the fake Google endpoints received during this journey.
+  // Playwright needs the destructuring pattern even when a fixture takes no inputs.
+  // eslint-disable-next-line no-empty-pattern
   google: async ({}, use) => use({ wishes: fakeWishes(), rsvps: [] }),
 
-  guard: [async ({ page, baseURL, google }, use) => {
-    const { wishesEndpoint, rsvpEndpoint } = weddingConfig();
-    const unexpected = [];
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    await page.context().route('**/*', async (route) => {
-      const request = route.request();
-      const url = request.url();
-      if (new URL(url).origin === new URL(baseURL).origin) return route.continue();
-      const form = Object.fromEntries(new URLSearchParams(request.postData() || ''));
-      const answer = (body) => route.fulfill({
-        contentType: 'application/json',
-        headers: { 'access-control-allow-origin': '*' },
-        body,
+  guard: [
+    async ({ page, baseURL, google }, use) => {
+      const { wishesEndpoint, rsvpEndpoint } = weddingConfig();
+      const unexpected = [];
+      const errors = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.context().route('**/*', async (route) => {
+        const request = route.request();
+        const url = request.url();
+        if (new URL(url).origin === new URL(baseURL).origin)
+          return route.continue();
+        const form = Object.fromEntries(
+          new URLSearchParams(request.postData() || ''),
+        );
+        const answer = (body) =>
+          route.fulfill({
+            contentType: 'application/json',
+            headers: { 'access-control-allow-origin': '*' },
+            body,
+          });
+        if (url === wishesEndpoint)
+          return answer(
+            request.method() === 'POST'
+              ? google.wishes.post(form)
+              : google.wishes.get(),
+          );
+        if (url === rsvpEndpoint && request.method() === 'POST') {
+          google.rsvps.push(form);
+          return answer('{"ok":true}');
+        }
+        if (!EXPECTED_HOSTS.includes(new URL(url).hostname))
+          unexpected.push(`${request.method()} ${url}`);
+        return route.abort();
       });
-      if (url === wishesEndpoint) return answer(request.method() === 'POST' ? google.wishes.post(form) : google.wishes.get());
-      if (url === rsvpEndpoint && request.method() === 'POST') {
-        google.rsvps.push(form);
-        return answer('{"ok":true}');
-      }
-      if (!EXPECTED_HOSTS.includes(new URL(url).hostname)) unexpected.push(`${request.method()} ${url}`);
-      return route.abort();
-    });
-    await use();
-    expect(unexpected, 'requests to hosts the site is not known to use').toEqual([]);
-    expect(errors, 'uncaught errors in the page').toEqual([]);
-  }, { auto: true }],
+      await use();
+      expect(
+        unexpected,
+        'requests to hosts the site is not known to use',
+      ).toEqual([]);
+      expect(errors, 'uncaught errors in the page').toEqual([]);
+    },
+    { auto: true },
+  ],
 
-  shot: async ({ page }, use, info) => use(async (name) => {
-    const path = new URL(`verification/evidence/screenshots/${name}-${info.project.name}.png`, root).pathname;
-    await page.screenshot({ path, animations: 'disabled' });
-    await info.attach(name, { path, contentType: 'image/png' });
-  }),
+  shot: async ({ page }, use, info) =>
+    use(async (name) => {
+      const path = fileURLToPath(
+        new URL(
+          `verification/evidence/screenshots/${name}-${info.project.name}.png`,
+          root,
+        ),
+      );
+      await page.screenshot({ path, animations: 'disabled' });
+      await info.attach(name, { path, contentType: 'image/png' });
+    }),
 });

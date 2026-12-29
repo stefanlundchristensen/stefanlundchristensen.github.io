@@ -2,7 +2,9 @@ import { test, expect } from '../site.mjs';
 
 test('home', async ({ page, shot }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Stefan Christensen');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Stefan Christensen',
+  );
   await shot('home');
 
   await test.step('the music side opens and has its own address', async () => {
@@ -26,7 +28,7 @@ test('home', async ({ page, shot }) => {
   await test.step('an essay link opens that essay', async () => {
     await page.getByRole('tab', { name: 'Writing' }).click();
     const link = page.locator('#panel-a a[href^="/posts/"]').first();
-    const title = (await link.innerText()).trim();
+    const title = (await link.locator('.track-title').innerText()).trim();
     await link.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
   });

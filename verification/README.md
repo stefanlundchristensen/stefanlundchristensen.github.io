@@ -20,13 +20,13 @@ Nothing leaves the machine. The browser can only reach the local server. The wed
 
 ## Evidence
 
-| Path in `verification/evidence/` | What it is |
-| --- | --- |
-| `screenshots/` | One picture per key state, ending in `-phone` or `-desktop` |
-| `report/index.html` | Every step and its result |
-| `results.json` | The same, for scripts |
-| `server.log` | Build and server output |
-| `failures/` | Screenshot and page state of anything that failed |
+| Path in `verification/evidence/` | What it is                                                  |
+| -------------------------------- | ----------------------------------------------------------- |
+| `screenshots/`                   | One picture per key state, ending in `-phone` or `-desktop` |
+| `report/index.html`              | Every step and its result                                   |
+| `results.json`                   | The same, for scripts                                       |
+| `server.log`                     | Build and server output                                     |
+| `failures/`                      | Screenshot and page state of anything that failed           |
 
 On a pull request, download it as the `verification-evidence` artifact from the "Verify pull request" run.
 

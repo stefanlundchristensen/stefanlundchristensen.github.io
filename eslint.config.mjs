@@ -22,7 +22,7 @@ export default [
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['scripts/**/*.mjs', '*.mjs'],
+    files: ['scripts/**/*.mjs', 'verification/**/*.mjs', '*.mjs'],
     languageOptions: { globals: globals.node },
   },
 ];

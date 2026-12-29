@@ -9,13 +9,17 @@ test('wedding', async ({ page, shot, request, google }) => {
   await shot('wedding');
 
   await test.step('the calendar file downloads', async () => {
-    const response = await request.get(await page.locator('#calendar').evaluate((a) => a.href));
+    const response = await request.get(
+      await page.locator('#calendar').evaluate((a) => a.href),
+    );
     expect(response.status()).toBe(200);
     expect(await response.text()).toContain('BEGIN:VEVENT');
   });
 
   await test.step('a practical question opens', async () => {
-    const question = page.locator('details', { has: page.locator('summary', { hasText: 'Find vej' }) });
+    const question = page.locator('details', {
+      has: page.locator('summary', { hasText: 'Find vej' }),
+    });
     await question.locator('summary').click();
     await expect(question.locator('p').first()).toBeVisible();
   });
@@ -36,10 +40,17 @@ test('wedding', async ({ page, shot, request, google }) => {
     await shot('wedding-reply');
     await next.click();
     await page.locator('#rsvp-form [type=submit]').click();
-    await expect(page.locator('#form-result')).toContainText('Tak! Vi har modtaget jeres svar');
+    await expect(page.locator('#form-result')).toContainText(
+      'Tak! Vi har modtaget jeres svar',
+    );
     await shot('wedding-reply-sent');
-    expect(google.rsvps).toEqual([expect.objectContaining({
-      attendance: 'yes', names: 'Test Testesen', guest_count: '2', email: 'test@example.com',
-    })]);
+    expect(google.rsvps).toEqual([
+      expect.objectContaining({
+        attendance: 'yes',
+        names: 'Test Testesen',
+        guest_count: '2',
+        email: 'test@example.com',
+      }),
+    ]);
   });
 });
