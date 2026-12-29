@@ -1,11 +1,12 @@
 // npm audit gate with a short, dated allowlist.
 // Fails on any advisory not listed below. Remove an entry as soon as a fix ships.
 //
-// The list is empty because the patched releases are pinned in package.json overrides:
-// css-what 8.1.0, css-select 7.0.0 and domutils 4.1.2. svgo 4.1.0 still declares
-// css-what ^7 and css-select ^6, which resolve to domutils 3. Dropping the overrides
-// brings those advisories back, and this gate fails on any advisory that is not listed.
-// GHSA-fc5q-39xc-vjpf is withdrawn and npm no longer reports it; do not re-add it.
+// package.json overrides pin css-what 8.1.0, css-select 7.0.0 and domutils 4.1.2
+// because svgo 4.1.0 still declares css-what ^7 and css-select ^6, which resolve
+// to domutils 3. Remove the overrides once svgo declares css-what ^8.1 and
+// css-select ^7. Leaving the exact pins after that would force svgo below its
+// declared range. GHSA-fc5q-39xc-vjpf is withdrawn and npm no longer reports it;
+// do not re-add it.
 import { execFileSync } from 'node:child_process';
 
 const allow = {};
