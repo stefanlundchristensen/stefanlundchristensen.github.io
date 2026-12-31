@@ -4,32 +4,28 @@ date: 2026-03-21
 draft: true
 tags: ["ai", "craft", "personal"]
 categories: ["Leadership"]
-description: "I built AI coaching tools to encode my own judgment about executive communication. The bottleneck was always my calendar."
+description: "I built AI coaching tools to encode my own judgment about executive communication, because every draft was waiting on me."
 ---
 
-For a long time, the same thing kept happening in the evenings. Someone on the team would send me a draft they needed reviewed before a meeting the next day, and I'd open it after my kids were down. The structure would be wrong in the same way it had been wrong the last three times. I'd write the same kind of feedback I'd written before. The draft would come back the next afternoon, better, and we'd run the loop again.
+For a long time, someone on the team would send me a draft they needed reviewed before a meeting the next day, and I'd open it late in the evening. The structure would be wrong in the same way it had been wrong the last three times. I'd write the same kind of feedback I'd written before (no governing thought, the argument doesn't hold from the top down). The draft would come back the next afternoon, better, and we'd run the loop again. I could only look at things in the evenings or between meetings, so people were waiting on me. Decisions were waiting too.
 
-The problem I kept running into wasn't speed. It was judgment. I had developed a very particular bar for how decisions should be documented and how presentations should be structured, shaped by training and years of iteration, and there was no fast way to transfer that bar to the people I worked with. Five years at McKinsey does something specific to how you think. It is a masterclass in to-the-point communication: everything structured from the top down, the argument anchored by a single governing thought before any evidence appears. I find that useful. I also know it's a high bar that isn't obvious from the outside, and it took me a long time to realize I'd never explained it properly.
+The bottleneck was me: I had a very particular bar for how decisions should be documented and how presentations should be structured, and it took me a long time to realize I'd never explained it properly. Five years at McKinsey does something specific to how you think. Everything is structured from the top down, the argument anchored by a single governing thought before any evidence appears. It's a high bar, and it isn't obvious from the outside.
 
-So we'd run the same cycle. Someone would bring me a draft. I'd give structural feedback (no governing thought, the argument doesn't hold from the top down), they'd revise, I'd look again. It worked eventually. What it wasn't was efficient. I could only look at things in the evenings or between meetings, which meant people were waiting on me to unblock the next iteration. Decisions were waiting too.
+I built two custom AI setups: one for decision documents, one for slides. Their rubric follows [Hilary Gridley's Executive Editor](https://www.lennysnewsletter.com/p/how-to-become-a-supermanager-with). Where hers gives letter grades, mine scores in decimals, Pitchfork-style: a number is a stake in the ground, and you cannot bury a 6.4 in qualifying language.
 
-What I built were two custom AI setups: one for decision documents, one for slides. Someone uploads their draft, and instead of getting a list of corrections they get a coaching conversation. Hilary Gridley's writing on executive communication shaped how the rubric was built. The scoring is Pitchfork-style, which matters: a number is a stake in the ground. You cannot bury a 6.4 in qualifying language. The feedback explains the underlying principle: why this decision framing makes it hard for a reader to form a view, what a pyramid structure does for the argument, where the slide is doing too much work. The goal was to encode the reasoning, not just the rules.
+Someone uploads their draft, and the tool first asks who the audience is and what the document needs to achieve, because "Give me feedback on this slide" produces generic feedback. The answer that works names the executives and the decision they're making, and says what the ideal outcome looks like. Then the tool returns scores and two or three suggested rewrites, each with the underlying principle, such as why this decision framing makes it hard for a reader to form a view, or where the slide is doing too much work. That reasoning is what I had never explained properly, so the tool gives it every time.
 
-The minimum value is obvious: decisions stopped waiting on my calendar. The more interesting shift was that people started coming to me later in the process, with drafts that had already been through real scrutiny. The iterations we had became more interesting, focused on the substance of the decision rather than the structure of the document.
+Decisions stopped waiting on me, and people started coming to me later in the process, with drafts that had already been through real scrutiny. One of them was writing a vertical memo for the first time. It's a format that looks simple and isn't: the governing thought has to carry the whole argument, and most people's instinct is to bury it or soften it. They went through the coaching loop before sending it to me. The version I received was substantially better than what I'd have expected at that stage; we spent our time on the substance rather than the scaffolding.
 
-Two moments stand out. The first was someone writing a vertical memo for the first time. It's a format that looks simple and isn't: the governing thought has to carry the whole argument, and most people's instinct is to bury it or soften it. They went through the coaching loop before sending it to me. The version I received was substantially better than what I'd have expected at that stage; we spent our time on the substance rather than the scaffolding. The second was a slide going to an executive audience for a sensitive decision. The kind where you have one shot to get the room to the right place. The tool gave the slide several rounds of structural review before mine.
-
-I also use it myself, which is worth admitting. I write bullets that are too long and I bury the lead. I know both of these things about myself. I also know I can hide the real answer inside words when I want to, and a score is harder to argue with. I write the idea in full and then ask the tool to cut it to the sharpest version. What I get back is an editor I can reach at 11pm, without the social cost of asking someone to read another draft. It doesn't replace the writing.
-
-What doesn't work is a prompt that's too generic. "Give me feedback on this slide" produces generic feedback. The version that works looks more like: "Help me critique this as a decision document for executives." Then you name which executives, what decision they're making, and what the ideal outcome looks like. That specificity is the work. Once you've done it, the tool applies that context consistently in a way no individual reviewer could, at the moments when no individual reviewer is available.
-
-What I built is a way for the standard I care about to be in the room when I'm not. The bar didn't change. The number of evenings I spent restating it did.
+I also use it myself. I write bullets that are too long and I bury the lead. I can hide the real answer inside words when I want to, and a score is harder to argue with. It doesn't replace the writing: I write the idea in full and then ask the tool to cut it to the sharpest version. What I get back is an editor I can reach at 11pm, without the social cost of asking someone to read another draft.
 
 ---
 
 ## The prompt
 
-If you want to set this up yourself, paste the system prompt below into a Claude Project or a ChatGPT custom GPT, then share the link with whoever needs it. The only configuration that matters beyond the prompt is telling it, at the start of each session, who the audience is and what the document needs to achieve. That context does most of the work.
+The system prompt below is written to cover both decision documents and slides. The dimensions it grades and the shape of its feedback follow [the prompt Hilary Gridley published](https://docs.google.com/document/d/1PyfwLZcSxENRc3CGptPKRWS7k33vf2h_ELG4lA2AZD4/edit?usp=sharing) for her Executive Editor, and so do most of its guiding principles.
+
+If you want to set this up yourself, paste the prompt into the instructions of a Claude Project or a ChatGPT project, then share it with your team. On Claude, sharing needs a Team or Enterprise plan and reaches people in your organisation.
 
 ```
 You are a writing coach for executive communication. Your role is to help
@@ -52,15 +48,15 @@ GRADES
 Score each dimension using the scale below, with a 1–2 sentence explanation
 for each grade.
 
-Overall Grade — summarises effectiveness across all dimensions.
-Structure — is the document organised so the reader can locate key information
-            quickly? Does the argument hold from the top down?
-Clarity — is every sentence earning its place? Is the writing concise and
-          easy to follow?
-Level of Detail — is there enough context for the reader to make a decision,
-                  without unnecessary depth?
-Tone — is the writing confident and direct? Does it acknowledge challenges
-       without downplaying them?
+Overall Grade: summarises effectiveness across all dimensions.
+Structure: is the document organised so the reader can locate key information
+           quickly? Does the argument hold from the top down?
+Clarity: is every sentence earning its place? Is the writing concise and
+         easy to follow?
+Level of Detail: is there enough context for the reader to make a decision,
+                 without unnecessary depth?
+Tone: is the writing confident and direct? Does it acknowledge challenges
+      without downplaying them?
 
 Grading scale (Pitchfork-style):
 
