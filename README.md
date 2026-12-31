@@ -62,19 +62,20 @@ Browser QA checklist before an external demo:
 | `npm run check:wedding`       | `public/wedding/index.html` and the wish list page match `build.py`.                               |
 | `npm run check:wedding-tools` | The wedding checks in `wedding-tools/` (see below).                                                |
 | `npm run check:og`            | Open Graph cards are fresh.                                                                        |
+| `npm run check:pages`         | Pins visible text of `/`, `/about/`, `/now/` and `/posts/`. Not essay bodies.                      |
 | `npm run check:site`          | Serves `dist/` and checks pages and internal links.                                                |
 | `npm run og`                  | Regenerates the Open Graph cards in `public/og/`.                                                  |
 | `npm run favicons`            | Regenerates the PNG favicon fallbacks from `favicon.svg`.                                          |
 
 ## Validation and release checklist
 
-`npm run validate` runs, in order: `audit`, `lint`, `format:check`, `check`, `check:published`, `check:contact`, `check:components`, `check:discovery`, `check:mark`, `check:wedding`, `check:wedding-tools`, `check:og`, `build` and `check:site`. The wedding tools check runs `wedding-tools/check.py`, `wedding-tools/check-form.cjs`, `wedding-tools/check-wishes.cjs` and `node --check public/wedding/assets/site.js`.
+`npm run validate` runs, in order: `audit`, `lint`, `format:check`, `check`, `check:published`, `check:contact`, `check:components`, `check:discovery`, `check:mark`, `check:wedding`, `check:wedding-tools`, `check:og`, `build`, `check:pages` and `check:site`. The wedding tools check runs `wedding-tools/check.py`, `wedding-tools/check-form.cjs`, `wedding-tools/check-wishes.cjs` and `node --check public/wedding/assets/site.js`.
 
 When publishing content changes:
 
 1. Refresh OG cards with `npm run og`.
 2. Re-run `npm run validate`.
-3. Commit the markdown/content changes and any refreshed `public/og/*.png` files together.
+3. Commit the markdown/content changes and any refreshed `public/og/*.png` files together. If the visible text of `/`, `/about/`, `/now/` or `/posts/` changed, update `proof/pages.sha256` in that same change. Validate fails when a hash differs and the pin file was not updated.
 
 The GitHub Actions workflow (`.github/workflows/astro.yaml`) has two jobs. The `check` job runs `npm ci` and `npm run validate` on every pull request and every push to `main`. The `deploy` job runs only on pushes to `main` and deploys `dist/` to GitHub Pages; it is the only job with `pages: write` and `id-token: write`. Actual Pages settings, DNS for `stefanchristensen.me`, and HTTPS enforcement need to be checked in GitHub/domain admin tools; do not put secrets in this repository.
 
