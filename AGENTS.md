@@ -12,7 +12,7 @@ Personal professional website for Stefan Christensen, built with Astro and deplo
 # Local development server
 npm run dev
 
-# Production validation gate: audit, lint, format check, Astro check, content and wedding checks, OG freshness, build
+# Production validation gate: audit, lint, format check, Astro check, content and wedding checks, OG freshness, build, page-text pin
 npm run validate
 
 # Preview production build locally
@@ -22,6 +22,8 @@ npm run preview
 ## Verification
 
 Every pull request runs `npm run verify`: it builds the site, drives the mapped visitor journeys in a browser and saves screenshots as evidence. Run it before you open one. [verification/README.md](verification/README.md) says how it works and when to update the journey map.
+
+`npm run validate` hashes the visible text of `/`, `/about/`, `/now/` and `/posts/` and fails when a hash differs from `proof/pages.sha256` unless that file is updated in the same change. Essay bodies are not hashed.
 
 ## Architecture
 
