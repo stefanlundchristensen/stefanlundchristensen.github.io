@@ -9,58 +9,50 @@ description: "You don't prepare for a safeguarding audit the month before the au
 
 Everything in the first three parts of this series, on [what PSD3 changes](/posts/money-behind-the-balance/), [planning](/posts/planning-multi-bank-safeguarding/) and [implementation](/posts/engineering-safeguarding-for-new-payment-flows/), gets tested in one place: supervisory review and audit.
 
-When an audit lands with safeguarding findings, product work stops. Your best engineers get pulled off commercial features for quarters to fix broken reconciliations and undocumented sweeps. In serious cases, supervisors can restrict or limit your business until your controls hold. Getting ready before anyone asks is cheaper than rebuilding under a regulator's clock.
+When an audit lands with safeguarding findings, product work stops. Your best engineers get pulled off commercial features for quarters. Getting ready before anyone asks is cheaper than rebuilding under a regulator's clock.
 
-## Know what is actually audited under PSD3
+## What is actually audited
 
-Start by being clear about what the law requires. Unlike the UK, PSD3 does not create a single EU-wide standalone safeguarding audit. In the UK, the new safeguarding rules mandate annual audits by qualified auditors for firms holding more than £100,000 in customer funds, plus monthly safeguarding returns.
+PSD3 does not create one EU-wide standalone safeguarding audit, and I would not plan as if it did. Payment institutions still face annual statutory audits with separate accounting, a five-year record-keeping duty and a winding-up plan inside the authorisation file. The UK's rules are more prescriptive, and the note below sets out both.
 
-In the EU, several national regulators already require dedicated safeguarding audits, and PSD3 adds multiple layers of scrutiny across the bloc. Payment institutions face annual statutory audits with separate accounting for payment services, and statutory auditors carry reporting duties to supervisors when they spot material breaches or threats to going concern. Safeguarding controls, internal governance, and a winding-up plan also sit directly inside your authorisation and re-authorisation file, backed by a five-year record-keeping requirement.
+Auditors will still test whether your controls hold on a bad day, whatever the label on the audit.
 
-Do not let the absence of one uniform EU audit label fool your team. Auditors and supervisors will still test whether your controls hold up on a bad day.
+## The resolution pack test
 
-## Borrow the UK resolution pack as your blueprint
+The test I use: if an insolvency practitioner walked through the door tomorrow morning, could they retrieve every document within 48 hours? They would need to see where every euro sits, who owns it, which bank holds the acknowledgement letter, and how to return it to customers.
 
-The cleanest practical benchmark for audit readiness comes straight from the UK's safeguarding resolution pack, in force since May 2026.
+Even if you only operate in the EU, build a live resolution pack to that 48-hour standard. It makes the winding-up plan real and keeps operational records current instead of letting them rot in a shared drive. If your team cannot assemble it in two days while the company is healthy, nobody will assemble it when the lights go out.
 
-The test is brutally simple. If an insolvency practitioner walked through your door tomorrow morning, could they retrieve every document they need within 48 hours to see where every euro sits, who owns it, which bank holds the acknowledgement letter, and how to return it to customers?
+## The evidence trail
 
-Even if you only operate in the EU, build a live resolution pack to that 48-hour standard. It strengthens the winding-up plan PSD3 requires and keeps operational records current instead of letting them rot in a shared drive. If your team cannot assemble that package in two days while the company is healthy, an insolvency practitioner won't be able to do it when the lights go out.
+Auditors rarely fail teams because a policy was poorly phrased. They fail them because the evidence doesn't match the policy.
 
-## Build the evidence trail as a byproduct of daily work
+Five artifacts get tested again and again. Daily reconciliation logs showing liabilities, matching balances, timestamps and break resolutions. A written method for edge cases: net settlement top-ups, mixed funds, FX timing and how fast earned fees leave safeguarded accounts. Signed designation or acknowledgement letters, with periodic due diligence for each partner. A concentration-risk rationale for the split across banks or guarantees. And change-management records showing prior supervisor notice and accurate customer disclosures.
 
-Auditors rarely fail teams because a policy document was poorly phrased. They fail teams because the evidence trail doesn't match the policy.
+If answering those takes three weeks of database dumps, the process is broken. The daily run should produce and archive that evidence automatically.
 
-Five artifacts get tested again and again. First, daily reconciliation logs showing customer liabilities, matching bank balances, timestamps, and break resolutions. Second, your documented methodology for edge cases: net card settlement top-ups, mixed funds, FX timing, and how quickly earned fees leave safeguarded accounts. Third, signed bank designation or acknowledgement letters and periodic due-diligence reviews for every safeguarding partner, the same discipline the UK now requires.
+The question that caught us out was the most basic one. An auditor asked to see our risk and controls matrix. We went through it with them, and they were not happy with how it was formulated. That review became the basis of their testing. It is not an obscure edge case. Logs, dashboards and incident tickets are not structured control evidence, and an auditor needs the second.
 
-Fourth, your concentration-risk rationale showing why your funds are split across your chosen banks or guarantees, ready to be checked against the EBA's upcoming technical standards. Fifth, change-management records proving prior supervisor notice for material changes and accurate customer insolvency disclosures.
+## The dry run
 
-If answering those five questions takes three weeks of manual database dumps, your process is broken. Your daily safeguarding run should generate and archive that evidence automatically for five years.
+We have run the drill: can a stranger find every euro within 48 hours? I would run it on a random day from the last quarter, in two parts. First, pick ten customer accounts and trace their balances from funding through settlement into a safeguarding account, checking every fee, refund and top-up. Second, give an operator 48 hours to produce the liability snapshot, bank balances, signed letters and return instructions, without asking the engineers who built the system.
 
-The audit question that catches teams off guard is rarely an obscure edge case. It is the most basic ask in the book: "Let me see your risk and controls matrix, and have you formulated everything in the right way?" It surprises product and engineering teams every time. They are used to logs, dashboards, and incident tickets, not structured control evidence mapped to specific risks and formatted for an auditor to test.
-
-The fix is product parity, not compliance theater. If an auditor shows up to inspect a money flow and you cannot produce the controls or evidence, you are in trouble. That gap needs to sit on a one-to-one footing with a customer missing a core feature or a broken production flow. You do not get product and engineering teams to care by adding sign-off meetings. You get them to care by setting one clear expectation. A payment flow is not shipped until its controls and audit evidence work.
-
-## Run an internal dry run before anyone else does
-
-The best way to find weak spots without paying the regulatory price is to test yourself twice a year.
-
-Pick a random Tuesday from the last quarter and run two drills. First, challenge your reconciliation: pick ten customer accounts, trace their balances from funding through settlement into a safeguarding bank account, and verify every fee, refund, and top-up. Second, simulate an insolvency pull: give an operator 48 hours to produce the liability snapshot, bank balances, signed acknowledgement letters, and return instructions without asking the original engineers.
-
-Every gap you find in a dry run is an ordinary engineering ticket you can schedule on your own terms. Every gap an external auditor finds becomes an emergency.
+Every gap in a dry run is an ordinary ticket you can schedule. Every gap an auditor finds is an emergency.
 
 ## When manual audit habits meet automated payment systems
 
-You see a deeper tension on the other side of the table, especially in the UK. Its new safeguarding rules draw on older custody standards built for slower-moving investment firms. Many auditors and regulators still picture safeguarding through that older model: slower balances, manual steps, and human approvals from before modern software automated money movement.
+Much of the UK's model draws on older custody standards built for slower investment firms with manual sign-offs. Modern payment firms automate sweeps, ledger postings and reconciliation, so audits lean on IT controls more than on manual approvals.
 
-Modern payment and e-money firms operate differently. They run stronger payment infrastructure and automate almost the entire chain, including sweeps, ledger postings, and daily reconciliations. Safeguarding audits now rely less on manual sign-offs and much more on IT audits and IT environment controls.
+My honest question is whether conventional IT audits are built to test whether automated money flows are right. Checking access rights, deployment approvals and change tickets shows how a team manages the perimeter around its code. It says far less about whether the ledger, the sweep logic and the reconciliation engine handle edge cases without silent errors. Until IT audit catches up, operators have to own that integrity themselves, rather than assume a clean IT audit proves the money is sound.
 
-My honest question is whether conventional IT audits are built to test the integrity of automated money flows and technical systems in advanced payment firms. Checking access rights, deployment approvals, and change tickets shows how a team manages the perimeter around its code. It says far less about whether the ledger, sweep logic, and reconciliation engine handle edge cases without silent errors. Until IT audit methods catch up with automated payment infrastructure, operators have to own that technical integrity themselves rather than assuming a clean IT audit proves the money flows are sound.
+## What good looks like
 
-## What good looks like when nobody is looking
+Nobody celebrates a clean audit the way they celebrate a product launch. But the teams that treat safeguarding as infrastructure move faster than the ones that treat it as paperwork. When an auditor asks for the risk and controls matrix, or asks where customer money sits, the answer should take hours, not freeze the roadmap for six months.
 
-Safeguarding is not glamorous, and nobody celebrates a clean audit like a product launch.
+Keep the records clean from day one, and keep safeguarding ready for the day someone asks you to prove it.
 
-Yet the companies that treat safeguarding as core infrastructure move faster than the ones that treat it as paperwork. They design their ledger for tomorrow's flows, catch broken money flows the next morning, and launch new rails without retrofitting reconciliation. When an auditor asks for the risk and controls matrix or wants to know where customer money sits, they hand over the answer in hours instead of freezing the roadmap for six months.
+## Notes on the rules
 
-In payments, trust is built in the unglamorous layers customers never see. Build your ledger for the business you are growing into, keep your records clean from day one, and keep safeguarding ready for the day someone asks you to prove it.
+- PSD3 and the Payment Services Regulation were signed on 16 December 2026. On 29 December, EUR-Lex still showed signature as the latest step, so they were not yet in the Official Journal. I could not confirm publication as of 31 December 2026.
+- Payment institutions face annual statutory audits with separate accounting for payment services. Statutory auditors must report material breaches or threats to going concern to supervisors. Safeguarding controls, governance and a winding-up plan sit in the authorisation file, with five-year record-keeping.
+- UK: the resolution pack standard has been in force since May 2026. Firms with more than £100,000 of customer funds must pass annual audits by qualified auditors and file monthly safeguarding returns.
