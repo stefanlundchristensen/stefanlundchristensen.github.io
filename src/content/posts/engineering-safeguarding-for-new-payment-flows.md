@@ -7,58 +7,59 @@ categories: ["FinTech", "Payments"]
 description: "Opening a second safeguarding bank is the easy part. The real work is building a ledger and daily reconciliation engine that catches broken money flows without slowing every new product launch."
 ---
 
-In [Part 2](/posts/planning-multi-bank-safeguarding/), I argued that you should plan your safeguarding mix and start bank onboarding long before the EBA publishes its technical standards. Once the accounts are open, the harder work begins. Moving from one safeguarding bank to several exposes every shortcut hiding in your ledger, your sweeps, and your operational playbooks.
+In [Part 2](/posts/planning-multi-bank-safeguarding/), I argued that you should plan your safeguarding mix and start bank onboarding long before the EBA publishes its technical standards. Once the accounts are open, the harder work starts. Moving from one safeguarding bank to several exposes every shortcut in your ledger, your sweeps and your playbooks.
 
-If you implement safeguarding as a pile of one-off scripts, you will pay for it twice. First, every time product launches a new payment flow, reconciliation will stall the release. Second, every time a bank changes a file format or misses a cut-off, your team will spend days untangling balances by hand.
+One-off scripts cost you twice. Every new payment flow stalls the release while reconciliation gets built. Every file-format change or missed cut-off means days of untangling balances by hand.
 
-## Design reconciliation for extensibility first
+## The ledger mistake I made
 
-People always get the ledger wrong. Teams build their ledger for the payment flows they have today, not the flows they are going to have tomorrow. A growing FinTech rarely stays on one rail or one product model. It expands into new currencies, new card programs, new payout schemes, and new safeguarding partners. A ledger shaped around today's single flow breaks the moment the business moves in a new direction, and reconciliation becomes painful for years.
+I built the ledger for the flows we had, not the flows we were going to have. The mistake that hurt most was not setting up the intermediate accounts, so we could not track the money moving through them.
 
-The concrete mistake is skipping or hardcoding auxiliary accounting accounts. When you run one simple flow, it is tempting to leave out clearing, transit, suspense, fee, FX, and settlement sub-accounts and post straight between customer balances and bank accounts. That shortcut holds until your first multi-leg payout, partial refund, or currency conversion lands. Without those auxiliary accounts, timing gaps have nowhere to sit, and reconciliation cracks as soon as the product grows.
+That shortcut holds until the first multi-leg payout, partial refund or currency conversion. Without clearing, transit, suspense, fee, FX and settlement accounts, timing gaps have nowhere to sit, and reconciliation breaks as the product grows.
 
-There is a reason this happens even on strong engineering teams. Payment accounting is practitioner knowledge, closer to law than software engineering. You rarely absorb how clearing, suspense, and settlement edge cases behave from a textbook. You learn by working with real money flows over time. Even strong engineers meeting payment accounting for the first time will struggle to invent the right account structure from scratch. Having someone in the room who has lived through those edge cases lets you lay down the right setup early instead of paying for a rewrite later.
+The fix I would now make is to shape the ledger around lifecycle events. Every flow emits the same events into one ledger: customer funds received, liability created, fees earned, funds in transit, funds settled at a safeguarding bank, and funds paid out.
 
-Most FinTechs also build reconciliation backwards. They launch a product, let money flow for a few months, and then write a script to match bank statements against database tables. That works until you add a second rail, a second currency, or a second safeguarding bank.
+Reconciliation belongs in the first technical spec for a new card programme, payout rail or split settlement, not in a checklist two weeks before go-live. If every flow plugs into the same schema and matching engine, adding one becomes configuration work instead of a quarter-long accounting project.
 
-Instead, design the ledger for tomorrow's flows and treat safeguarding reconciliation as a core platform capability with a strict contract. Every payment flow in your company should emit the same lifecycle events into one ledger: customer funds received, liability created, fees earned, funds in transit, funds settled at a safeguarding bank, and funds paid out.
+Most teams build reconciliation backwards. They launch, let money flow for months, then write a script to match bank statements against database tables. That works until a second rail, currency or safeguarding bank arrives.
 
-When a new card program, payout rail, or split-settlement flow goes through design review, reconciliation belongs in the initial technical spec, never in a pre-launch checklist two weeks before go-live. Controls and auditability belong on the same one-to-one footing as customer-facing features, because a payment flow you cannot reconcile or evidence is not ready to ship. If every new flow plugs into the same ledger schema and automated matching engine, adding a flow becomes configuration work instead of a quarter-long accounting project.
+## The daily mechanics that break naive code
 
-## Nail the daily mechanics: timing, mixed funds, and net settlement
+Four edge cases break naive implementations.
 
-The safeguarding rules under PSD3 translate directly into engineering edge cases. Four of them break naive implementations.
+**Cut-offs.** Funds still held at the end of the business day after receipt must sit in a safeguarded account, or be covered by insurance or a guarantee. Sweep jobs need cut-off awareness across time zones and bank holidays, with alerts when a sweep fails before close.
 
-First is the next-business-day clock. Customer funds still held at the end of the business day after receipt must sit in a safeguarded account or be covered by insurance or a guarantee. Under PSD3, e-money issuers move onto that same end-of-next-business-day deadline, losing the five-day window they had under the old e-money rules. Your sweep jobs need clear cut-off awareness across time zones and bank holidays, with automated alerts if a sweep fails before close.
+**Mixed funds.** When one payment covers regulated services and unregulated activity, you must safeguard the part linked to payment services, or estimate it from history where the split isn't known. A spreadsheet will not survive an audit, so the split logic belongs in versioned code.
 
-Second is mixed funds. When a single incoming payment covers both regulated payment services and unregulated activities, you must safeguard the portion linked to payment services, or estimate it reliably from historical data where the exact split isn't known upfront. Hard-coding assumptions into a spreadsheet will not survive an audit; the split logic belongs in versioned code.
+**Net settlement.** Card schemes and processors deduct fees, refunds and chargebacks before they settle cash. If a processor settles net, treasury must top up the safeguarding account from operating funds so customer claims are never short.
 
-Third is net settlement. International card schemes and processors routinely deduct fees, refunds, or chargebacks before settling cash to you. PSD3 makes explicit that safeguarded funds must still match what you owe your customers. If your processor settles net, your treasury engine must top up the safeguarding account from operating funds so customer claims are never short.
+**Own money.** Once fees are earned, sweep your own funds out of safeguarded accounts promptly. Leaving your own revenue commingled is a classic audit finding.
 
-Fourth is separating your own money. Once fees are earned, sweep your own funds out of safeguarded accounts promptly, and if you participate directly in a payment system, separate own funds from customer funds in settlement accounts without undue delay. Leaving your own revenue commingled in a safeguarding account is a classic finding.
+## Multi-bank routing without losing control of liquidity
 
-## Run multi-bank topology without losing control of liquidity
+A second or third bank adds routing rules, rebalancing sweeps and statement formats on different schedules. Keep the routing deterministic. Define target bands per bank rather than rebalancing every euro every hour. Normalise every bank's statement into one internal format before it reaches reconciliation, so a third bank means writing one new parser.
 
-Adding a second or third commercial bank to reduce concentration risk changes daily treasury operations. You now have routing rules deciding where incoming settlements land, rebalancing sweeps between banks, and multiple bank statement formats arriving on different schedules.
+If you hold a central-bank settlement account as a direct participant, monitor its limits and sweep excess out well before end-of-day cut-off. The caps and penalties are in the note.
 
-Keep the routing model simple and deterministic. Define clear target bands per bank rather than rebalancing every euro every hour. Normalize every bank's statement feed into one internal format before it hits your reconciliation engine, so adding a third bank later only requires writing one new parser.
+## Daily breaks go to someone who can fix them
 
-If you hold a central-bank settlement account as a direct participant, build automated balance monitors around the ECB's holding limits. Your system should sweep excess customer funds out to commercial safeguarding banks well before end-of-day cut-off so you never breach the ECB's overnight cap of twice peak daily outgoing transfers or trigger daily penalties of 0.03 percent of the excess plus €1,000 a day.
+Our daily breaks land with the operational team. When the safeguarded balance doesn't match customer liabilities, that is not a finance chore for month-end. It goes into an owned queue with a resolution target.
 
-## Treat daily breaks as a product-health signal
+Almost every real break points to something broken in the product or a partner integration: a fee schedule changed silently, a webhook fired twice, a refund posted without a settlement leg, a payout routed through an unexpected intermediary. Fixing the root cause on a Tuesday morning stops a small leak from compounding for a month.
 
-This is where safeguarding pays you back in business value.
+## The paperwork around the code
 
-Run your internal and external reconciliations every business day, the way UK firms already must under the UK's new safeguarding rules. When the safeguarded balance doesn't match customer liabilities, don't treat it as a finance chore to clear at month-end. Route every break into an owned queue with a strict resolution SLA.
+Every safeguarding account needs a clean designation or acknowledgement letter confirming the bank has no right of set-off over customer funds. Get those signed before customer money lands, review them periodically, and back them with documented due diligence.
 
-Almost every real break points to something broken in the product or a partner integration: a fee schedule changed silently, a webhook fired twice, a refund posted without a matching settlement leg, or a partner routed a payout through an unexpected intermediary. Fixing the root cause on Tuesday morning prevents a silent leak from compounding for thirty days.
+Customers need disclosures before they sign up and before any material change, and the supervisor needs notice in advance. Wire both into your partner-onboarding and change-management runbooks, so nobody switches a safeguarding bank on a Friday afternoon without those steps.
 
-## Don't forget the contracts, disclosures, and notices
+Once the ledger is extensible, the breaks are owned and the feeds are normalised, new products ship faster and surprises stay small. [Part 4](/posts/safeguarding-audit-readiness-daily-habit/) covers how I would prove all of it to an auditor.
 
-Engineers focus on ledgers and sweeps, then get tripped up by the non-code edges that PSD3 and UK practice put front and center.
+## Notes on the rules
 
-Every safeguarding bank account needs a clean designation or acknowledgement letter confirming the bank has no right of set-off over customer funds. The UK's rules on bank acknowledgement letters are worth borrowing directly here: standardized letters, signed before customer money lands, reviewed periodically, and backed by documented third-party due diligence.
-
-Under PSD3, you must also disclose to customers before they sign up, and before any material change, how their funds are safeguarded, which country's insolvency law governs them, and where to claim if you fail. And you must notify your supervisor in advance before making material changes to your safeguarding setup. Wire those steps into your partner-onboarding and change-management runbooks so nobody switches a safeguarding bank on a Friday afternoon without triggering customer disclosures and supervisor notice.
-
-Implementation is where safeguarding stops being a policy document and becomes software you can trust. When your ledger is extensible, your daily breaks are owned, and your multi-bank feeds are normalized, new products ship faster and surprises stay small. In [Part 4](/posts/safeguarding-audit-readiness-daily-habit/), I'll cover how to prove all of it when an auditor or supervisor comes knocking.
+- PSD3 and the Payment Services Regulation were signed on 16 December 2026 and were not yet in the Official Journal on 29 December 2026, per EUR-Lex. I could not confirm publication as of 31 December 2026.
+- E-money safeguarding moves to the end of the next business day after receipt, from five business days after issuance.
+- Customers must be told upfront how funds are safeguarded, which country's insolvency law applies and where to claim. The supervisor must be notified in advance of material changes.
+- Non-commingled customer funds in settlement accounts at designated payment systems count as safeguarded (signed text, PE-CONS 72/26, Article 9(2)).
+- ECB overnight balances in a settlement account are capped at twice peak daily outgoing transfers, with daily penalties on any excess of 0.03 percent of the excess plus €1,000 a day.
+- UK: daily reconciliation of internal and external records is required under the new safeguarding rules that took effect in May 2026.
