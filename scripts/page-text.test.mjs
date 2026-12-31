@@ -9,15 +9,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import {
-  HELLO_DIGEST,
   PAGE_ROUTES,
   checkRoot,
   formatPin,
   hashBytes,
   hashVisible,
-  helloUnitCheck,
   visibleText,
 } from './page-text.mjs';
+
+const HELLO_DIGEST =
+  '185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969';
 
 const HELLP_DIGEST =
   '2113cd4a7aebc3a400a234c3de8a5c0c4d9fa8c6ca370d030aac9ab51e8c4476';
@@ -59,7 +60,6 @@ test('hashes the five bytes Hello with no newline', () => {
     hashBytes(Buffer.from('Hello\n')),
     '185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969',
   );
-  assert.equal(helloUnitCheck(), null);
   assert.equal(visibleText('<main>Hello</main>'), 'Hello');
   assert.equal(
     hashVisible('<main>Hello</main>'),

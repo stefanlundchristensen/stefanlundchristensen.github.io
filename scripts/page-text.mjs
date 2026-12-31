@@ -5,9 +5,6 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-export const HELLO_DIGEST =
-  '185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969';
-
 export const PAGE_ROUTES = ['/', '/about/', '/now/', '/posts/'];
 
 const NAMED_ENTITIES = {
@@ -31,18 +28,6 @@ const NAMED_ENTITIES = {
 
 export function hashBytes(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
-}
-
-export function helloUnitCheck() {
-  const bytes = Buffer.from('Hello');
-  if (bytes.length !== 5 || bytes.includes(0x0a)) {
-    return 'unit check: Hello must be the five bytes 48 65 6c 6c 6f, with no newline';
-  }
-  const digest = hashBytes(bytes);
-  if (digest !== HELLO_DIGEST) {
-    return `unit check: SHA-256 of Hello is ${digest}, expected ${HELLO_DIGEST}`;
-  }
-  return null;
 }
 
 function decodeCodePoint(value) {
@@ -115,9 +100,6 @@ function sameRoutes(entries) {
 
 export function checkPages({ htmlByRoute, pinText }) {
   const errors = [];
-  const hello = helloUnitCheck();
-  if (hello) errors.push(hello);
-
   const parsed = parsePin(pinText);
   errors.push(...parsed.errors);
   if (!sameRoutes(parsed.entries)) {
