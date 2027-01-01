@@ -12,7 +12,7 @@ Personal professional website for Stefan Christensen, built with Astro and deplo
 # Local development server
 npm run dev
 
-# Production validation gate: audit, lint, format check, Astro check, content, wedding, discovery and docs checks, OG freshness, build, page-text pin, internal links
+# Production validation gate: audit, lint, format check, Astro check, content, wedding, discovery and docs checks, tests of the check scripts, OG freshness, build, page-text pin, internal and meta links
 npm run validate
 
 # Preview production build locally
@@ -92,6 +92,7 @@ Custom domain: `stefanchristensen.me` (configured via `public/CNAME`)
 
 - Generated pages: `public/wedding/index.html` and `public/wedding/oenskeliste/index.html` come from `wedding-tools/build.py`. Edit `build.py` (or its inputs), run `python3 wedding-tools/build.py`, and commit the output. `npm run check:wedding` fails when they differ.
 - Hand-edited files: `public/wedding/assets/` (CSS and JavaScript), `public/wedding/wishes.yaml` (the wish list, read at page load) and `public/wedding/assets/config.js` (public RSVP and wish endpoints).
+- Lint: `npm run lint` covers `public/wedding/assets/*.js` and `wedding-tools/*.cjs`. The two `.gs` Apps Scripts are not linted: Google runs them, and their entry points (`doPost`, `doGet`) have no caller here.
 - Checks in the gate: `npm run check:wedding-tools` runs `wedding-tools/check.py`, `check-form.cjs`, `check-wishes.cjs` and `node --check` on `site.js`.
 - Google Apps Scripts (`wedding-tools/rsvp-apps-script.gs`, `wedding-tools/wishes-apps-script.gs`) are deployed in Google Sheets, not from this repository. Do not change their deployed URLs without updating `config.js`.
 - Guest data stays out of this repository. Print and design sources live in the private Bryllup repository; `wedding-tools/icons.py` and the print pages are copied one way, from Bryllup to here.
