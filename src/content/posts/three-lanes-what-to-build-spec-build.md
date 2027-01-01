@@ -9,11 +9,11 @@ description: "A three-lane operating model for one small AI-native team: what to
 
 No operating model just works, and nobody selling you a methodology will say so. Every pod-based reorg deck claims the structure is the answer. The deck never says "this depends entirely on your team's people and talent and the work in front of them," but it does, and it always has.
 
-The way to find out what your AI-native lifecycle should look like is a diagnostic: take one feature, walk it through your current process end to end, ask at each step what would change if AI could be there, and find the bottlenecks. For one small team I worked with, it produced a three-lane operating model of what to build, spec built, and build. Each lane has one owner, and each is independent enough that a team can stand them up one at a time. The model fits a three-to-five-person team well and almost certainly doesn't fit yours exactly; adapting the shape to your team is the work.
+The way to find out what your AI-native lifecycle should look like is a diagnostic: take one feature, walk it through your current process end to end, ask at each step what would change if AI could be there, and find the bottlenecks. For one small team I worked with, it produced a three-lane operating model of what to build, spec built (turning a captured idea into a plan for the interaction and the design, not the code), and build. Each lane has a lead, and each is independent enough that a team can stand them up one at a time. The model fits a three-to-five-person team well and almost certainly doesn't fit yours exactly; adapting the shape to your team is the work.
 
 ## Lane One: What to Build
 
-What to build is everything upstream of any specific feature. The job is connecting the team to the signal it already generates and turning that signal into a structured view of what to build next.
+What to build is everything upstream of any specific feature. The job is connecting the team to the signal it already generates and turning that signal into a structured view of what to build next. On the team this came from, requests lived in several tools and in people's heads, and a person triaged them by hand.
 
 Three input streams are worth setting up: ideas from anyone with a half-formed thought, conversations with customers across sales and support, and competitor research on what others in the space are shipping or not. Each feeds into the same project or view in the team's tracker, as items linked to the source so the team can go back to the original later.
 
@@ -25,7 +25,7 @@ What the agent doesn't do is decide what to build. It sorts and summarizes; a pe
 
 ## Lane Two: Spec Built
 
-Spec built picks up an item from the first lane and turns it into a tangible plan for the interaction and the design intent, and stops short of the code. The point is to make what's being built concrete enough that whoever picks up the build can take it the rest of the way without having to re-derive intent.
+Spec built picks up an item from the first lane and turns it into a tangible plan for the interaction and the design intent, and stops short of the code. The point is to make what's being built concrete enough that whoever picks up the build can take it the rest of the way without having to re-derive intent. On that team, specs were written ad hoc, and the design lived in one founder's head.
 
 Three things make this lane work.
 
@@ -39,7 +39,7 @@ The owner of this lane is whoever has the strongest combination of product sense
 
 ## Lane Three: Build
 
-Build picks up the project from the second lane and ships it.
+Build picks up the project from the second lane and ships it. On that team, each developer used an agent on their own, and the pull request flow was manual.
 
 The flow starts with a joint review of the spec: the engineer and the spec author read the project together, and the engineer pushes back on anything ambiguous before any agent touches code. This is the cheapest place to catch a fuzzy spec.
 
@@ -49,11 +49,11 @@ The engineer conducts rather than types. The real job, the one that determines w
 
 ## What Crosses the Boundary
 
-What ties the three lanes together is that an artifact crosses each boundary, never a meeting, so each lane runs at its own cadence. This is the part most teams get wrong: they set up the lanes correctly, then bridge them with a weekly handoff meeting or a Slack channel where the lanes ping each other constantly.
+What ties the three lanes together is that an artifact crosses each boundary, never a meeting, so each lane runs at its own cadence. This is the part I see teams get wrong across the industry: they set up the lanes correctly, then bridge them with a weekly handoff meeting or a Slack channel where the lanes ping each other constantly.
 
 The first handover, from "what to build" to "spec built," is a structured backlog. Its author and the spec's author don't need to meet; the backlog carries the intent.
 
-Going from "spec built" to "build" is the second handover, and the artifact is a project in the tracker. It contains the spec, the agent instruction file, the success criteria, and any reference designs, and the engineer picks it up and runs.
+Going from "spec built" to "build" is the second handover, and the artifact is a project in the tracker. It contains the spec, the success criteria, and any reference designs, and the engineer picks it up and runs. The agent instruction file stays in the repository, where the lead developer writes it.
 
 There's a third handover that teams often miss. When something ships, the loop has to close back to the input source: the customer ticket that started it, the competitor-research log entry that asked for it. Closing the loop is what keeps the first lane honest about what's worth building.
 
@@ -61,13 +61,13 @@ When the artifact is good, the lanes work without much coordination; when it is 
 
 ## Lanes on a Small Team
 
-A small team probably doesn't have a dedicated PM, a dedicated designer, a dedicated implementation lead, plus a quality engineer, plus a customer-research lead. The three-lane model can still work, because the lanes describe work. On a five-person team, one person might own "what to build" alongside their other work, another might own "spec built," and the build lane is probably split across two engineers, with one acting as conductor for any given project. The lanes give the team a way to talk about who's responsible for what without forcing the team to pretend it has more headcount than it does.
+A small team doesn't have a dedicated PM, designer, implementation lead, quality engineer and customer-research lead. The lanes still work, because they describe work, not job titles. On the team this came from, two founders led what to build, one of them also led spec built, and the lead developer led build.
 
 ## Where This Breaks
 
-The first way this breaks is tooling that resists the model: a tracker that doesn't handle project-level work or link to the repo, design tools that can't produce clickable prototypes, customer feedback that doesn't flow into the tracker. Each of these creates friction at exactly the boundaries the model depends on. Most of it is addressable, and the customer-feedback flow is worth setting up as one of the first things the team does.
+The first way this breaks is tooling that resists the model: a tracker that doesn't handle project-level work or link to the repo, design tools that can't produce clickable prototypes, customer feedback that doesn't flow into the tracker. Each of these creates friction at exactly the boundaries the model depends on. Most of it is addressable, and the customer-feedback flow is worth setting up as one of the first things the team does. On the team this came from, the blocker was the local development setup, not the AI or the spec process: the loop worked once each machine could run the build and render a frontend change. Setup left as homework didn't get done, so do it together.
 
-The second is the conductor shift, and it is where most teams stumble. The engineer's instinct, especially the experienced engineer's instinct, is to reach for the keyboard and write the code. The teams that work well in the build lane have engineers who've accepted that the work has changed, and who get more out of an hour spent on the environment than an hour spent in the editor. If the senior engineer on the team won't make that shift, the build lane backs up, and the spec lane gets blamed for it. Make sure the engineer is bought into the conductor role before standing the model up, and document the role in the team's playbook so the next engineer to join understands it.
+The second is the conductor shift, and it is where I see teams across the industry stumble most. The engineer's instinct, especially the experienced engineer's instinct, is to reach for the keyboard and write the code. The teams I see work well in the build lane have engineers who've accepted that the work has changed, and who get more out of an hour spent on the environment than an hour spent in the editor. If the senior engineer on the team won't make that shift, the build lane backs up, and the spec lane gets blamed for it. Make sure the engineer is bought into the conductor role before standing the model up, and document the role in the team's playbook so the next engineer to join understands it. Many reports find people struggle to capture the value from AI, and I think this shift is part of why: Faros AI's [2025 report](https://www.faros.ai/blog/ai-productivity-paradox-report-2025) finds that widespread individual adoption isn't translating into significant business outcomes.
 
 The third is trying to stand all three lanes up at once. The team doesn't have enough hours, and partially-set-up lanes are worse than no lanes at all. The order that works is one lane at a time, finishing each before moving to the next, starting with what to build because it's the foundation everything else sits on.
 
