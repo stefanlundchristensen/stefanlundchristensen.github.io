@@ -1,6 +1,5 @@
-// The profile URL lives in src/data/stefan.ts. Pages that paste it
-// drift: public/cv.json had a www host and a trailing slash while the
-// pages used neither, and the SEO pass left four more copies behind.
+// The profile URL lives in src/data/stefan.ts. Pages that paste it drift,
+// and so does a public copy with a www host or a trailing slash.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

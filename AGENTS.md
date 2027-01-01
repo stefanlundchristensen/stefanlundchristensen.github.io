@@ -34,7 +34,7 @@ Astro with plain HTML, CSS and small inline scripts; no UI framework ships to th
 ### Content Structure
 
 - **Blog posts**: `src/content/posts/*.md` — standard markdown with frontmatter (title, date, draft, tags, categories, description)
-- **Site data**: `src/data/stefan.ts` — bio, experience, contact, propositions
+- **Site data**: `src/data/stefan.ts` — bio, experience, education, contact, propositions. It is the source of career facts for `/experience/`, the Person JSON-LD (worksFor, jobTitle, alumniOf), `/llms.txt`, `/llms-full.txt` and `/cv.json` (JSON Resume, `src/pages/cv.json.ts`). The prose on `/about/`, `/now/` and the homepage is hand-written: when a career fact changes, check those pages too
 - **Static pages**: `src/pages/about.astro`, `experience.astro`, `now.astro`, `working-with-me.astro` — HTML content in Astro components
 
 ### Key Directories
@@ -49,7 +49,7 @@ src/
   pages/             ← routes (index, posts/[slug], about, experience, now, working-with-me, 404)
   lib/               ← shared helpers: published posts, page index, OG visuals, llms profile
   styles/            ← tokens.css (design tokens), global.css (styles)
-public/              ← CNAME, robots.txt, cv.json, files/, og/, wedding/
+public/              ← CNAME, robots.txt, og/, wedding/
 ```
 
 ### Interactive Components
@@ -213,6 +213,7 @@ None. GoatCounter was removed in July 2026; the site currently runs without anal
 - `/posts/[slug]/` — individual posts
 - `/posts/[slug].md` — markdown mirror of each published post (for AI retrieval)
 - `/llms.txt`, `/llms-full.txt` — AI-readable site index / full corpus, generated from `stefan.ts` + the content collection
+- `/cv.json` — the CV in JSON Resume shape, generated from `stefan.ts`; contact is the site and LinkedIn, no email address
 - `/sitemap.xml` — custom endpoint (`src/pages/sitemap.xml.ts`) with per-post `<lastmod>`; not `@astrojs/sitemap`
 
 ## SEO / GEO

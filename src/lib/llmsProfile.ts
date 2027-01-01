@@ -1,4 +1,5 @@
 import { STEFAN } from '../data/stefan';
+import { ORGS, SCHOOLS, orgYears, roleDates } from './career';
 
 /**
  * The shared header for /llms.txt and /llms-full.txt: who Stefan is, in the
@@ -8,9 +9,27 @@ import { STEFAN } from '../data/stefan';
 export function profileSection(siteUrl: string): string {
   const s = STEFAN;
 
-  const experience = s.experience
-    .map((e) => `- ${e.years} — ${e.role}, ${e.org}. ${e.note}`)
-    .join('\n');
+  const experience = ORGS.map((org) =>
+    [
+      `- ${orgYears(org)} — ${org.name}${org.title ? `, ${org.title}` : ''}. ${org.intro}`,
+      ...org.roles.map(
+        (role) =>
+          `  - ${roleDates(role)}: ${role.title}. ${[role.scope, ...role.results].join(' ')}`,
+      ),
+    ].join('\n'),
+  ).join('\n');
+
+  const education = SCHOOLS.map((school) => {
+    const detail = [
+      ...school.notes,
+      school.publications
+        ? `${school.publications.count} peer-reviewed publications, including ${school.publications.journal}.`
+        : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return `- ${school.degree}, ${school.school}, ${school.end}.${detail ? ` ${detail}` : ''}`;
+  }).join('\n');
 
   const metrics = s.metrics.map((m) => `- ${m.value} — ${m.label}`).join('\n');
 
@@ -27,7 +46,7 @@ export function profileSection(siteUrl: string): string {
     '',
     '## About',
     '',
-    `- Role: ${s.role} at Pleo`,
+    `- Role: ${s.role} at ${s.employer.name}`,
     `- Location: ${s.contact.location}`,
     `- LinkedIn: https://${s.contact.linkedin}`,
     `- Website: ${siteUrl}/`,
@@ -37,6 +56,10 @@ export function profileSection(siteUrl: string): string {
     '### Experience',
     '',
     experience,
+    '',
+    '### Education',
+    '',
+    education,
     '',
     '### Selected results',
     '',
