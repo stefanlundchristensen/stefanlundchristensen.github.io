@@ -1,0 +1,94 @@
+---
+import { SERIES } from '../lib/series';
+
+interface Props {
+  seriesId: string;
+  part: number;
+  // Only the parts already published; an unpublished part is shown by number alone.
+  published: Array<{ part: number; slug: string; title: string }>;
+}
+
+const { seriesId, part, published } = Astro.props;
+const series = SERIES[seriesId];
+const byPart = new Map(published.map((p) => [p.part, p]));
+const numbers = Array.from({ length: series.parts }, (_, i) => i + 1);
+---
+
+<aside class="series-box" aria-label={`Series: ${series.title}`}>
+  <p class="series-position">
+    Part {part} of {series.parts}
+  </p>
+  <p class="series-line">{series.description}</p>
+  <ol class="series-parts">
+    {numbers.map((n) => {
+      const entry = byPart.get(n);
+      if (!entry) {
+        return (
+          <li class="series-pending">
+            <span class="series-no">Part {n}</span>
+          </li>
+        );
+      }
+      if (n === part) {
+        return (
+          <li>
+            <span class="series-no">Part {n}</span>
+            <span aria-current="page">{entry.title}</span>
+          </li>
+        );
+      }
+      return (
+        <li>
+          <span class="series-no">Part {n}</span>
+          <a href={`/posts/${entry.slug}/`}>{entry.title}</a>
+        </li>
+      );
+    })}
+  </ol>
+</aside>
+
+<style>
+  .series-box {
+    margin: 28px 0 0;
+    padding: 18px 0 4px;
+    border-top: 1px solid var(--ink-15);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .series-position {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .series-line {
+    margin: 0 0 14px;
+    color: var(--ink-70);
+  }
+  .series-parts {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .series-parts li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    column-gap: 8px;
+    padding: 3px 0;
+  }
+  .series-no {
+    color: var(--ink-55);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .series-parts a {
+    color: inherit;
+    text-decoration-color: var(--ink-30);
+  }
+  .series-parts a:hover {
+    color: var(--accent);
+  }
+  .series-pending .series-no {
+    color: var(--ink-30);
+  }
+</style>

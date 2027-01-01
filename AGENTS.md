@@ -34,6 +34,7 @@ Astro with plain HTML, CSS and small inline scripts; no UI framework ships to th
 ### Content Structure
 
 - **Blog posts**: `src/content/posts/*.md` — standard markdown with frontmatter (title, date, draft, tags, categories, description)
+- **Series**: `src/data/series.json` holds each series' title, one-line description and part count. A post joins one with the optional frontmatter fields `series` and `part`; the content schema rejects an unknown series or a part outside its count
 - **Site data**: `src/data/stefan.ts` — bio, experience, education, contact, propositions. It is the source of career facts for `/experience/`, the Person JSON-LD (worksFor, jobTitle, alumniOf), `/llms.txt`, `/llms-full.txt` and `/cv.json` (JSON Resume, `src/pages/cv.json.ts`). The prose on `/about/`, `/now/` and the homepage is hand-written: when a career fact changes, check those pages too
 - **Static pages**: `src/pages/about.astro`, `experience.astro`, `now.astro`, `working-with-me.astro` — HTML content in Astro components
 
@@ -136,6 +137,8 @@ draft: false
 tags: ['tag1', 'tag2']
 categories: ['Category']
 description: 'Brief description for SEO and post listings.'
+series: 'psd3-safeguarding' # optional; with part, and only for an id in src/data/series.json
+part: 1 # optional; 1 to the series' part count
 ---
 ```
 

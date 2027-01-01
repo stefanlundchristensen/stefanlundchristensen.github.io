@@ -11,6 +11,7 @@ import { Resvg } from '@resvg/resvg-js';
 import wawoff2 from 'wawoff2';
 import { composeOgCard } from '../src/lib/visuals/ogcard.mjs';
 import { LIGHT } from '../src/lib/visuals/palette.mjs';
+import { TOPICS, topicIdOf } from '../src/lib/topicRules.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -96,8 +97,28 @@ renderPng(defaultSvg, path.join(root, 'public/og-default.png'));
 // Per-post cards
 // ---------------------------------------------------------------------------
 
-function postSvg({ title, category }) {
-  return composeOgCard({ title, category }, LIGHT);
+const SERIES = JSON.parse(
+  readFileSync(path.join(root, 'src/data/series.json'), 'utf8'),
+);
+
+function postSvg({ title, dek, label, series }) {
+  return composeOgCard({ title, dek, label, part: series }, LIGHT);
+}
+
+// One quoted or bare scalar, with its quotes removed.
+function scalar(head, key) {
+  const raw = head.match(new RegExp(`^${key}:\\s*(.+?)\\s*$`, 'm'))?.[1];
+  return raw?.replace(/^["'](.*)["']$/, '$1');
+}
+
+// An inline list such as tags: ["a", "b"].
+function list(head, key) {
+  const inner = head.match(new RegExp(`^${key}:\\s*\\[(.*)\\]\\s*$`, 'm'))?.[1];
+  if (!inner) return [];
+  return inner
+    .split(',')
+    .map((item) => item.trim().replace(/^["'](.*)["']$/, '$1'))
+    .filter(Boolean);
 }
 
 function parseFrontmatter(md) {
@@ -106,11 +127,19 @@ function parseFrontmatter(md) {
   const head = fm[1];
   // Quotes optional: an unquoted title used to fail the match and the post was
   // skipped with only a console warning.
-  const raw = head.match(/^title:\s*(.+?)\s*$/m)?.[1];
-  const title = raw?.replace(/^["'](.*)["']$/, '$1');
+  const title = scalar(head, 'title');
   const draft = /^draft:\s*true\s*$/m.test(head);
-  const category = head.match(/^categories:\s*\[\s*["']([^"']+)["']/m)?.[1];
-  return { title, draft, category };
+  const dek = scalar(head, 'description');
+  const tags = list(head, 'tags');
+  const categories = list(head, 'categories');
+  const seriesId = scalar(head, 'series');
+  const partNumber = head.match(/^part:\s*(\d+)\s*$/m)?.[1];
+  const series =
+    seriesId && partNumber
+      ? { n: Number(partNumber), of: SERIES[seriesId].parts }
+      : undefined;
+  const label = TOPICS.find((t) => t.id === topicIdOf(tags, categories)).label;
+  return { title, draft, dek, label, series };
 }
 
 const postsDir = path.join(root, 'src/content/posts');

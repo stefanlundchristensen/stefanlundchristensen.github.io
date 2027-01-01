@@ -2,6 +2,8 @@
 title: "Safeguarding Audit Readiness Is a Daily Habit, Not a Quarterly Scramble"
 date: 2026-12-29T12:00:00Z
 draft: true
+series: "psd3-safeguarding"
+part: 4
 tags: ["payments", "safeguarding", "psd3", "audit", "compliance"]
 categories: ["FinTech", "Payments"]
 description: "You don't prepare for a safeguarding audit the month before the auditor shows up. If you wait until findings land, safeguarding becomes priority zero overnight and somebody else owns your roadmap."
