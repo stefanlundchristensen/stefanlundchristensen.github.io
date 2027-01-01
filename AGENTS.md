@@ -29,7 +29,7 @@ Every pull request runs `npm run verify`: it builds the site, drives the mapped 
 
 ### Framework
 
-Astro with React islands for interactive components. Static output deployed to GitHub Pages.
+Astro with plain HTML, CSS and small inline scripts; no UI framework ships to the browser. Static output deployed to GitHub Pages.
 
 ### Content Structure
 
@@ -52,11 +52,9 @@ src/
 public/              ← CNAME, robots.txt, cv.json, files/, og/, wedding/
 ```
 
-### Interactive Components (React Islands)
+### Interactive Components
 
-- `ThemeToggle.tsx` — light and dark theme (`client:load` from the header)
-
-The rest is plain Astro with small inline scripts: `InkDots.astro` (accent picker), `CopenhagenTime.astro` (family-time line, logic in `src/lib/copenhagenTime.ts`), `PaymentWalk.astro` (steps under the payments essay).
+There are no React islands. Every interactive part is plain Astro with a small inline script: the light and dark toggle in `SiteHeader.astro` (it stores the theme in `localStorage`; the pre-paint script in `Base.astro` applies it), `InkDots.astro` (accent picker), `CopenhagenTime.astro` (family-time line, logic in `src/lib/copenhagenTime.ts`), `PaymentWalk.astro` (steps under the payments essay).
 
 Each essay takes its accent from its topic, derived from frontmatter in `src/lib/topics.ts`. The "now on the turntable" line and the sleeve notes are edited by hand in `src/data/music.ts`. Set `updated:` in a post's frontmatter to show "Last refined".
 

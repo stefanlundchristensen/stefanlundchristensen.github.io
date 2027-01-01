@@ -18,10 +18,16 @@ test('home', async ({ page, shot }) => {
   });
 
   await test.step('dark mode switches on and is remembered', async () => {
-    await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+    const toggle = page.getByRole('button', { name: 'Switch to dark mode' });
+    await expect(toggle).toHaveAttribute('title', 'Dark mode');
+    await toggle.click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(toggle).toHaveCount(0);
+    const back = page.getByRole('button', { name: 'Switch to light mode' });
+    await expect(back).toHaveAttribute('title', 'Light mode');
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(back).toHaveText('☀');
     await shot('home-dark');
   });
 
@@ -31,5 +37,25 @@ test('home', async ({ page, shot }) => {
     const title = (await link.locator('.track-title').innerText()).trim();
     await link.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+  });
+
+  await test.step('the theme still switches when storage is blocked', async () => {
+    await page.addInitScript(() => {
+      const blocked = () => {
+        throw new DOMException('Blocked', 'SecurityError');
+      };
+      Storage.prototype.getItem = blocked;
+      Storage.prototype.setItem = blocked;
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-theme',
+      'dark',
+    );
+    await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(
+      page.getByRole('button', { name: 'Switch to light mode' }),
+    ).toBeVisible();
   });
 });
