@@ -1,0 +1,41 @@
+{
+  "title": "From the tap to the gap",
+  "intro": "What the customer sees at each stage, and what the essay says happens underneath. It doesn’t say which stage took the €29.15.",
+  "lanes": [
+    "What the customer sees",
+    "What happens underneath"
+  ],
+  "verbatim": false,
+  "steps": [
+    {
+      "name": "The tap",
+      "a": "A single instant action.",
+      "b": "The card decides which wallet to charge, based on the merchant’s currency, the available balances, and the FX implications."
+    },
+    {
+      "name": "Authorisation",
+      "a": "An amount, at the tap.",
+      "b": "The checkout, the app, the receipt: none of that is the moment money moves."
+    },
+    {
+      "name": "Fees",
+      "a": "Nothing on the receipt.",
+      "b": "A fee is applied somewhere along the chain: the card scheme’s, the issuer’s, an intermediary’s."
+    },
+    {
+      "name": "Settlement",
+      "a": "A posted amount that differs from the one at the tap.",
+      "b": "The settlement chain takes days. The FX rate has moved since authorisation."
+    },
+    {
+      "name": "The return",
+      "a": "Money back, in a slightly different shape than it left.",
+      "b": "Something downstream rejected the payment. It comes back ten days later at a different FX rate, and the two sides of the entry don’t square."
+    },
+    {
+      "name": "The gap",
+      "a": "€81.22, where the customer expected €110.37.",
+      "b": "€29.15 to explain line by line: which rail, which intermediary, which timestamp, which FX source, which fee."
+    }
+  ]
+}
