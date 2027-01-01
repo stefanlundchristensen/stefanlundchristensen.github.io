@@ -116,7 +116,7 @@ function scalar(head, key) {
 function list(head, key, file) {
   if (!new RegExp(`^${key}:`, 'm').test(head)) return [];
   const inner = head.match(new RegExp(`^${key}:\\s*\\[(.*)\\]\\s*$`, 'm'))?.[1];
-  if (!inner) {
+  if (inner === undefined) {
     throw new Error(
       `${file}: ${key} must be one inline list on one line, such as ${key}: ["a", "b"].`,
     );
