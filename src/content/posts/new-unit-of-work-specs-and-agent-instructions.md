@@ -47,7 +47,7 @@ Who owns the instruction file is an org-design question for the next year. It is
 
 When either document ends up owned by only one side, the other side stops engaging with it. The instruction file becomes a system prompt that the engineer maintains and the PM never reads, or the spec becomes a brief the PM writes and the engineer ignores. Both are common.
 
-What's working in practice is co-ownership: the spec and the instruction file are written and reviewed by both a PM and an engineer, and most of the drafting falls to the PM and the engineer who can each work in the other's field.
+What I've seen working is co-ownership: the spec and the instruction file are written and reviewed by both a PM and an engineer, and most of the drafting falls to the PM and the engineer who can each work in the other's field. On one small team I worked with, a founder wrote the specs and the lead developer owned the instruction file, and the two reviewed specs together.
 
 ## What Reviews Look Like Now
 
@@ -65,4 +65,4 @@ I suspect the teams that don't make this shift end up with the worst of both wor
 
 ## The Shift Starts With One Project
 
-The shift can't be adopted in one big move, because writing tickets and reviewing PRs is what the team is used to. The smaller move is one project the team is about to build anyway: a project spec and a co-owned instruction file instead of a ticket queue, and a spec review run the way a code review used to be. On the teams I've seen try this, the argument about whether it's worth it ends somewhere in the first spec review, when someone catches a scoping problem that would have cost a week.
+The shift can't be adopted in one big move, because writing tickets and reviewing PRs is what the team is used to. The smaller move is one project the team is about to build anyway: a project spec and a co-owned instruction file instead of a ticket queue, and a spec review run the way a code review used to be. On the teams I've seen try this, the argument about whether it's worth it ends somewhere in the first spec review, when someone catches a scoping problem that would have cost a week. What gets caught is usually a case nobody wrote down, such as a double presentment (the same payment presented twice) or an offline payment in a payments flow, or an agent trying to solve for the world.
