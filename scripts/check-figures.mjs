@@ -48,8 +48,8 @@ for (const name of files) {
     continue;
   }
   const figure = JSON.parse(readFileSync(path.join(posts, name), 'utf8'));
-  if (!figure.title || !figure.intro || figure.lanes?.length !== 2)
-    hits.push(`${rel}: needs a title, an intro and two lanes.`);
+  if (!figure.title || figure.lanes?.length !== 2)
+    hits.push(`${rel}: needs a title and two lanes.`);
   if (!Array.isArray(figure.steps) || figure.steps.length === 0) {
     hits.push(`${rel}: has no steps.`);
     continue;

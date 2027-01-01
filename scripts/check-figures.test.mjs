@@ -1,5 +1,4 @@
-// Intent: a step figure says only what its essay says (the task that added the
-// figures: "each step's words come from its essay only, with no new claim").
+// Intent: a step figure says only what its essay says.
 // Each test writes one essay and figure into a scratch root, using sentences
 // from the published Faster Payments essay, and reads the check's answer.
 import { test, beforeEach, afterEach } from 'node:test';

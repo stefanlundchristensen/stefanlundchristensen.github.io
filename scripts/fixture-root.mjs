@@ -1,5 +1,5 @@
-// Shared by the tests of check-contact, check-published-posts and
-// check-discovery. Each of those checks reads a repository root; these helpers
+// Shared by the tests of check-contact, check-published-posts,
+// check-discovery and check-figures. Each of those checks reads a repository root; these helpers
 // copy the real files it reads into a scratch root, so a test seeds one defect
 // into real data and reads the check's answer.
 import { spawnSync } from 'node:child_process';
@@ -21,7 +21,7 @@ export const repoRoot = path.resolve(
 );
 
 // `paths` are repo-relative files or folders. Posts are left out of src/ because
-// no check reads them and they are most of its size.
+// they are most of its size; a test that needs one writes it (check-figures).
 export function scratchRoot(paths) {
   const root = mkdtempSync(path.join(tmpdir(), 'check-fixture-'));
   for (const rel of paths) {
