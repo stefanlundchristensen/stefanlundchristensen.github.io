@@ -361,6 +361,9 @@ a:hover {
   padding: 12px;
   border-bottom: 1px solid var(--ink-15);
   text-align: left;
+  /* A table fills the column with no scroll container, so a cell must be able to shrink:
+     "break-word" does not lower a column's minimum width, "anywhere" does. */
+  overflow-wrap: anywhere;
 }
 .post-body th:first-child,
 .post-body td:first-child {
