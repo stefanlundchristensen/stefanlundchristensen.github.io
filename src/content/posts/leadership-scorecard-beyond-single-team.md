@@ -33,7 +33,7 @@ The pattern is consistent: leadership creates a strategy deck, sets OKRs, commun
 
 The problem is rarely that people don't understand the words. They can't see what actually changes in the world.
 
-I learned a structure from Ebi Atawodi on Lenny's Podcast that changed how I communicate direction: tell it as a story with three beats. Where we are now and what's broken. What we're going to do about it. How the world looks after. When you can tell your strategy as a story with a clear before, during, and after, people can retell it. They can explain it to new hires. They can make decisions aligned with it without asking you.
+I learned a structure from Ebi Atawodi on Lenny's Podcast[^atawodi] that changed how I communicate direction: tell it as a story with three beats. Where we are now and what's broken. What we're going to do about it. How the world looks after. When you can tell your strategy as a story with a clear before, during, and after, people can retell it. They can explain it to new hires. They can make decisions aligned with it without asking you.
 
 Then you connect the story to concrete goals. The narrative shows where we're going. The goals show how we measure progress. Direction became something people could understand and act on, not just read and forget.
 
@@ -76,3 +76,5 @@ The version that worked was scaling this across the organization, not just from 
 These five became my scorecard because they were the areas where I could take full responsibility and show real progress, not because they're universal. Yours will be different: different context, different challenges, different strengths. Pick dimensions you can own that help the collective succeed, name them, track them, and show progress.
 
 The thing I underestimated for years is how much of this is just having an answer ready. Nobody schedules the question. It arrives in a hallway, or halfway through a promotion conversation, and you have about ninety seconds to say what you improved. Everything above is what I wish I'd been able to say the first few times I was asked.
+
+[^atawodi]: Lenny Rachitsky, "Crafting a compelling product vision," Lenny's Podcast with Ebi Atawodi, 3 December 2023. [Episode page](https://www.lennysnewsletter.com/p/crafting-a-compelling-product-vision)
