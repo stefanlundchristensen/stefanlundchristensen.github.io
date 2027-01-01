@@ -8,15 +8,19 @@ Script: [`journeys/post.spec.mjs`](../journeys/post.spec.mjs)
 
 1. From `/posts/`, open "The Unglamorous Core of Payments".
 2. Scroll halfway down.
-3. Go to the end of the essay and follow "More writing".
-4. Open the essay again and request its markdown copy.
+3. Find the footnote on the sentence about TIPS's direct participants. At desktop width, read it in the left margin, beside its paragraph; at phone width, tap its number to open it in place and tap again to close it. Then do the same with script turned off. At desktop width, read it again in the dark theme.
+4. Go to the end of the essay and follow "More writing".
+5. Open the essay again and request its markdown copy.
 
 ## Proof
 
 - The essay opens at `/posts/unglamorous-core-of-payments/`.
+- The footnote's note sits outside the reading column at desktop width, in light and dark themes, and does not push the page sideways at phone width.
+- At phone width the note is hidden until its number is tapped, and hides again on a second tap. Script turned off changes nothing.
 - The end of the essay links back to `/posts/`.
 - The page points to its `.md` copy, and the copy contains the title.
 
 ## Good to know
 
 - The script uses this one post by its address. If it is unpublished, pick another.
+- The footnote is the one on the TIPS sentence. If the essay's source figure changes, update the sentence it finds by text.

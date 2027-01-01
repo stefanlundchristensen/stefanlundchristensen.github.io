@@ -31,12 +31,23 @@ test('writing', async ({ page, shot, request }) => {
       expect((await request.get(href)).status(), href).toBe(404);
   });
 
+  await test.step('each entry shows its description under its title', async () => {
+    const entries = await page.locator('.archive-entry').count();
+    const deks = await page.locator('.archive-entry .dek').allInnerTexts();
+    expect(entries).toBeGreaterThan(0);
+    expect(deks).toHaveLength(entries);
+    for (const dek of deks) expect(dek.trim().length).toBeGreaterThan(0);
+    await shot('writing-deks');
+  });
+
   await test.step('every listed essay opens', async () => {
     for (const href of links)
       expect((await request.get(href)).status(), href).toBe(200);
     const first = page.locator('main a[href^="/posts/"]').first();
     const title = (await first.locator('.title').innerText()).trim();
+    const dek = (await first.locator('.dek').innerText()).trim();
     await first.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await expect(page.locator('.post-dek')).toHaveText(dek);
   });
 });

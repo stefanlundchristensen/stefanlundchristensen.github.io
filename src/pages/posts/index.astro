@@ -63,6 +63,7 @@ const siteUrl = Astro.site!.toString().replace(/\/$/, '');
                     {numbers.get(post.id)}
                   </span>
                   <span class="title">{post.data.title}</span>
+                  <span class="dek">{post.data.description}</span>
                   <span class="meta">
                     <span class="topic">{topicLabel(topicOf(post))}</span>
                     <time datetime={post.data.date.toISOString()}>
@@ -131,6 +132,13 @@ const siteUrl = Astro.site!.toString().replace(/\/$/, '');
   .title {
     font-size: 18px;
     letter-spacing: -0.02em;
+  }
+  .dek {
+    grid-column: 2;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-70);
+    margin-top: 2px;
   }
   .meta {
     grid-column: 2;

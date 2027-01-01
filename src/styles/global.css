@@ -106,6 +106,7 @@ a.link:hover {
 .post-body p {
   margin: 0 0 24px;
   max-width: 640px;
+  position: relative;
 }
 
 .post-body h2 {
@@ -405,5 +406,77 @@ a {
   }
   .entry .margin h2 {
     font-size: 20px;
+  }
+}
+
+/* Footnotes as notes (src/lib/marginNotes.mjs). The checkbox and label open the note in place
+   on a phone with no script. At desktop width the note moves into the left notebook margin, beside
+   its paragraph, and stays open. */
+.note {
+  font-size: inherit;
+}
+.note-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+.note-mark {
+  cursor: pointer;
+  display: inline-block;
+  padding: 0 3px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--accent);
+  vertical-align: super;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.note-toggle:focus-visible + .note-mark {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.note-body {
+  display: none;
+  margin: 6px 0 20px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--ink-20);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-70);
+}
+.note-toggle:checked ~ .note-body {
+  display: block;
+}
+.note-p + .note-p {
+  margin-top: 0.5em;
+}
+.note-body a {
+  color: inherit;
+}
+
+@media (min-width: 1000px) {
+  .note-body {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(-1 * (var(--shell-width) - var(--reading-width)) + 24px);
+    width: 184px;
+    margin: 0;
+    padding: 0;
+    border-left: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .note-mark {
+    padding: 0 2px;
+  }
+}
+@supports (top: anchor(top)) {
+  .note-body {
+    top: anchor(top);
   }
 }

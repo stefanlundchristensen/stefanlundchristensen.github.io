@@ -7,12 +7,14 @@ Script: [`journeys/writing.spec.mjs`](../journeys/writing.spec.mjs)
 ## Steps
 
 1. From `/`, choose "Writing" in the header.
-2. Request every essay in the list.
-3. Open the first one.
+2. Read each entry's description under its title.
+3. Request every essay in the list.
+4. Open the first one; its page shows the same description under the title.
 
 ## Proof
 
-- Every listed essay answers 200, and the first opens with the right title.
+- Every entry shows a description under its title.
+- Every listed essay answers 200, and the first opens with the right title and the same description.
 - No post marked `draft: true` is listed, and each draft's address answers 404.
 
 ## Good to know

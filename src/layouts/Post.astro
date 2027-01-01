@@ -10,6 +10,7 @@ interface Props {
   description?: string;
   date?: Date;
   updated?: Date;
+  revisionNote?: string;
   slug?: string;
   tags?: string[];
   categories?: string[];
@@ -31,6 +32,7 @@ const {
   description,
   date,
   updated,
+  revisionNote,
   slug,
   tags,
   categories,
@@ -124,6 +126,13 @@ const personal = categories?.[0] === 'Personal';
                 <span class="post-topic">{topicLabel(topic)}</span> ·{' '}
                 {longDate(date)}
                 {readingTime && ` · ${readingTime}`}
+                {updated && (
+                  <>
+                    {' '}
+                    · Last refined {longDate(updated)}
+                    {revisionNote && `: ${revisionNote}`}
+                  </>
+                )}
               </p>
             ) : (
               <dl class="post-meta">
@@ -142,7 +151,10 @@ const personal = categories?.[0] === 'Personal';
                 {updated && (
                   <div>
                     <dt>Last refined</dt>
-                    <dd>{longDate(updated)}</dd>
+                    <dd>
+                      {longDate(updated)}
+                      {revisionNote && `: ${revisionNote}`}
+                    </dd>
                   </div>
                 )}
                 {readingTime && (

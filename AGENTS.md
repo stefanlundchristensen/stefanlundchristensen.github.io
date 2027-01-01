@@ -193,6 +193,11 @@ Each genre has different rules about structure, formatting, and length. A person
 
 Link to external reports and sources (DX, DORA, Lenny's podcast, specific people) when they strengthen the argument. Attribution is a sign of intellectual honesty, not weakness. Company names (McKinsey, Amazon) are fine when they're part of the author's personal story.
 
+#### Sources and revisions
+
+- An outside fact (a figure, a date, a claim from another body) carries its source as a footnote on the sentence: `[^id]` in the text, and the source's name, date and link in the footnote's definition. The footnote renders as a margin note beside its paragraph on desktop and as a numbered note that opens in place on a phone.
+- A changed view sets `updated` to the date of the change and `revisionNote` to one line saying what changed; the post header then reads "Last refined <date>: <note>". Wording and sourcing fixes alone set neither.
+
 ### AI Signal Removal
 
 - Em dashes: target 1–3 per post
