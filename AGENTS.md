@@ -137,7 +137,7 @@ draft: false
 tags: ['tag1', 'tag2']
 categories: ['Category']
 description: 'Brief description for SEO and post listings.'
-series: 'psd3-safeguarding' # optional; with part, and only for an id in src/data/series.json
+series: 'safeguarding' # optional; with part, and only for an id in src/data/series.json
 part: 1 # optional; 1 to the series' part count
 ---
 ```
