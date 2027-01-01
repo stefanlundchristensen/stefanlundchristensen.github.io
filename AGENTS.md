@@ -108,7 +108,7 @@ These ten standards are adopted for this repository. Later tasks hold to them wi
 5. Pull requests are squash merged, with conventional commit titles. Titles are followed by convention; no check enforces them yet.
 6. `main` changes only through pull requests with passing checks and no bypass.
 7. Dependencies and CI actions are kept current by Dependabot.
-8. README and AGENTS.md describe the current state, `/wedding` included. `npm run check:docs` fails when either names an npm script or a repo path that does not exist.
+8. README and AGENTS.md describe the current state, `/wedding` included. `npm run check:docs` fails when either names an npm script or a path under `scripts/`, `src/`, `public/`, `verification/`, `wedding-tools/`, `.github/` or `proof/` that does not exist.
 9. No stale branches; a branch is deleted on merge. Known exception: remote branch `per-53` predates squash merges and is still open in the remote; it needs the owner's decision before deletion.
 10. The custom domain is verified for GitHub Pages.
 
@@ -121,7 +121,7 @@ These ten standards are adopted for this repository. Later tasks hold to them wi
 - **Generated output is committed with its source**: `npm run og` after a content change, `npm run favicons` after `favicon.svg`, `python3 wedding-tools/build.py` after a wedding source change, and the page pin when visible text changes.
 - **Public repository**: no guest names, private event details, secrets or internal task keys in files, comments or commit messages.
 - **Generated evidence stays out of git**: `verification/evidence/` and `scripts/.fonts/` are ignored; never commit them.
-- **Instruction names are checked**: `npm run check:docs` fails when this file, `README.md`, `verification/README.md` or `wedding-tools/README.md` names an npm script or repo path that does not exist. Rename in the same change.
+- **Instruction names are checked**: `npm run check:docs` fails when this file, `README.md`, `verification/README.md` or `wedding-tools/README.md` names an npm script, or a path under the folders it checks, that does not exist. Root-level files are not checked. Rename in the same change.
 
 ## Content Guidelines
 

@@ -52,7 +52,7 @@ Browser QA checklist before an external demo:
 | `npm run check:contact`       | The profile URL matches `src/data/stefan.ts` on every page that repeats it.                            |
 | `npm run check:components`    | No component file sits unused.                                                                         |
 | `npm run check:discovery`     | `robots.txt` names the sitemap the build emits.                                                        |
-| `npm run check:docs`          | Instruction files name only npm scripts and repo paths that exist.                                     |
+| `npm run check:docs`          | Instruction files name only npm scripts and paths under the checked folders that exist.                |
 | `npm run check:wedding`       | `public/wedding/index.html` and the wish list page match `build.py`.                                   |
 | `npm run check:wedding-tools` | The wedding checks in `wedding-tools/` (see below).                                                    |
 | `npm run check:og`            | Open Graph cards are fresh.                                                                            |

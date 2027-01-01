@@ -1,6 +1,6 @@
 // Intent: agent instructions name only npm scripts and repo paths that exist,
 // so an agent that follows them does not run a missing command or open a
-// missing file. Captain's words: agent instructions and docs current.
+// missing file.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
