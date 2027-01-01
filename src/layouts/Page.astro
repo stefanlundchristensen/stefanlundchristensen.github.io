@@ -6,14 +6,16 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  // Lays the page out in three columns from 1100px wide, so a short page fits a laptop screen.
+  wide?: boolean;
 }
 
-const { title, description, noindex } = Astro.props;
+const { title, description, noindex, wide } = Astro.props;
 ---
 
 <Base title={title} description={description} noindex={noindex}>
   <slot name="head" slot="head" />
-  <div class="page-wrap">
+  <div class="page-wrap" data-wide={wide || undefined}>
     <SiteHeader />
 
     <main class="page-article" id="main">

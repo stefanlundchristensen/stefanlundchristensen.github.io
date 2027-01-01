@@ -4,11 +4,12 @@ interface Props {
   title: string;
   meta?: string;
   id?: string;
+  class?: string;
 }
-const { title, meta, id } = Astro.props;
+const { title, meta, id, class: className } = Astro.props;
 ---
 
-<section class="entry" id={id}>
+<section class:list={['entry', className]} id={id}>
   <div class="margin">
     <slot name="mark" />
     <h2>{title}</h2>

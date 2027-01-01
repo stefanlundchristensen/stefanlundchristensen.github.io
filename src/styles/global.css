@@ -282,8 +282,21 @@ a:hover {
   font-size: 12px;
   line-height: 1.7;
 }
+/* The generic monospace renders as Courier in Chromium on macOS, which is thin beside Inter. */
+.post-body code,
+.post-body pre {
+  font-family:
+    ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono',
+    monospace;
+}
 .post-body code {
   overflow-wrap: anywhere;
+}
+.post-body :not(pre) > code {
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: var(--ink-05);
 }
 .post-body li strong,
 .page-body li strong {
@@ -316,12 +329,21 @@ a:hover {
 .post-body li > p {
   margin-bottom: 10px;
 }
+/* A nested list takes the outer list's 28px bottom margin otherwise, which splits its item in two. */
+.post-body li > ul,
+.post-body li > ol {
+  margin: 4px 0 0;
+}
 .post-body blockquote {
   font-size: 20px;
   line-height: 1.65;
   border-left: 1px solid var(--ink-30);
   padding-left: 24px;
   color: var(--ink-78);
+}
+/* Without this, a quote of two paragraphs runs them together: blockquote p has no margin. */
+.post-body blockquote p + p {
+  margin-top: 0.75em;
 }
 .post-body h3 {
   font-size: 19px;
@@ -330,9 +352,7 @@ a:hover {
   margin: 32px 0 14px;
 }
 .post-body table {
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
+  width: 100%;
   border-collapse: collapse;
   font-size: 14px;
 }
@@ -342,12 +362,45 @@ a:hover {
   border-bottom: 1px solid var(--ink-15);
   text-align: left;
 }
+.post-body th:first-child,
+.post-body td:first-child {
+  padding-left: 0;
+}
+.post-body th:last-child,
+.post-body td:last-child {
+  padding-right: 0;
+}
+/* On a phone the table scrolls sideways instead of squeezing its columns into words that break mid-letter. */
+@media (max-width: 719px) {
+  .post-body table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .post-body th,
+  .post-body td {
+    white-space: nowrap;
+  }
+}
 .post-body,
 .page-body {
   overflow-wrap: break-word;
 }
 .post-body pre code {
   overflow-wrap: normal;
+}
+/* Titles break into even lines instead of leaving one word alone; running text avoids a one-word last line. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+.post-body p,
+.post-body li,
+.page-body p,
+.post-dek {
+  text-wrap: pretty;
 }
 button,
 a {
@@ -489,5 +542,81 @@ a {
 @supports (top: anchor(top)) {
   .note-body {
     top: anchor(top);
+  }
+}
+
+/* A wide page (About) swaps the notebook margin for three columns from 1100px, so its five sections
+   and intro fit a 1440 by 900 screen. Under 1100px it keeps the notebook layout. The header and
+   footer widen with it so their edges line up with the columns. */
+@media (min-width: 1100px) {
+  body:has([data-wide]) {
+    --shell-width: 1200px;
+  }
+  body:has([data-wide]) .global-footer {
+    width: calc(100% - 48px);
+    margin-top: 32px;
+    padding: 16px 0 24px;
+  }
+  .page-wrap[data-wide] {
+    padding-top: 28px;
+  }
+  .page-wrap[data-wide] .site-header {
+    margin-bottom: 28px;
+  }
+  .page-wrap[data-wide] .page-article {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 48px;
+    row-gap: 16px;
+    align-items: start;
+  }
+  .page-wrap[data-wide] .page-title {
+    margin: 0;
+  }
+  /* The body's children (intro and sections) join the article grid. */
+  .page-wrap[data-wide] .page-body {
+    display: contents;
+  }
+  .page-wrap[data-wide] .page-body p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    max-width: none;
+  }
+  /* The intro is the only paragraph outside a section: it sits beside the title. */
+  .page-wrap[data-wide] .page-body > p {
+    grid-column: 2 / 4;
+    align-self: center;
+    margin: 0;
+    font-size: 16px;
+  }
+  .page-wrap[data-wide] .entry {
+    display: block;
+    margin-top: 0;
+    padding-top: 16px;
+  }
+  .page-wrap[data-wide] .entry-lead {
+    grid-column: span 2;
+  }
+  .page-wrap[data-wide] .entry .margin {
+    display: flex;
+    align-items: center;
+    column-gap: 12px;
+    margin-bottom: 10px;
+  }
+  .page-wrap[data-wide] .entry .chapter-mark {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    flex: none;
+    stroke-width: 1.4;
+  }
+  .page-wrap[data-wide] .entry .margin h2 {
+    margin: 0;
+    padding: 0;
+  }
+  /* .margin-meta sets its margin with !important, so this has to as well. */
+  .page-wrap[data-wide] .entry .margin-meta {
+    margin-left: auto !important;
   }
 }
