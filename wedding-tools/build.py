@@ -5,21 +5,20 @@ root=Path(__file__).resolve().parent.parent/'public'/'wedding'
 
 def asset_version(filename):
     return hashlib.sha256((root/'assets'/filename).read_bytes()).hexdigest()[:8]
-directions=[('supper','01','Supper Club','Et langt bord. Et stort hjerte.','Papircollage, bordeaux og den lange, levende middag.'),('letter','02','Love Letter','Et kærligt brev til jer.','Luftigt, håndskrevet og intimt. Som at folde invitationen ud.'),('gazette','05','Wedding Gazette','En ganske særlig lørdag.','Aviskolonner, små rubrikker og et festligt tillæg.')]
-theme_colors={'supper':'#f3eedf','letter':'#f7f1e7','gazette':'#eae2d1'}
+theme_color='#f3eedf'
 fonts='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">'
 viewport='<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
 programme_html='<ol class="tl">'+''.join(
   f'<li>{svg(icon, 34)}<span>' + (f'<b>{time}</b>' if time else '') + f'{title}</span></li>'
   for icon, time, title in PROGRAMME)+'</ol>'
 
-def page(theme,num,name,prefix):
+def page(prefix):
  return f"""<!doctype html>
-<html lang="da" data-theme="{theme}">
+<html lang="da">
 <head>
 <meta charset="utf-8">
 {viewport}
-<meta name="theme-color" content="{theme_colors[theme]}">
+<meta name="theme-color" content="{theme_color}">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
 <title>S + C · Bryllupsfest · 6. marts 2027</title>
@@ -182,13 +181,13 @@ def page(theme,num,name,prefix):
 </html>
 """
 
-def wish_page(theme,prefix):
+def wish_page(prefix):
  return f"""<!doctype html>
-<html lang="da" data-theme="{theme}">
+<html lang="da">
 <head>
 <meta charset="utf-8">
 {viewport}
-<meta name="theme-color" content="{theme_colors[theme]}">
+<meta name="theme-color" content="{theme_color}">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
 <title>Ønskeliste · S + C · Bryllupsfest · 6. marts 2027</title>
@@ -231,7 +230,7 @@ def wish_page(theme,prefix):
 </body>
 </html>
 """
-(root/'index.html').write_text(page('supper','01','Supper Club',''))
+(root/'index.html').write_text(page(''))
 (root/'oenskeliste').mkdir(exist_ok=True)
-(root/'oenskeliste'/'index.html').write_text(wish_page('supper','../'))
-print('Built the wedding page (01 Supper Club) and the wish list.')
+(root/'oenskeliste'/'index.html').write_text(wish_page('../'))
+print('Built the wedding page and the wish list.')

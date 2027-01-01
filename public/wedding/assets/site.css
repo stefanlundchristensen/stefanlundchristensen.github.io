@@ -1,4 +1,4 @@
-/* S + C wedding site. Base = 01 Supper Club. Georgia for statements and (since 2026-11-17) for the former
+/* S + C wedding site. Georgia for statements and (since 2026-11-17) for the former
    handwritten notes, DM Sans for practical information (see wedding-identity). */
 :root{
   --paper:#f3eedf;--paper-soft:#fffaf0;--ink:#641b33;--red:#bd2944;--blue:#a8b7c5;--purple:#686fa6;--rule:#641b3340;
@@ -25,12 +25,11 @@ button:disabled{cursor:not-allowed}
 a,button,summary,.attendance label{touch-action:manipulation}
 button,summary,.button,nav a{-webkit-user-select:none;user-select:none}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
-h1,h2,h3,p,figure{margin:0 0 20px}
-h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+h1,h2,p,figure{margin:0 0 20px}
+h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance}
 h1{font-size:clamp(72px,9vw,128px);line-height:.95;letter-spacing:-.045em}
 h1 em,h2 em{font-family:var(--hand);font-weight:400}
 h2{font-size:clamp(46px,6vw,72px);letter-spacing:-.04em;line-height:1}
-h3{font-size:26px;margin-bottom:6px}
 p{text-wrap:pretty}
 
 /* Header */
@@ -64,7 +63,6 @@ nav a:last-child:active{transform:scale(.97);background:var(--ink);color:var(--p
 }
 .button:active{transform:translate(2px,2px) scale(.98);box-shadow:2px 2px 0 var(--blue)}
 .art{margin:0 -16px 0 -24px;position:relative}
-.art>img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
 .heart-art{margin:0 auto;width:min(100%,560px)}
 .heart-wrap{position:relative;container-type:inline-size}
 .heart-wrap img{display:block;width:100%;height:auto}
@@ -72,15 +70,9 @@ nav a:last-child:active{transform:scale(.97);background:var(--ink);color:var(--p
 .heart-wrap i{font-style:normal;font-size:.45em;vertical-align:.2em}
 .intro{max-width:34ch}
 .art figcaption{display:flex;justify-content:flex-end;align-items:center;margin:4px 8% 0}
-.art figcaption .hand{margin:0}
 .art figcaption>b{font:34px var(--hand);transform:rotate(8deg);background:var(--blue);padding:6px 18px}
 .hero-bottom{border-top:1px solid var(--rule);padding:8px 0;margin-top:16px}
 .hero-bottom a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;letter-spacing:0}
-
-/* Ticker */
-.ticker{overflow:hidden;white-space:nowrap;padding:12px 0;background:var(--ink);color:var(--paper);font:28px var(--hand);transform:rotate(-1deg);margin:22px -8px var(--gap)}
-.ticker-track{display:flex;width:max-content}
-.ticker i{font-style:normal;margin:0 26px}
 
 /* Sections */
 .section{padding:var(--pad);margin-bottom:var(--gap)}
@@ -110,31 +102,6 @@ nav a:last-child:active{transform:scale(.97);background:var(--ink);color:var(--p
 }
 #calendar:active{transform:scale(.97);background:var(--ink);color:var(--paper)}
 
-/* Photo collage: prints laid out on the table. Positions are % of the box. */
-.photos{padding-block:clamp(28px,5vw,64px)}
-.photos-copy{text-align:center;margin-bottom:clamp(20px,3vw,36px)}
-.photos-copy .hand{transform:rotate(-3deg);display:inline-block;margin-bottom:10px}
-.photos-copy h2{margin-bottom:0}
-.collage{position:relative;aspect-ratio:100/48;max-width:1080px;margin-inline:auto}
-.collage figure{position:absolute;margin:0;left:calc(var(--l)*1%);top:calc(var(--t)*1%);width:calc(var(--w)*1%);transform:rotate(var(--r))}
-.collage img{display:block;width:100%;height:auto;box-sizing:border-box;padding:clamp(5px,.8vw,10px);background:#fffdf6;box-shadow:0 1px 2px #641b3326,0 14px 30px -12px #641b3359}
-.c3{--l:0;--t:6;--w:26;--r:-4deg}
-.c5{--l:37;--t:0;--w:27;--r:2deg}
-.c9{--l:3;--t:52;--w:24;--r:3deg}
-.c2{--l:22;--t:19;--w:19;--r:-2deg;z-index:1}
-.c11{--l:40;--t:50;--w:26;--r:-3deg}
-.c7{--l:60;--t:11;--w:18;--r:4deg;z-index:1}
-.c4{--l:74;--t:32;--w:26;--r:-2deg}
-@media (max-width:760px){
-  .collage{aspect-ratio:100/170}
-  .c3{--l:0;--t:0;--w:56}
-  .c2{--l:52;--t:3;--w:48}
-  .c9{--l:0;--t:23;--w:55}
-  .c5{--l:42;--t:39;--w:58}
-  .c7{--l:0;--t:45;--w:46}
-  .c11{--l:44;--t:60;--w:56}
-  .c4{--l:14;--t:75;--w:58}
-}
 .countdown{color:var(--red);margin:22px 0 -8px;transform:rotate(-2deg);transform-origin:left}
 
 .programme{background:var(--blue);outline:1px solid var(--ink);outline-offset:-10px}
@@ -251,8 +218,6 @@ footer{padding:28px max(var(--gutter),calc((100% - var(--wrap))/2));display:flex
 footer p{text-align:center;font-size:15px;margin:0}
 footer .hand{font-size:27px}
 footer>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
-.review-link{background:var(--paper);text-align:center;font-size:13px;padding:4px 10px calc(4px + env(safe-area-inset-bottom,0px))}
-.review-link a{display:inline-flex;align-items:center;min-height:44px}
 
 .skip{position:absolute;top:-100px}
 .skip:focus{top:calc(6px + env(safe-area-inset-top,0px));left:6px;background:#fff;padding:10px 14px;z-index:30}
@@ -267,11 +232,9 @@ footer>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-
   #calendar:hover,.mail-link:hover{background:var(--ink);color:var(--paper);text-decoration:none}
   .attendance label:hover:not(:has(input:disabled)){border-color:var(--ink)}
   summary:hover{color:var(--red)}
-  .direction-card:hover{transform:translateY(-5px);text-decoration:none}
 }
 
 @media (prefers-reduced-motion:no-preference){
-  .ticker-track{animation:ticker 70s linear infinite}
   .hero-copy>*,.art{animation:rise .8s var(--ease) both}
   .hero-copy>:nth-child(2){animation-delay:.06s}
   .hero-copy>:nth-child(3){animation-delay:.12s}
@@ -283,24 +246,13 @@ footer>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-
     details[open]::details-content{block-size:auto}
   }
 }
-@keyframes ticker{to{transform:translateX(-50%)}}
 @keyframes rise{from{opacity:0;translate:0 14px}}
-
-/* 02: an intimate folded letter */
-[data-theme=letter]{background:#f7f1e7;--paper:#f7f1e7;--ink:#645044;--red:#a53844;--rule:#64504440;--wrap:1050px}[data-theme=letter] .hero-grid{display:flex;flex-direction:column;text-align:center;min-height:0}[data-theme=letter] .hero-copy{padding:55px 0 20px}[data-theme=letter] h1{font-size:clamp(64px,9vw,105px)}[data-theme=letter] h1 br{display:none}[data-theme=letter] .art{width:min(650px,100%);margin:0 auto 30px;border-radius:48% 48% 2% 2%;overflow:hidden;border:1px solid var(--rule)}[data-theme=letter] .art figcaption{padding:10px}[data-theme=letter] .art figcaption>b{background:none}[data-theme=letter] .ticker{background:transparent;color:var(--ink);border-block:1px solid var(--rule);transform:none;font-size:23px}[data-theme=letter] .day{background:transparent}[data-theme=letter] .programme{background:#e4e5e0;outline:none;border-radius:48% 48% 0 0 / 10% 10% 0 0;padding-top:80px}[data-theme=letter] .practical{border:0}[data-theme=letter] .reply{background:#e4e5e0;color:var(--ink);border:0}[data-theme=letter] .form-paper{box-shadow:none;border:1px solid var(--rule)}[data-theme=letter] h2{font-size:clamp(44px,5.5vw,65px)}[data-theme=letter] footer{background:#e4e5e0}
-/* 05: the wedding supplement */
-[data-theme=gazette]{--paper:#eae2d1;--ink:#4c2727;--rule:#4c272770;--wrap:1200px;background:var(--paper)}[data-theme=gazette] header{border-bottom:3px double var(--ink)}[data-theme=gazette] .logo{font-weight:700;font-style:normal}[data-theme=gazette] .hero-grid{grid-template-columns:1fr 1.35fr;gap:35px}[data-theme=gazette] h1{font-size:clamp(64px,8.5vw,105px)}[data-theme=gazette] h1 em{font-family:Georgia;font-weight:700}[data-theme=gazette] .hero-copy .hand{font-family:Georgia;font-style:italic;font-size:20px;transform:none}[data-theme=gazette] .art{margin:0;padding:0 0 20px 25px;border-left:1px solid var(--rule)}[data-theme=gazette] .art figcaption{font-size:14px;border-top:1px solid;padding-top:10px;margin:15px 0 0}[data-theme=gazette] .ticker{background:transparent;color:var(--ink);border-block:4px double;transform:none;font:700 22px Georgia}[data-theme=gazette] .day{background:transparent;border-bottom:3px double;padding-inline:0}[data-theme=gazette] .programme{background:transparent;outline:none;border-block:3px double;padding-inline:0}[data-theme=gazette] .timeline article{border:0;border-right:1px solid;padding-right:20px}[data-theme=gazette] .timeline article:last-child{border:0}[data-theme=gazette] .practical{border:0;padding-inline:0}[data-theme=gazette] .reply{background:#c15c32;color:#fff5df;border:0}[data-theme=gazette] .form-paper{color:#4c2727;box-shadow:6px 6px 0 #4c2727}[data-theme=gazette] footer{background:var(--paper);border-top:3px double}
-/* Comparison gallery */
-.gallery-intro{padding:56px var(--gutter);max-width:1300px;margin:auto}.gallery-intro h1{font-size:clamp(60px,8vw,95px)}.direction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:0 var(--gutter) 70px;max-width:1300px;margin:auto}.direction-card{border:1px solid var(--rule);display:block;transition:transform .2s}.mini{padding:25px;background:#e8d7d3;position:relative;overflow:hidden}.mini-number{font-size:12px;letter-spacing:2px}.mini h2{font-size:52px;margin:20px 0;letter-spacing:-2px}.mini img{width:100%;height:230px;object-fit:contain;mix-blend-mode:multiply}.mini>span:last-child{font-size:12px;letter-spacing:2px;display:block;margin-top:15px}.letter .mini{text-align:center;background:#f7f1e7}.letter .mini h2{font-style:italic}.letter .mini img{border-radius:50%;max-width:320px}.gazette .mini{background:#eae2d1;border-block:6px double;color:#4c2727}.gazette .mini h2{font-weight:700;font-size:48px;border-bottom:1px solid;padding-bottom:15px}.card-caption{padding:25px}.card-caption h3{font-size:25px}.card-caption p{font-size:16px}.card-caption b{font-size:15px}
-.gallery header{position:static}.gallery header>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-size:15px}.gallery footer{justify-content:center}
-.direction-card{transition:transform .2s var(--ease)}
 
 /* Tablet: keep two columns but stop the hero type crowding the art */
 @media (max-width:1000px){
   h1{font-size:clamp(64px,8.6vw,96px)}
   .art{margin:0 -8px 0 -12px}
 }
-/* Narrow desktop/tablet: five programme steps need more room */
 /* Phone */
 @media (max-width:760px){
   html{scroll-padding-top:76px}
@@ -313,9 +265,9 @@ footer>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-
   .hero{padding-top:16px}
   .edition{font-size:11px;letter-spacing:.12em}
   .edition span:first-child,.hero-bottom span{display:none}
-  .hero-grid,[data-theme=gazette] .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+  .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:4px}
   .hero-copy{padding:26px 0 14px}
-  h1,[data-theme=letter] h1,[data-theme=gazette] h1{font-size:clamp(60px,20vw,92px)}
+  h1{font-size:clamp(60px,20vw,92px)}
   .hand{font-size:26px}
   .hero-copy .hand{margin-bottom:18px}
   .intro{font-size:18px;margin:18px 0 22px}
@@ -325,16 +277,13 @@ footer>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-
   .art figcaption>b{font-size:28px}
   .heart-art{width:min(100%,420px)}
   .hero-bottom{justify-content:center;margin-top:12px;padding:4px 0}
-  .ticker{font-size:23px;padding:9px 0;margin-top:14px}
-  .ticker i{margin:0 16px}
   .two-column{grid-template-columns:1fr;gap:20px}
-  h2,[data-theme=letter] h2{font-size:clamp(44px,13vw,58px)}
+  h2{font-size:clamp(44px,13vw,58px)}
   .programme>h2{font-size:clamp(36px,10.5vw,48px)}
   .reply h2{font-size:clamp(64px,20vw,88px)}
   .reply h2 br{display:none}
   .date-card>b{font-size:28px}
   #calendar{width:100%;justify-content:space-between}
-  /* programme: one compact row per step instead of three tall columns */
   /* practical: drop the frame so the questions get the full width */
   .practical{border:0;border-top:1px solid var(--rule);padding-inline:0;padding-bottom:0}
   .practical-intro p{margin:0}
@@ -344,25 +293,12 @@ footer>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-
   .reply-copy .hand{font-size:27px}
   .form-paper{box-shadow:5px 5px 0 var(--blue)}
   footer{flex-direction:column;gap:12px;text-align:center;padding-block:28px 16px}
-  .gallery header{flex-direction:row}
-  .gallery-intro{padding:40px var(--gutter)}
-  .gallery-intro h1{letter-spacing:-.04em}
-  .direction-grid{grid-template-columns:1fr;gap:30px}
-  .mini h2{font-size:46px}
-  .mini img{height:220px}
-  [data-theme=letter] h1 br{display:block}
-  [data-theme=letter] .hero-copy{padding:36px 0 15px}
-  [data-theme=letter] .art{width:100%}
-  [data-theme=letter] .programme{padding-top:60px}
-  [data-theme=gazette] .art{border-left:0;padding:0;width:100%;margin-bottom:15px}
-  [data-theme=gazette] .ticker{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .ticker-track{margin-inline:auto}
   *,*::before,*::after{transition-duration:.01ms!important}
 }
-@media print{header{position:static}header nav,.review-link,.button,.ticker,#calendar{display:none}.section{break-inside:avoid}.reply{background:#fff;color:#641b33}.form-paper{box-shadow:none}body{background:#fff}}
+@media print{header{position:static}header nav,.button,#calendar{display:none}.section{break-inside:avoid}.reply{background:#fff;color:#641b33}.form-paper{box-shadow:none}body{background:#fff}}
 
 /* Programme: same timeline and icons as the printed invitation (2026-11-17) */
 .tl{list-style:none;padding:0;margin:30px 0 0;max-width:520px;position:relative}
@@ -377,7 +313,7 @@ footer>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-
 /* One serif, no handwriting and no italics on the site (Stefan, 2026-11-17) */
 em,i,.logo{font-style:normal}
 h1 em,h2 em{font-family:var(--serif)}
-.hand,.hero-copy .hand,.after .hand,.reply-copy .hand,.photos-copy .hand{font:400 22px/1.3 var(--serif);letter-spacing:-.01em;transform:none}
+.hand,.hero-copy .hand,.after .hand,.reply-copy .hand{font:400 22px/1.3 var(--serif);letter-spacing:-.01em;transform:none}
 footer .hand{font-size:19px}
 .heart-wrap span{font-family:var(--serif);font-size:28cqw;top:35cqw;letter-spacing:-.03em}
 .art figcaption>b{font:400 24px var(--serif);transform:none}
