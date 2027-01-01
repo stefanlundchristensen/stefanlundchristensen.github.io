@@ -63,7 +63,7 @@ Each essay takes its accent from its topic, derived from frontmatter in `src/lib
 
 ### Step figures
 
-`StepFigure.astro` draws one press-to-step figure under an essay. The essay carries it as a data file beside it, `src/content/posts/<slug>.figure.json`: a title, an intro, two lane names and the steps, each a name and a line or list of lines per lane. `src/pages/posts/[...slug].astro` picks the file up by the essay's slug, so a draft's figure appears only when the draft publishes. Every line must be in the essay's own text; `npm run check:figures` fails otherwise, unless the file sets `"verbatim": false` (only the older payments figure does). A step's words are never a new claim.
+`StepFigure.astro` draws one press-to-step figure under an essay. The essay carries it as a data file beside it, `src/content/posts/<slug>.figure.json`: a title, an optional intro, two lane names and the steps, each a name and a line or list of lines per lane. `src/pages/posts/[...slug].astro` picks the file up by the essay's slug, so a draft's figure appears only when the draft publishes. Every line must be in the essay's own text; `npm run check:figures` fails otherwise, unless the file sets `"verbatim": false` (only the older payments figure does). A step's words are never a new claim.
 
 ### Design Tokens
 
