@@ -103,10 +103,15 @@ a.link:hover {
 
 /* Post body styles */
 
+.post-body p,
+.post-body li,
+.post-body blockquote,
+.post-body td {
+  position: relative;
+}
 .post-body p {
   margin: 0 0 24px;
   max-width: 640px;
-  position: relative;
 }
 
 .post-body h2 {
@@ -426,7 +431,9 @@ a {
 .note-mark {
   cursor: pointer;
   display: inline-block;
-  padding: 0 3px;
+  /* The padding widens the tap target to about 24 px; the negative margin keeps the line where it was. */
+  padding: 8px 9px;
+  margin: -8px -9px;
   font-size: 12px;
   line-height: 1;
   color: var(--accent);
@@ -471,8 +478,13 @@ a {
     font-size: 13px;
     line-height: 1.5;
   }
+  .note-toggle {
+    display: none;
+  }
   .note-mark {
+    cursor: default;
     padding: 0 2px;
+    margin: 0;
   }
 }
 @supports (top: anchor(top)) {

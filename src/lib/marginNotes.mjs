@@ -69,10 +69,19 @@ export const marginNotes = {
       ]),
     );
 
+    // One footnote can be cited several times. Each citation gets its own number, so its checkbox,
+    // label and anchor name stay unique on the page.
+    const citations = new Map();
     for (const sup of findAll(root, isFootnoteRef)) {
       const link = sup.children[0];
-      const id = String(link.properties.href).replace(/^#user-content-fn-/, '');
-      const item = definitions.get(`user-content-fn-${id}`);
+      const source = String(link.properties.href).replace(
+        /^#user-content-fn-/,
+        '',
+      );
+      const item = definitions.get(`user-content-fn-${source}`);
+      const n = (citations.get(source) ?? 0) + 1;
+      citations.set(source, n);
+      const id = `${source}-${n}`;
       const anchor = `--fn-${id}`;
       ctx.replaceNode(sup, [
         element(

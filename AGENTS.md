@@ -47,7 +47,7 @@ src/
   components/        ← header, footer, theme toggle, record, notebook entry
   layouts/           ← Base, Post, Page (Astro layouts)
   pages/             ← routes (index, posts/[slug], about, experience, now, working-with-me, 404)
-  lib/               ← shared helpers: published posts, page index, OG visuals, llms profile
+  lib/               ← shared helpers: published posts, page index, OG visuals, llms profile, marginNotes.mjs (footnotes as notes)
   styles/            ← tokens.css (design tokens), global.css (styles)
 public/              ← CNAME, robots.txt, cv.json, files/, og/, wedding/
 ```
@@ -56,7 +56,9 @@ public/              ← CNAME, robots.txt, cv.json, files/, og/, wedding/
 
 There are no React islands. Every interactive part is plain Astro with a small inline script: the light and dark toggle in `SiteHeader.astro` (it stores the theme in `localStorage`; the pre-paint script in `Base.astro` applies it), `InkDots.astro` (accent picker), `CopenhagenTime.astro` (family-time line, logic in `src/lib/copenhagenTime.ts`), `PaymentWalk.astro` (steps under the payments essay).
 
-Each essay takes its accent from its topic, derived from frontmatter in `src/lib/topics.ts`. The "now on the turntable" line and the sleeve notes are edited by hand in `src/data/music.ts`. Set `updated:` in a post's frontmatter to show "Last refined".
+Footnotes become notes through a Sätteri hast plugin, `src/lib/marginNotes.mjs`, wired in `astro.config.mjs`. The notes need no script.
+
+Each essay takes its accent from its topic, derived from frontmatter in `src/lib/topics.ts`. The "now on the turntable" line and the sleeve notes are edited by hand in `src/data/music.ts`. A changed essay sets `updated` and `revisionNote` together, as the Sources and revisions rule under Writing Style describes.
 
 ### Design Tokens
 

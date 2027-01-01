@@ -13,6 +13,12 @@ async function expectInMargin(note, paragraph) {
     column.x,
   );
   expect(box.x, 'note is on the page').toBeGreaterThanOrEqual(0);
+  expect(box.y, 'note starts level with its paragraph').toBeGreaterThanOrEqual(
+    column.y - 2,
+  );
+  expect(box.y, 'note starts level with its paragraph').toBeLessThanOrEqual(
+    column.y + column.height,
+  );
 }
 
 test('post', async ({ page, shot, request, browser }) => {

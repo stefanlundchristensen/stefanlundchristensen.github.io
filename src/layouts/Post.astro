@@ -122,18 +122,19 @@ const personal = categories?.[0] === 'Personal';
         <header class:list={['post-head', { personal }]}>
           {date &&
             (personal ? (
-              <p class="post-line">
-                <span class="post-topic">{topicLabel(topic)}</span> ·{' '}
-                {longDate(date)}
-                {readingTime && ` · ${readingTime}`}
+              <>
+                <p class="post-line">
+                  <span class="post-topic">{topicLabel(topic)}</span> ·{' '}
+                  {longDate(date)}
+                  {readingTime && ` · ${readingTime}`}
+                </p>
                 {updated && (
-                  <>
-                    {' '}
-                    · Last refined {longDate(updated)}
+                  <p class="post-revision">
+                    Last refined {longDate(updated)}
                     {revisionNote && `: ${revisionNote}`}
-                  </>
+                  </p>
                 )}
-              </p>
+              </>
             ) : (
               <dl class="post-meta">
                 <div>
@@ -279,6 +280,11 @@ const personal = categories?.[0] === 'Personal';
     margin-left: auto;
     border-bottom: 0;
     padding-bottom: 0;
+  }
+  .post-revision {
+    font-size: 14px;
+    color: var(--ink-55);
+    margin: 0 0 14px;
   }
   .post-line {
     font-size: 14px;
