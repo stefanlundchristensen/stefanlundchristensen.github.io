@@ -1,7 +1,7 @@
-export type SitePage = { path: string; title: string; blurb?: string };
+type SitePage = { path: string; title: string; blurb?: string };
 
 // Titles and blurbs for the routes under src/pages. `/` is discovered, not listed.
-export const PAGE_INDEX: SitePage[] = [
+const PAGE_INDEX: SitePage[] = [
   {
     path: '/about/',
     title: 'About',

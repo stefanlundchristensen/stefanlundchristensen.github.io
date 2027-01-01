@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Instructions for every coding agent working in this repository: Claude Code, Codex and crewmates. `CLAUDE.md` imports this file, so add rules here only.
 
 ## Overview
 
@@ -12,7 +12,7 @@ Personal professional website for Stefan Christensen, built with Astro and deplo
 # Local development server
 npm run dev
 
-# Production validation gate: audit, lint, format check, Astro check, content and wedding checks, OG freshness, build, page-text pin
+# Production validation gate: audit, lint, format check, Astro check, content, wedding, discovery and docs checks, OG freshness, build, page-text pin, internal links
 npm run validate
 
 # Preview production build locally
@@ -21,9 +21,9 @@ npm run preview
 
 ## Verification
 
-Every pull request runs `npm run verify`: it builds the site, drives the mapped visitor journeys in a browser and saves screenshots as evidence. Run it before you open one. [verification/README.md](verification/README.md) says how it works and when to update the journey map.
+Every pull request runs `npm run verify`: it builds the site, drives the mapped visitor journeys in a browser and saves screenshots as evidence. Run it before you open one. It needs Chromium once per machine (`npx playwright install chromium`) and port 4322 free, so stop any preview first. Evidence goes to `verification/evidence/`, which git ignores; CI uploads it as the `verification-evidence` artifact. [verification/README.md](verification/README.md) says how it works and when to update the journey map.
 
-`npm run validate` hashes the visible text of `/`, `/about/`, `/now/` and `/posts/` and fails when a hash differs from `proof/pages.sha256` unless that file is updated in the same change. Essay bodies are not hashed.
+`npm run validate` hashes the visible text of `/`, `/about/`, `/now/` and `/posts/` and fails when a hash differs from `proof/pages.sha256` unless that file is updated in the same change. Essay bodies are not hashed. To update a pin, copy the hash the failing check prints into the file's line for that route (format: `<hash>  <route>`), then rerun `npm run check:pages`.
 
 ## Architecture
 
@@ -35,7 +35,7 @@ Astro with React islands for interactive components. Static output deployed to G
 
 - **Blog posts**: `src/content/posts/*.md` — standard markdown with frontmatter (title, date, draft, tags, categories, description)
 - **Site data**: `src/data/stefan.ts` — bio, experience, contact, propositions
-- **Static pages**: `src/pages/about.astro`, `experience.astro`, `now.astro` — HTML content in Astro components
+- **Static pages**: `src/pages/about.astro`, `experience.astro`, `now.astro`, `working-with-me.astro` — HTML content in Astro components
 
 ### Key Directories
 
@@ -46,9 +46,10 @@ src/
   data/stefan.ts     ← site-wide content data
   components/        ← header, footer, theme toggle, record, notebook entry
   layouts/           ← Base, Post, Page (Astro layouts)
-  pages/             ← routes (index, posts/[slug], about, experience, now)
+  pages/             ← routes (index, posts/[slug], about, experience, now, working-with-me, 404)
+  lib/               ← shared helpers: published posts, page index, OG visuals, llms profile
   styles/            ← tokens.css (design tokens), global.css (styles)
-public/              ← CNAME, robots.txt, cv.json, files/
+public/              ← CNAME, robots.txt, cv.json, files/, og/, wedding/
 ```
 
 ### Interactive Components (React Islands)
@@ -65,8 +66,7 @@ Defined in `src/styles/tokens.css` as CSS custom properties:
 
 - Colors: `--bg` (#f0f1ee), `--ink` (#343d40), `--accent` (#566e79), plus opacity variants; slate dark equivalents
 - Typography: `--font-body` (Inter); `--font-display` aliases the body family
-- Spacing: page padding, rail widths, section gaps
-- Motion: rail transition, hover speeds
+- Motion: hover speed (`--hover-speed`), with a reduced-motion override
 
 ### Deployment
 
@@ -76,11 +76,13 @@ GitHub Actions workflow at `.github/workflows/astro.yaml`:
 2. The `check` job runs `npm ci` → `npm run validate` on every trigger, with Node read from `package.json`
 3. The `deploy` job deploys `dist/` to GitHub Pages only on a push to `main`; it alone holds `pages: write` and `id-token: write`
 
+`.github/workflows/verify.yaml` runs on pull requests to `main`: the gate again, the visitor journeys, and a tier report (see [verification/README.md](verification/README.md)). Its jobs are not required checks; the required check is `check` from `astro.yaml`.
+
 Custom domain: `stefanchristensen.me` (configured via `public/CNAME`)
 
 ### Node and dependencies
 
-- Node is pinned in one place: `volta.node` and `engines.node` in `package.json`. CI's `setup-node` reads that file, so local and CI use the same version. Bump both fields together.
+- Node is pinned in one place: `volta.node` and `engines.node` in `package.json`. Every workflow's `setup-node` reads that file (`node-version-file`), so local and CI use the same version. Bump both fields together.
 - Dependabot opens one grouped monthly pull request each for npm and GitHub Actions (`.github/dependabot.yml`). It skips TypeScript major versions: `@astrojs/check` and `typescript-eslint` declare TypeScript peer ranges that stop before the next major, and one out-of-range major makes `npm ci` fail for the whole group. Move TypeScript to a new major by hand once both accept it.
 - `package.json` overrides pin css-select 7.0.0, css-what 8.1.0 and domutils 4.1.2; Dependabot will not move those pins, and they come out once svgo declares css-what ^8.1 and css-select ^7.
 
@@ -97,18 +99,29 @@ Custom domain: `stefanchristensen.me` (configured via `public/CNAME`)
 
 ## Standards for this project
 
-These ten standards are adopted for this repository. Later tasks hold to them without being asked. Each one is met today unless noted.
+These ten standards are adopted for this repository. Later tasks hold to them without being asked. Each one is met today unless a note says otherwise.
 
 1. The gate (`npm run validate`) runs on every pull request and push.
 2. Node is pinned in one place (`package.json`), the same locally and in CI.
 3. Lint and format are checked in the gate.
 4. No secrets are committed, and push protection stays on.
-5. Pull requests are squash merged, with conventional commit titles.
+5. Pull requests are squash merged, with conventional commit titles. Titles are followed by convention; no check enforces them yet.
 6. `main` changes only through pull requests with passing checks and no bypass.
 7. Dependencies and CI actions are kept current by Dependabot.
-8. README and AGENTS.md describe the current state, `/wedding` included.
-9. No stale branches; a branch is deleted on merge.
+8. README and AGENTS.md describe the current state, `/wedding` included. `npm run check:docs` fails when either names an npm script or a path under `scripts/`, `src/`, `public/`, `verification/`, `wedding-tools/`, `.github/` or `proof/` that does not exist.
+9. No stale branches; a branch is deleted on merge. Known exception: remote branch `per-53` predates squash merges and is still open in the remote; it needs the owner's decision before deletion.
 10. The custom domain is verified for GitHub Pages.
+
+## Conventions
+
+- **Requirements**: Node (pinned in `package.json`) and npm. `npm run validate` also needs Python 3, which uses only its standard library. `npm run verify` needs Chromium from Playwright.
+- **Branches**: one branch per change, named in lowercase words. Delete it when it merges.
+- **Commits and titles**: `type(scope): summary` or `type: summary`, with `type` one of `feat`, `fix`, `chore`, `test`, `refactor`, `docs` or `perf`. Pull requests are squash merged, so the title is the commit on `main`.
+- **Before a pull request**: `npm ci`, then `npm run validate`. For a change a visitor can notice, also `npm run verify`.
+- **Generated output is committed with its source**: `npm run og` after a content change, `npm run favicons` after `favicon.svg`, `python3 wedding-tools/build.py` after a wedding source change, and the page pin when visible text changes.
+- **Public repository**: no guest names, private event details, secrets or internal task keys in files, comments or commit messages.
+- **Generated evidence stays out of git**: `verification/evidence/` and `scripts/.fonts/` are ignored; never commit them.
+- **Instruction names are checked**: `npm run check:docs` fails when this file, `README.md`, `verification/README.md` or `wedding-tools/README.md` names an npm script, or a path under the folders it checks, that does not exist. Root-level files are not checked. Rename in the same change.
 
 ## Content Guidelines
 

@@ -17,9 +17,7 @@ export function checkDiscovery(root) {
   const endpoint = existsSync(path.join(root, 'src/pages/sitemap.xml.ts'));
   const integration =
     /@astrojs\/sitemap['"]/.test(config) && /sitemap\s*\(/.test(config);
-  const robotsPath = existsSync(path.join(root, 'public/robots.txt'))
-    ? path.join(root, 'public/robots.txt')
-    : path.join(root, 'static/robots.txt');
+  const robotsPath = path.join(root, 'public/robots.txt');
   if (!existsSync(robotsPath)) {
     errors.push('Add public/robots.txt with a Sitemap line. Crawlers read it.');
     return errors;

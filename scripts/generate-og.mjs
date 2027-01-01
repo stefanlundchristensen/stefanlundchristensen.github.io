@@ -26,13 +26,6 @@ async function woff2ToTtf(woff2Path, outName) {
   return outPath;
 }
 
-const fraunces = await woff2ToTtf(
-  path.join(
-    root,
-    'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2',
-  ),
-  'fraunces.ttf',
-);
 const inter = await woff2ToTtf(
   path.join(
     root,
@@ -49,7 +42,7 @@ const interExt = await woff2ToTtf(
 );
 
 const fontOptions = {
-  fontFiles: [fraunces, inter, interExt],
+  fontFiles: [inter, interExt],
   loadSystemFonts: false,
 };
 
@@ -117,7 +110,7 @@ function parseFrontmatter(md) {
   const title = raw?.replace(/^["'](.*)["']$/, '$1');
   const draft = /^draft:\s*true\s*$/m.test(head);
   const category = head.match(/^categories:\s*\[\s*["']([^"']+)["']/m)?.[1];
-  return { title, draft, category, body: md.slice(fm[0].length) };
+  return { title, draft, category };
 }
 
 const postsDir = path.join(root, 'src/content/posts');

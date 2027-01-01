@@ -1,4 +1,4 @@
-# Files a Tier A pull request may change. PROPOSED, not approved yet (PER-53).
+# Files a Tier A pull request may change. Proposed, not approved yet: the auto-merge job stays off until this list is approved.
 # One glob per line. A pull request that touches anything else is Tier B.
 
 public/wedding/wishes.yaml
