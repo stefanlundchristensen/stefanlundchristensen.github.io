@@ -197,7 +197,7 @@ Link to external reports and sources (DX, DORA, Lenny's podcast, specific people
 
 #### Sources and revisions
 
-- An outside fact (a figure, a date, a claim from another body) carries its source as a footnote on the sentence: `[^id]` in the text, and the source's name, date and link in the footnote's definition. The footnote renders as a margin note beside its paragraph on desktop and as a numbered note that opens in place on a phone.
+- An outside fact (a figure, a date, a claim from another body) carries its source as a footnote on the sentence: `[^id]` in the text, and the source's name, date and link in the footnote's definition. The footnote renders as a margin note beside its paragraph on desktop and as a numbered note that opens in place on a phone. The footnote goes on a sentence in a paragraph, a list item or a quote, never in a table: a table cell cannot hold a margin note.
 - A changed view sets `updated` to the date of the change and `revisionNote` to one line saying what changed; the post header then reads "Last refined <date>: <note>". Wording and sourcing fixes alone set neither.
 
 ### AI Signal Removal

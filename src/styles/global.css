@@ -105,8 +105,7 @@ a.link:hover {
 
 .post-body p,
 .post-body li,
-.post-body blockquote,
-.post-body td {
+.post-body blockquote {
   position: relative;
 }
 .post-body p {
