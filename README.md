@@ -37,35 +37,36 @@ Browser QA checklist before an external demo:
 
 ## npm scripts
 
-| Script                        | What it does                                                                                           |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `npm run dev`                 | Local development server at `http://localhost:4321`.                                                   |
-| `npm run build`               | Static site in `dist/`.                                                                                |
-| `npm run preview`             | Serves the last build locally.                                                                         |
-| `npm run validate`            | The full gate; see below. CI runs it on every pull request and push.                                   |
-| `npm run audit`               | `npm audit`, failing on any advisory not on the dated allowlist in `scripts/audit.mjs`.                |
-| `npm run lint`                | ESLint over the source and scripts (`eslint.config.mjs`); warnings fail. Wedding files are not linted. |
-| `npm run format`              | Prettier writes the formatting; `.prettierrc.json` and `.prettierignore` set its scope.                |
-| `npm run format:check`        | Fails when any file in Prettier's scope differs from its formatted form.                               |
-| `npm run check`               | Astro type and content checks (`astro check`); warnings fail too.                                      |
-| `npm run check:published`     | Pages read published posts only through the shared helper, so drafts stay hidden.                      |
-| `npm run check:contact`       | The profile URL matches `src/data/stefan.ts` on every page that repeats it.                            |
-| `npm run check:components`    | No component file sits unused.                                                                         |
-| `npm run check:discovery`     | `robots.txt` names the sitemap the build emits.                                                        |
-| `npm run check:docs`          | Instruction files name only npm scripts and paths under the checked folders that exist.                |
-| `npm run check:wedding`       | `public/wedding/index.html` and the wish list page match `build.py`.                                   |
-| `npm run check:wedding-tools` | The wedding checks in `wedding-tools/` (see below).                                                    |
-| `npm run check:og`            | Open Graph cards are fresh.                                                                            |
-| `npm run check:pages`         | Pins visible text of `/`, `/about/`, `/now/` and `/posts/`. Not essay bodies.                          |
-| `npm run check:site`          | Serves `dist/` and checks pages and internal links.                                                    |
-| `npm run og`                  | Regenerates the Open Graph cards in `public/og/`.                                                      |
-| `npm run favicons`            | Regenerates the PNG favicon fallbacks from `favicon.svg`.                                              |
-| `npm run verify`              | Builds the site and drives the visitor journeys in Chromium; see `verification/README.md`.             |
-| `npm run verify:tier`         | Prints the Tier A or Tier B reading of the current changes; see `verification/README.md`.              |
+| Script                        | What it does                                                                                  |
+| ----------------------------- | --------------------------------------------------------------------------------------------- |
+| `npm run dev`                 | Local development server at `http://localhost:4321`.                                          |
+| `npm run build`               | Static site in `dist/`.                                                                       |
+| `npm run preview`             | Serves the last build locally.                                                                |
+| `npm run validate`            | The full gate; see below. CI runs it on every pull request and push.                          |
+| `npm run audit`               | `npm audit`; fails on an advisory off the dated allowlist, or when it cannot read the report. |
+| `npm run lint`                | ESLint over source, scripts and wedding JavaScript (`eslint.config.mjs`); warnings fail.      |
+| `npm run format`              | Prettier writes the formatting; `.prettierrc.json` and `.prettierignore` set its scope.       |
+| `npm run format:check`        | Fails when any file in Prettier's scope differs from its formatted form.                      |
+| `npm run check`               | Astro type and content checks (`astro check`); warnings fail too.                             |
+| `npm run check:published`     | Pages read published posts only through the shared helper, so drafts stay hidden.             |
+| `npm run check:contact`       | The profile URL matches `src/data/stefan.ts` on every page that repeats it.                   |
+| `npm run check:components`    | No component file sits unused.                                                                |
+| `npm run check:discovery`     | `robots.txt` names the sitemap the build emits.                                               |
+| `npm run check:docs`          | Instruction files name only npm scripts and paths under the checked folders that exist.       |
+| `npm run check:scripts`       | Tests of the audit gate and four check scripts, on real readings and seeded defects.          |
+| `npm run check:wedding`       | `public/wedding/index.html` and the wish list page match `build.py`.                          |
+| `npm run check:wedding-tools` | The wedding checks in `wedding-tools/` (see below).                                           |
+| `npm run check:og`            | Open Graph cards are fresh.                                                                   |
+| `npm run check:pages`         | Pins visible text of `/`, `/about/`, `/now/` and `/posts/`. Not essay bodies.                 |
+| `npm run check:site`          | Serves `dist/` and checks pages, internal links and `<meta>` URLs.                            |
+| `npm run og`                  | Regenerates the Open Graph cards in `public/og/`.                                             |
+| `npm run favicons`            | Regenerates the PNG favicon fallbacks from `favicon.svg`.                                     |
+| `npm run verify`              | Builds the site and drives the visitor journeys in Chromium; see `verification/README.md`.    |
+| `npm run verify:tier`         | Prints the Tier A or Tier B reading of the current changes; see `verification/README.md`.     |
 
 ## Validation and release checklist
 
-`npm run validate` runs, in order: `audit`, `lint`, `format:check`, `check`, `check:published`, `check:contact`, `check:components`, `check:discovery`, `check:docs`, `check:wedding`, `check:wedding-tools`, `check:og`, `build`, `check:pages` and `check:site`. The wedding tools check runs `wedding-tools/check.py`, `wedding-tools/check-form.cjs`, `wedding-tools/check-wishes.cjs` and `node --check public/wedding/assets/site.js`.
+`npm run validate` runs, in order: `audit`, `lint`, `format:check`, `check`, `check:published`, `check:contact`, `check:components`, `check:discovery`, `check:docs`, `check:scripts`, `check:wedding`, `check:wedding-tools`, `check:og`, `build`, `check:pages` and `check:site`. The wedding tools check runs `wedding-tools/check.py`, `wedding-tools/check-form.cjs`, `wedding-tools/check-wishes.cjs` and `node --check public/wedding/assets/site.js`.
 
 When publishing content changes:
 

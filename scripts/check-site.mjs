@@ -13,6 +13,7 @@ import {
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkDiscovery } from './check-discovery.mjs';
+import { metaUrlErrors } from './meta-urls.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -215,6 +216,12 @@ try {
   for (const file of htmlFiles) {
     const html = readFileSync(file, 'utf8');
     const here = routeOf(file);
+    errors.push(
+      ...metaUrlErrors(html, here, {
+        siteHost,
+        resolves: (pathname) => Boolean(fileFor(pathname)),
+      }),
+    );
     for (const ref of refs(html)) {
       if (/^(mailto:|tel:|javascript:|data:)/.test(ref)) continue;
       let url;

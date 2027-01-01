@@ -159,7 +159,7 @@
       message = answer.ok
         ? (action === 'reserve' ? TEXT.reserved : TEXT.unreserved)(wish.title)
         : answer.error === 'taken' ? TEXT.taken(wish.title) : TEXT.failed;
-    } catch (error) {
+    } catch {
       // message already says it failed
     } finally {
       busy = false;
@@ -186,7 +186,7 @@
         if (answer.ok) done++;
         else if (answer.error !== 'taken') throw new Error(answer.error);
       }
-    } catch (error) {
+    } catch {
       failed = true;
       await call({ method: 'GET' }).catch(() => {}); // show what was stored before it failed
     }

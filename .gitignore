@@ -29,3 +29,6 @@ work/
 
 # Verification evidence (npm run verify)
 verification/evidence/
+
+# Python bytecode from wedding-tools/build.py
+__pycache__/
