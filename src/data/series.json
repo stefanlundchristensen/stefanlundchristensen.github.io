@@ -1,7 +1,7 @@
 {
-  "psd3-safeguarding": {
-    "title": "PSD3 safeguarding",
-    "description": "Four parts on what safeguarding takes under PSD3, one a month to June: the money behind the balance, the bank, the ledger and the audit.",
-    "parts": 4
+  "safeguarding": {
+    "title": "Safeguarding customer money",
+    "description": "Two posts on keeping customer money safe and proving it: the ledger and the daily reconciliation, then the bank and the audit.",
+    "parts": 2
   }
 }

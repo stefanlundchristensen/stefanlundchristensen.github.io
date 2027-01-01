@@ -2,9 +2,9 @@
 title: "Safeguarding Audit Readiness Is a Daily Habit, Not a Quarterly Scramble"
 date: 2026-12-29T12:00:00Z
 draft: true
-series: "psd3-safeguarding"
-part: 4
-tags: ["payments", "safeguarding", "psd3", "audit", "compliance"]
+series: "safeguarding"
+part: 2
+tags: ["payments", "safeguarding", "audit", "compliance", "banking"]
 categories: ["FinTech", "Payments"]
 description: "You don't prepare for a safeguarding audit the month before the auditor shows up. If you wait until findings land, safeguarding becomes priority zero overnight and somebody else owns your roadmap."
 ---
@@ -13,15 +13,27 @@ The question that caught us out was the most basic one. An auditor asked to see 
 
 When an audit lands with safeguarding findings, product work stops and your best engineers come off commercial features. Getting ready before anyone asks is cheaper than rebuilding under a regulator's clock. The daily run should produce and archive the evidence automatically, so it is already there when an auditor asks.
 
-Everything in the first three parts of this series, on [the money behind the balance](/posts/money-behind-the-balance/), [planning](/posts/planning-multi-bank-safeguarding/) and [implementation](/posts/engineering-safeguarding-for-new-payment-flows/), gets tested in one place: supervisory review and audit.
+## What I started too late
 
-## What gets audited
+The thing I started too late was the risk and controls mapping, which should have run alongside the design. Starting late means back-fitting: you go back and edit what is already in place to match. Take an incident report for a breach. A good one names the control that failed, and without the mapping that is painful to write.
 
-PSD3 does not create a separate EU-wide safeguarding audit, and I would not plan as if it did. The ordinary yearly audit still applies and the UK asks for more. The note below sets out both. Whatever the audit is called, auditors will test whether your controls hold on a bad day.
+The second thing I would do differently is keep documents, decisions and approvals in order from day one. A script or a bank feed can be fixed later, but a clean record of why a decision was made, and who signed it off, cannot be rebuilt six months on.
+
+## Adding a bank took six months
+
+When we added a safeguarding bank, it took six months from the first call to live money. Compliance due diligence, designation letters, account opening, bank feeds and treasury testing ran in sequence, and I would expect the next bank to queue the same way.
+
+Starting early has a price: another bank means more file formats, cut-offs and split liquidity before anything forces it. But if you wait until a rule forces the question, you negotiate in the same queue as everyone else.
+
+Before you call a bank, draw every money flow end to end: each rail, card scheme, acquirer, payout partner and currency, where customer money sits overnight, whether a partner settles net of fees, and how long it takes to reach a segregated account. Then measure concentration. What share of customer balances sits at your main bank on a peak day, and what happens if that bank's appetite shifts in a quarter, or an outage blocks your outgoing sweeps? You don't need a formula to see that putting most of the customer money in one place is fragile.
+
+The mix is a choice too: several commercial banks, insurance or a guarantee, or low-risk liquid assets. In general, underwriters price cautiously and renewals can be hard when you need them most. I would pick the target mix early and leave the exact split adjustable, because the architecture depends on its shape.
 
 ## The evidence trail
 
-Five artifacts get tested again and again. The daily reconciliation records have to show liabilities, matching balances, timestamps and how each break was resolved. The written method has to cover FX timing and the edge cases in [Part 3](/posts/engineering-safeguarding-for-new-payment-flows/). Each safeguarding partner needs a signed designation or acknowledgement letter and periodic due diligence. The split across banks or guarantees needs a concentration-risk rationale. And the change-management records have to show that the supervisor was told in advance and that customer disclosures were accurate.
+In the UK, the rules that applied from 7 May 2026 add a monthly safeguarding return and a yearly audit by a qualified auditor.[^audit] Whatever the audit is called, auditors will test whether your controls hold on a bad day.
+
+Five artifacts get tested again and again. The daily reconciliation records have to show liabilities, matching balances, timestamps and how each break was resolved. The written method has to cover FX timing and the edge cases in your flows. Each safeguarding partner needs a signed designation or acknowledgement letter and periodic due diligence. The split across banks or guarantees needs a concentration-risk rationale. And the change-management records have to show who approved each change and who was told.
 
 An auditor needs structured control evidence, and logs, dashboards and incident tickets are not that. If producing it takes three weeks of database dumps, the process is broken. When an auditor asks for the risk and controls matrix, or asks where customer money sits, the answer should take hours.
 
@@ -29,18 +41,16 @@ An auditor needs structured control evidence, and logs, dashboards and incident 
 
 The test I use: if an insolvency practitioner walked through the door tomorrow morning, could they retrieve every document within 48 hours? They would need to see where every euro sits, who owns it, which bank holds the acknowledgement letter, and how to return it to customers.
 
-Even if you only operate in the EU, build a live resolution pack to that UK standard. It makes your winding-up plan real and keeps operational records current instead of letting them rot in a shared drive. If your team cannot assemble it in two days while the company is healthy, nobody will assemble it when the lights go out.
+The UK rules set that 48-hour standard for the resolution pack,[^pack] and I would build a live one wherever you operate. It keeps operational records current instead of letting them rot in a shared drive. If your team cannot assemble it in two days while the company is healthy, nobody will assemble it when the lights go out.
 
 We have run this drill. The version I would run now takes a random day from the last quarter and has two parts. First, pick ten customer accounts and trace their balances from funding through settlement into a safeguarding account, checking every fee, refund and top-up. Second, give an operator the same 48 hours to produce the liability snapshot, bank balances, signed letters and return instructions — without asking the engineers who built the system. Every gap in a dry run is an ordinary ticket you can schedule, and every gap an auditor finds is an emergency.
 
 ## When manual audit habits meet automated payment systems
 
-The UK's safeguarding rules borrow from client-money rules written for slower investment firms with manual sign-offs. Modern payment firms automate sweeps, ledger postings and reconciliation, so audits lean on IT controls more than on manual approvals.
+The UK's reconciliation and record-keeping rules for safeguarding are similar to the client-money rules for investment firms,[^cass7] which were written for slower firms with manual sign-offs. Modern payment firms automate sweeps, ledger postings and reconciliation, so audits lean on IT controls more than on manual approvals.
 
 My question is whether conventional IT audits are built to test whether automated money flows are right. Checking access rights, deployment approvals and change tickets shows how a team manages the perimeter around its code. It says far less about whether the ledger, the sweep logic and the reconciliation engine handle edge cases without silent errors. Until IT audit catches up, operators have to own that integrity themselves, which is what the ten-account trace in the dry run is for. I would not take a clean IT audit as proof that the money is sound.
 
-## Notes on the rules
-
-- PSD3 and the Payment Services Regulation were signed on 16 December 2026 and were still awaiting publication in the Official Journal on 31 December 2026, per the European Parliament's procedure files [2023/0209(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0209%28COD%29) and [2023/0210(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0210%28COD%29).
-- EU: payment institutions face annual statutory audits with separate accounting for payment services. Statutory auditors must report material breaches or threats to going concern to supervisors. Safeguarding controls, governance and a winding-up plan sit in the authorisation file, with five-year record-keeping.
-- UK ([FCA PS25/12](https://www.fca.org.uk/publications/policy-statements/ps25-12-changes-safeguarding-regime-payments-and-e-money-firms)): the new safeguarding rules have applied since 7 May 2026. Every document in the resolution pack must be retrievable within 48 hours. Firms file a monthly safeguarding return, and need a yearly safeguarding audit by a qualified auditor unless they have not had to safeguard more than £100,000 at any time for at least 53 weeks.
+[^audit]: FCA, Policy Statement PS25/12, "Changes to the safeguarding regime for payments and e-money firms," 7 August 2025, paragraphs 2.22 and 2.27 and Chapter 4. Firms file a monthly safeguarding return. A yearly audit is required unless the firm has not had to safeguard more than £100,000 at any time over at least 53 weeks. [PS25/12](https://www.fca.org.uk/publications/policy-statements/ps25-12-changes-safeguarding-regime-payments-and-e-money-firms)
+[^pack]: FCA, Policy Statement PS25/12, 7 August 2025, rule CASS 10A.1.7R: a firm must be able to retrieve each document in its resolution pack "in any event within 48 hours" of an insolvency officer's appointment. [PS25/12](https://www.fca.org.uk/publication/policy/ps25-12.pdf)
+[^cass7]: FCA, Consultation Paper CP24/20, September 2024, paragraph 3.6, which describes the new record-keeping and reconciliation requirements as "similar to existing requirements set out in CASS 7 for investment firms." [CP24/20](https://www.fca.org.uk/publication/consultation/cp24-20.pdf)
