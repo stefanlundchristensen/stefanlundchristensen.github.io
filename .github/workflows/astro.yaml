@@ -29,21 +29,6 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: TEMP og bytes for diagnosis
-        run: |
-          node scripts/generate-og.mjs
-          sha256sum public/og/*.png > og-ci-sha.txt
-          git rev-parse HEAD > og-ci-input.txt; grep -h '^description' src/content/posts/high-bar-without-burnout.md src/content/posts/unglamorous-core-of-payments.md | od -c >> og-ci-input.txt; uname -a > og-ci-env.txt; node -p 'process.versions.node' >> og-ci-env.txt; locale >> og-ci-env.txt 2>&1 || true
-      - name: TEMP upload og bytes
-        if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        with:
-          name: og-ci-bytes
-          path: |
-            public/og
-            og-ci-sha.txt
-            og-ci-env.txt
-            og-ci-input.txt
       - name: Validate and build
         run: npm run validate
       - name: Upload artifact
