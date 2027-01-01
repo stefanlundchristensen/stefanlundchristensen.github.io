@@ -31,10 +31,13 @@ function useIntegration() {
     site
       .read('astro.config.mjs')
       .replace(
-        "import react from '@astrojs/react';",
-        "import react from '@astrojs/react';\nimport sitemap from '@astrojs/sitemap';",
+        "import { defineConfig } from 'astro/config';",
+        "import { defineConfig } from 'astro/config';\nimport sitemap from '@astrojs/sitemap';",
       )
-      .replace('integrations: [react()]', 'integrations: [react(), sitemap()]'),
+      .replace(
+        "output: 'static',",
+        "output: 'static',\n  integrations: [sitemap()],",
+      ),
   );
 }
 
@@ -80,10 +83,13 @@ test('the integration and the endpoint together fail', () => {
     site
       .read('astro.config.mjs')
       .replace(
-        "import react from '@astrojs/react';",
-        "import react from '@astrojs/react';\nimport sitemap from '@astrojs/sitemap';",
+        "import { defineConfig } from 'astro/config';",
+        "import { defineConfig } from 'astro/config';\nimport sitemap from '@astrojs/sitemap';",
       )
-      .replace('integrations: [react()]', 'integrations: [react(), sitemap()]'),
+      .replace(
+        "output: 'static',",
+        "output: 'static',\n  integrations: [sitemap()],",
+      ),
   );
   const [error] = checkDiscovery(site.root);
   assert.match(

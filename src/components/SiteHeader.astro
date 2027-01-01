@@ -1,5 +1,4 @@
 ---
-import ThemeToggle from './ThemeToggle';
 import CopenhagenTime from './CopenhagenTime.astro';
 const { home = false } = Astro.props;
 const current = Astro.url.pathname;
@@ -19,9 +18,44 @@ const current = Astro.url.pathname;
     <a href="/about/" aria-current={current === '/about/' ? 'page' : undefined}>
       About
     </a>
-    <ThemeToggle client:load />
+    <button
+      type="button"
+      class="theme-toggle"
+      data-theme-toggle
+      aria-label="Switch to dark mode"
+      title="Dark mode"
+    >
+      ☽
+    </button>
   </nav>
 </header>
+<script is:inline>
+  (function () {
+    const button = document.querySelector('[data-theme-toggle]');
+    const root = document.documentElement;
+    const isDark = () => root.getAttribute('data-theme') === 'dark';
+    function paint() {
+      const dark = isDark();
+      button.textContent = dark ? '☀' : '☽';
+      button.setAttribute(
+        'aria-label',
+        dark ? 'Switch to light mode' : 'Switch to dark mode',
+      );
+      button.title = dark ? 'Light mode' : 'Dark mode';
+    }
+    button.addEventListener('click', function () {
+      const next = !isDark();
+      root.setAttribute('data-theme', next ? 'dark' : '');
+      try {
+        localStorage.setItem('theme', next ? 'dark' : 'light');
+      } catch {
+        // Storage throws when the browser blocks it. The theme still changes for this page.
+      }
+      paint();
+    });
+    paint();
+  })();
+</script>
 <style>
   .site-header {
     display: flex;
