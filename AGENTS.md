@@ -34,7 +34,7 @@ Astro with React islands for interactive components. Static output deployed to G
 ### Content Structure
 
 - **Blog posts**: `src/content/posts/*.md` — standard markdown with frontmatter (title, date, draft, tags, categories, description)
-- **Site data**: `src/data/stefan.ts` — bio, experience, education, contact, propositions. It is the only source of career facts: the pages, the Person JSON-LD, `/llms.txt`, `/llms-full.txt` and `/cv.json` (JSON Resume, `src/pages/cv.json.ts`) are all built from it
+- **Site data**: `src/data/stefan.ts` — bio, experience, education, contact, propositions. It is the source of career facts for `/experience/`, the Person JSON-LD (worksFor, jobTitle, alumniOf), `/llms.txt`, `/llms-full.txt` and `/cv.json` (JSON Resume, `src/pages/cv.json.ts`). The prose on `/about/`, `/now/` and the homepage is hand-written: when a career fact changes, check those pages too
 - **Static pages**: `src/pages/about.astro`, `experience.astro`, `now.astro`, `working-with-me.astro` — HTML content in Astro components
 
 ### Key Directories

@@ -1,8 +1,13 @@
-// The one source of career facts. Pages, the Person JSON-LD, /llms.txt,
-// /llms-full.txt and /cv.json are all built from this file, so they cannot
-// disagree. Change a fact here and nowhere else.
+// The source of career facts for /experience/, the Person JSON-LD (worksFor,
+// jobTitle, alumniOf), /llms.txt, /llms-full.txt and /cv.json. The prose on
+// /about/, /now/ and the homepage is hand-written: when a career fact changes,
+// check those pages too.
 
 const PLEO = { name: 'Pleo', url: 'https://www.pleo.io' };
+const UNIVERSITY = {
+  name: 'University of Copenhagen',
+  url: 'https://www.ku.dk',
+};
 const CURRENT_ROLE = 'SVP Product & Engineering';
 
 export const STEFAN = {
@@ -28,6 +33,7 @@ export const STEFAN = {
   },
   // The employer the Person JSON-LD names as worksFor.
   employer: PLEO,
+  university: UNIVERSITY,
   metrics: [
     { value: '5 → 15', label: 'European markets, 11 months' },
     { value: '3×', label: 'Engineering throughput, flat headcount' },
@@ -96,6 +102,8 @@ export const STEFAN = {
     {
       name: 'McKinsey & Company',
       url: 'https://www.mckinsey.com',
+      // Shown in cv.json and llms.txt only; /experience/ names the organisation alone.
+      title: 'Engagement Manager',
       start: '2014',
       end: '2019',
       intro:
@@ -105,7 +113,7 @@ export const STEFAN = {
   ],
   education: [
     {
-      school: 'University of Copenhagen',
+      school: UNIVERSITY.name,
       degree: 'PhD in Physics',
       studyType: 'PhD',
       end: '2014',
@@ -118,14 +126,14 @@ export const STEFAN = {
       },
     },
     {
-      school: 'University of Copenhagen',
+      school: UNIVERSITY.name,
       degree: 'M.Sc in Physics',
       studyType: 'MSc',
       end: '2011',
       notes: [],
     },
     {
-      school: 'University of Copenhagen',
+      school: UNIVERSITY.name,
       degree: 'B.Sc in Physics',
       studyType: 'BSc',
       end: '2009',

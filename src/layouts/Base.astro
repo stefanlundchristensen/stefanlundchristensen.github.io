@@ -2,6 +2,7 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { STEFAN } from '../data/stefan';
+import { PAST_ORGS } from '../lib/career';
 import type { Topic } from '../lib/topics';
 import Schema from '../components/Schema.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -73,14 +74,14 @@ const siteGraph = {
       alumniOf: [
         {
           '@type': 'CollegeOrUniversity',
-          name: 'University of Copenhagen',
-          url: 'https://www.ku.dk',
+          name: STEFAN.university.name,
+          url: STEFAN.university.url,
         },
-        {
+        ...PAST_ORGS.map((org) => ({
           '@type': 'Organization',
-          name: 'McKinsey & Company',
-          url: 'https://www.mckinsey.com',
-        },
+          name: org.name,
+          url: org.url,
+        })),
       ],
       sameAs: [`https://${STEFAN.contact.linkedin}`],
       knowsAbout: [

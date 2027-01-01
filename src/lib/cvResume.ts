@@ -16,6 +16,7 @@ export function cvResume(siteUrl: string) {
         {
           name: org.name,
           url: org.url,
+          position: org.title,
           startDate: span.start,
           endDate: span.end,
           summary: org.intro,

@@ -11,7 +11,7 @@ export function profileSection(siteUrl: string): string {
 
   const experience = ORGS.map((org) =>
     [
-      `- ${orgYears(org)} — ${org.name}. ${org.intro}`,
+      `- ${orgYears(org)} — ${org.name}${org.title ? `, ${org.title}` : ''}. ${org.intro}`,
       ...org.roles.map(
         (role) =>
           `  - ${roleDates(role)}: ${role.title}. ${[role.scope, ...role.results].join(' ')}`,

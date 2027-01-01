@@ -15,6 +15,7 @@ export type Org = {
   readonly url: string;
   readonly start?: string;
   readonly end?: string;
+  readonly title?: string;
   readonly intro: string;
   readonly roles: readonly Role[];
 };
@@ -29,6 +30,11 @@ export type School = {
 };
 
 export const ORGS: readonly Org[] = STEFAN.experience;
+// An organisation with no roles listed is a past employer; the one current
+// employer always has roles.
+export const PAST_ORGS: readonly Org[] = ORGS.filter(
+  (org) => org.roles.length === 0,
+);
 export const SCHOOLS: readonly School[] = STEFAN.education;
 
 const MONTHS = [
