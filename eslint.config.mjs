@@ -11,7 +11,7 @@ export default [
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
   {
-    files: ['src/**/*.{astro,ts,tsx,mjs}'],
+    files: ['src/**/*.{astro,ts,mjs}'],
     languageOptions: { globals: globals.browser },
   },
   {
