@@ -116,13 +116,17 @@ const siteUrl = Astro.site!.toString().replace(/\/$/, '');
                             href={`/posts/${post.id}/`}
                             data-topic={topicOf(post)}
                           >
-                            <span class="no">Part {seriesOf(post)!.part}</span>
+                            <span class="no">
+                              <span class="sr-only">Entry </span>
+                              {numbers.get(post.id)}
+                            </span>
                             <span class="title">{post.data.title}</span>
                             <span class="dek">{post.data.description}</span>
                             <span class="meta">
                               <span class="topic">
                                 {topicLabel(topicOf(post))}
                               </span>
+                              <span>Part {seriesOf(post)!.part}</span>
                               <time datetime={post.data.date.toISOString()}>
                                 {archiveDate(post.data.date)}
                               </time>
@@ -239,14 +243,7 @@ const siteUrl = Astro.site!.toString().replace(/\/$/, '');
   .series-list li:last-child {
     border-bottom: 0;
   }
-  .series-list .archive-entry {
-    grid-template-columns: 52px 1fr;
-    font-size: 15px;
-  }
-  .series-list .no {
-    font-size: 13px;
-    color: var(--ink-55);
-  }
+
   @media (max-width: 860px) {
     h1 {
       margin-left: 0;
