@@ -352,7 +352,9 @@ a:hover {
   margin: 32px 0 14px;
 }
 .post-body table {
-  width: 100%;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
   font-size: 14px;
 }
@@ -361,9 +363,6 @@ a:hover {
   padding: 12px;
   border-bottom: 1px solid var(--ink-15);
   text-align: left;
-  /* A table fills the column with no scroll container, so a cell must be able to shrink:
-     "break-word" does not lower a column's minimum width, "anywhere" does. */
-  overflow-wrap: anywhere;
 }
 .post-body th:first-child,
 .post-body td:first-child {
@@ -372,19 +371,6 @@ a:hover {
 .post-body th:last-child,
 .post-body td:last-child {
   padding-right: 0;
-}
-/* On a phone the table scrolls sideways instead of squeezing its columns into words that break mid-letter. */
-@media (max-width: 719px) {
-  .post-body table {
-    display: block;
-    width: max-content;
-    max-width: 100%;
-    overflow-x: auto;
-  }
-  .post-body th,
-  .post-body td {
-    white-space: nowrap;
-  }
 }
 .post-body,
 .page-body {
