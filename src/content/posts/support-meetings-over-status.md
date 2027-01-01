@@ -29,7 +29,7 @@ That shift in framing, from "report to us" to "let us help you", changes what pe
 
 ## Why Naming Matters
 
-Language shapes how we think. Military organisations call them "stand-ups" (temporary, quick). Agile teams use "daily syncs." Corporate environments use "status checks."
+Language shapes how we think. Teams call the same daily check-in a "stand-up," a "daily sync" or a "status check."
 
 Each term carries assumptions. Those assumptions shape behaviour.
 

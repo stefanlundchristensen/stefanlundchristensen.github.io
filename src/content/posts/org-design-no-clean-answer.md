@@ -9,7 +9,7 @@ description: "Every org design framework is right, and they each point you somew
 
 There is no clean way to design an organization. Every framework you can pick up is right, and they each point you somewhere different.
 
-If you come at it from the people side, you ask about span of control: how many reports per manager, what ratios are healthy, when does someone become a bottleneck. If you come at it from product, you ask about empowered teams and where you draw the boundaries: by customer persona, by user journey, by problem space. If you come at it from engineering, you reach for Team Topologies and ask which teams are stream-aligned, which are platform, which are enabling. And under all of that, the technical architecture is pulling at the shape too, asking to be respected.
+If you come at it from the people side, you ask about span of control: how many reports per manager, what ratios are healthy, when does someone become a bottleneck. If you come at it from product, you ask about empowered teams and where you draw the boundaries: by customer persona, by user journey, by problem space. If you come at it from engineering, you reach for Team Topologies and ask which teams are stream-aligned, which are platform, which are enabling.[^tt] And under all of that, the technical architecture is pulling at the shape too, asking to be respected.
 
 Each lens gives you a defensible answer. The answers don't match. So what do you actually do?
 
@@ -69,7 +69,7 @@ The exercise is valuable even when it gives you a messy picture. Especially then
 
 Once you can see the friction, you have to decide what you're willing to live with. I've never seen this taught anywhere, and I've never seen a design survive without it.
 
-Are you fine that one team serves multiple customer groups, because the alternative would split the technology in a way you can't afford? Are you fine that a span of control is wider than you'd like, because the leader you have can hold it? Are you fine that a team isn't a clean Team Topologies archetype, because the work itself is genuinely hybrid? Name these out loud. Say which dimension you're prioritizing for this team, and which dimension you're knowingly compromising on.
+Are you fine that one team serves multiple customer groups, because the alternative would split the technology in a way you can't afford? Are you fine that a span of control is wider than you'd like, because the leader you have can hold it? Are you fine that a team isn't a clean Team Topologies archetype, because the work itself is hybrid? Name these out loud. Say which dimension you're prioritizing for this team, and which dimension you're knowingly compromising on.
 
 If you can't say which compromise you're choosing, you haven't designed an organization. You've drawn a wishlist and convinced yourself it's a plan. The wishlist will get rebuilt the first time it meets reality, and you'll have lost the credibility you needed to make the next round of trade-offs.
 
@@ -118,3 +118,5 @@ Org design has two layers: the shape and the rhythm. The shape is what people dr
 Folding those four areas into one, the part I got wrong was thinking the drawing was the work. I spent far more time on the paper exercise than on how the new organization would actually run, and the ratio should have been the other way around.
 
 The frameworks were still right, each in its own direction. What I'd been looking for was permission to pick one and stop feeling the pull of the others, and there is no such permission. You choose a compromise, you say out loud which dimension you sacrificed and why, and then you run it in front of the people it affects until it earns the right to exist. It has never once felt clean while it was happening.
+
+[^tt]: Matthew Skelton and Manuel Pais, *Team Topologies: Organizing Business and Technology Teams for Fast Flow* (IT Revolution, September 2019). [Book page](https://teamtopologies.com/book)

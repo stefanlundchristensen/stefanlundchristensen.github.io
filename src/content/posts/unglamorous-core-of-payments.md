@@ -1,10 +1,12 @@
 ---
 title: "The Unglamorous Core of Payments"
 date: 2026-04-26
+updated: 2027-01-01
+revisionNote: "TIPS participant count set to the ECB's January 2022 figure, and an unsourced T2 count removed."
 draft: false
 tags: ["payments", "infrastructure", "settlement", "clearing", "fintech"]
 categories: ["FinTech", "Payments"]
-description: "The smooth checkout is an illusion. The unglamorous infrastructure work behind it is where payments actually live."
+description: "The smooth checkout is an illusion. The unglamorous infrastructure work behind it is where payments live."
 linkedinPost: |
   The customer expected €110.37. What they saw was €81.22.
 
@@ -33,11 +35,11 @@ This is also why payments is unforgiving in a way most software isn't. The custo
 
 And it isn't only the customer. When you run payments, the books have to balance continuously, not approximately and not by end of quarter. When they don't, the customer loses trust in your product, the partner loses trust in your operations, and the regulator loses trust in your controls. Reconciliation failures are not bugs in the usual sense. They are the moment the business stops being credible. A product team can ship a broken feature and fix it next week. A payments team that can't reconcile its own money has a different kind of problem, one that compounds every day it goes unanswered.
 
-## Where Money Actually Moves
+## Where Money Moves
 
 Most people who build on top of payments rarely think about where money moves. The instinct is to imagine it flowing the way information does, through some abstract network, settling at the speed of the API call. That isn't what happens.
 
-Money, the actual currency, the kind you can't just journal in a database, moves between a small number of institutions that hold accounts at a central bank. In Europe, the ECB's instant payment settlement system, TIPS, has some 100 direct participants.[^tips] The wholesale euro system, T2, sits in the low thousands. Card schemes settle through a handful of designated banks. Whichever rail you look at, the picture is similar: a small core of direct participants, and an enormous population of fintechs, processors, and indirect banks layered on top of them.
+Money, the actual currency, the kind you can't just journal in a database, moves between a small number of institutions that hold accounts at a central bank. In Europe, the ECB's instant payment settlement system, TIPS, counted 123 direct participants in January 2022.[^tips] Card schemes settle through designated banks. Whichever rail you look at, the picture is similar: a small core of direct participants, and an enormous population of fintechs, processors, and indirect banks layered on top of them.
 
 Inside that core, currency moves on a schedule. Some rails settle once a day. Some a few times a day. The instant rails come close to continuous, but still inside discrete cycles with their own cut-offs and operating windows. The smooth UX you see at checkout, in the app, on the receipt: none of that is the moment money moves. That moment happens later, somewhere else, between parties most of your customers will never hear of.
 
