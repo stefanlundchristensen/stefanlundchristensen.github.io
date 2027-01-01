@@ -11,11 +11,13 @@ For a long time, someone on the team would send me a draft they needed reviewed 
 
 The bottleneck was me: I had a very particular bar for how decisions should be documented and how presentations should be structured, and it took me a long time to realize I'd never explained it properly. Five years at McKinsey does something specific to how you think. Everything is structured from the top down, the argument anchored by a single governing thought before any evidence appears. It's a high bar, and it isn't obvious from the outside.
 
-I built two custom AI setups: one for decision documents, one for slides. Their rubric follows [Hilary Gridley's Executive Editor](https://www.lennysnewsletter.com/p/how-to-become-a-supermanager-with). Where hers gives letter grades, mine scores in decimals, Pitchfork-style: a number is a stake in the ground, and you cannot bury a 6.4 in qualifying language.
+I built two custom AI setups: one for decision documents, one for slides. The prompt below is a merged version of the two. [Hilary Gridley's Executive Editor](https://www.lennysnewsletter.com/p/how-to-become-a-supermanager-with) shaped how I built the rubric. Where hers gives letter grades, mine scores in decimals, Pitchfork-style: a number is a stake in the ground, and you cannot bury a 6.4 in qualifying language.
 
 Someone uploads their draft, and the tool first asks who the audience is and what the document needs to achieve, because "Give me feedback on this slide" produces generic feedback. The answer that works names the executives and the decision they're making, and says what the ideal outcome looks like. Then the tool returns scores and two or three suggested rewrites, each with the underlying principle, such as why this decision framing makes it hard for a reader to form a view, or where the slide is doing too much work. That reasoning is what I had never explained properly, so the tool gives it every time.
 
-Decisions stopped waiting on me, and people started coming to me later in the process, with drafts that had already been through real scrutiny. One of them was writing a vertical memo for the first time. It's a format that looks simple and isn't: the governing thought has to carry the whole argument, and most people's instinct is to bury it or soften it. They went through the coaching loop before sending it to me. The version I received was substantially better than what I'd have expected at that stage; we spent our time on the substance rather than the scaffolding.
+Decisions stopped waiting on me, and people started coming to me later in the process, with drafts that had already been through real scrutiny. One of them was writing a vertical memo for the first time, a written Word document rather than slides. It's a format that looks simple and isn't: the governing thought has to carry the whole argument, and most people's instinct is to bury it or soften it. They went through the coaching loop before sending it to me. The version I received had a clear structure, a governing thought and clear communication; we spent our time on the substance rather than the scaffolding.
+
+It took time to iterate. The first version wasn't coaching, it only corrected.
 
 I also use it myself. I write bullets that are too long and I bury the lead. I can hide the real answer inside words when I want to, and a score is harder to argue with. It doesn't replace the writing: I write the idea in full and then ask the tool to cut it to the sharpest version. What I get back is an editor I can reach at 11pm, without the social cost of asking someone to read another draft.
 
@@ -23,7 +25,7 @@ I also use it myself. I write bullets that are too long and I bury the lead. I c
 
 ## The prompt
 
-The system prompt below is written to cover both decision documents and slides. The dimensions it grades and the shape of its feedback follow [the prompt Hilary Gridley published](https://docs.google.com/document/d/1PyfwLZcSxENRc3CGptPKRWS7k33vf2h_ELG4lA2AZD4/edit?usp=sharing) for her Executive Editor, and so do most of its guiding principles.
+The system prompt below is written to cover both decision documents and slides. It is shaped by [the prompt Hilary Gridley published](https://docs.google.com/document/d/1PyfwLZcSxENRc3CGptPKRWS7k33vf2h_ELG4lA2AZD4/edit?usp=sharing) for her Executive Editor.
 
 If you want to set this up yourself, paste the prompt into the instructions of a Claude Project or a ChatGPT project, then share it with your team. On Claude, sharing needs a Team or Enterprise plan and reaches people in your organisation.
 
