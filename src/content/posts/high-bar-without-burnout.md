@@ -4,7 +4,7 @@ date: 2026-02-26
 draft: false
 tags: ["leadership", "management", "performance", "team-health"]
 categories: ["Leadership"]
-description: "The bar is a contract, not a demand. What it takes to hold high standards and actually help people meet them."
+description: "The bar is a contract, not a demand. What it takes to hold high standards and help people meet them."
 linkedinPost: |
   "High standards" is the easy half. The harder half is holding the bar and doing the work alongside the person you're holding to it.
 
@@ -43,7 +43,7 @@ That's signaling availability without providing it.
 
 I had a product manager: technically excellent, great instincts, strong on outcomes. But their written documents were written for the meeting, not for the reader. Ten bullets. Enough to run the room.
 
-The problem was that documents have to work without your voice. People read before deciding whether to attend. The document is often the thing that determines who's in the room and whether the right people come prepared. A document that only works when you're there to explain it isn't a document, it's your personal speaker notes.
+The problem was that documents have to work without your voice. People read before deciding whether to attend. The document is often the thing that determines who's in the room and whether the right people come prepared. A document that only works when you're there to explain it is a set of personal speaker notes.
 
 I tried explaining this. It didn't land. The PM was polite about it but didn't really believe the investment was worth it.
 

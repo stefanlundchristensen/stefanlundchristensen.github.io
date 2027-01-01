@@ -23,7 +23,7 @@ Saturday? Nothing.
 
 Bank holiday? Nothing.
 
-What should have been 24/7/365 instant payments worked weekdays during business hours, and nothing outside them.
+What should have been 24/7/365 instant payments worked weekdays during business hours, and nothing outside them.[^fps]
 
 ## The Bank Didn't Know Either
 
@@ -80,3 +80,5 @@ The companies that navigate this well accept the diligence cost upfront. They tr
 The companies that struggle assume "we support X" means the same thing everywhere.
 
 We learned this the expensive way, and the lesson has held in every market we've entered since.
+
+[^fps]: Pay.UK, "Faster Payment System," page read 1 January 2027, which says the system "is available day and night, 365 days per year." [Pay.UK's Faster Payment System page](https://www.wearepay.uk/what-we-do/payment-systems/faster-payment-system/)

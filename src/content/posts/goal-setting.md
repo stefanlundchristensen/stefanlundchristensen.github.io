@@ -31,7 +31,7 @@ I've made all these mistakes. There's a simpler approach.
 
 ## Borrowing from the famous 6-pager
 
-Jesse Freeman's breakdown of [Amazon's 6-pager format](https://writingcooperative.com/the-anatomy-of-an-amazon-6-pager-fc79f31a41c9) describes how Amazon writes goals. It's simple:
+Jesse Freeman's breakdown of Amazon's 6-pager format describes how Amazon writes goals.[^amazon] It's simple:
 
 1. **The goal itself** - bolded, few words
 2. A single sentence adding context
@@ -84,8 +84,10 @@ If Sarah says "0% progress but highly confident, shipping in March," that's diff
 
 Psychological safety matters here. If Sarah can't say she's not confident without fear, you won't get honest updates. I've watched this break in a specific way: an engineer said "I'm behind" in a goal review, and the VP immediately asked "Should we find someone else to own this?" The engineer never gave honest updates again. Low confidence should trigger help, not blame.
 
-Meeting structure affects psychological safety, which drives performance. When goal reviews feel like interrogations rather than problem-solving sessions, people perform for the audience rather than tell the truth.
+In my experience, meeting structure affects psychological safety. When goal reviews feel like interrogations rather than problem-solving sessions, people perform for the audience rather than tell the truth.
 
 The other way to kill it: ignore your own cadence. If you set an update cadence, respect it. Don't ask for adhoc updates. Don't Slack "give me an update on goal Y?" If you've asked for monthly updates, follow that schedule yourself. Otherwise you're teaching everyone the cadence doesn't matter.
 
 A good goal needs five things: a clear statement of what you're achieving, a baseline you can point to, a person who owns it, tangible work that shows how you'll get there, and a cadence you keep. Most of the frameworks people reach for are ways of arriving at those five. If you already have them, the framework is overhead. If you don't, no framework will give them to you.
+
+[^amazon]: Jesse Freeman, "The Anatomy of an Amazon 6-pager," The Writing Cooperative, 16 July 2020. [Read the article](https://writingcooperative.com/the-anatomy-of-an-amazon-6-pager-fc79f31a41c9)
