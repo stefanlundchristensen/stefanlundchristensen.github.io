@@ -1,17 +1,31 @@
 // Intent: the LinkedIn profile is written once, in src/data/stefan.ts, and
-// every other copy matches it exactly. public/cv.json once had a www host and a
-// trailing slash while the pages used neither (see check-contact.mjs). Each test
-// seeds one such drift into a copy of the real files and reads the check's answer.
+// every public copy matches it exactly. A public copy with a www host or a
+// trailing slash is drift. Each test seeds one such drift into a copy of the
+// real owner file and reads the check's answer. The public copy is
+// scripts/fixtures/public-cv.json, a profile-only JSON Resume file shaped like
+// the served /cv.json, copied to public/cv.json in each scratch root.
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { runCheck, scratchRoot } from './fixture-root.mjs';
 
 const SLUG = 'stefanlchristensen';
 const CANONICAL = `https://linkedin.com/in/${SLUG}`;
+const publicCopy = readFileSync(
+  path.join(
+    path.dirname(fileURLToPath(import.meta.url)),
+    'fixtures',
+    'public-cv.json',
+  ),
+  'utf8',
+);
 
 let site;
 beforeEach(() => {
-  site = scratchRoot(['src/data/stefan.ts', 'public/cv.json']);
+  site = scratchRoot(['src/data/stefan.ts']);
+  site.write('public/cv.json', publicCopy);
 });
 afterEach(() => site.cleanup());
 

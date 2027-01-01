@@ -1,6 +1,13 @@
+// The one source of career facts. Pages, the Person JSON-LD, /llms.txt,
+// /llms-full.txt and /cv.json are all built from this file, so they cannot
+// disagree. Change a fact here and nowhere else.
+
+const PLEO = { name: 'Pleo', url: 'https://www.pleo.io' };
+const CURRENT_ROLE = 'SVP Product & Engineering';
+
 export const STEFAN = {
   name: 'Stefan Christensen',
-  role: 'SVP Product & Engineering',
+  role: CURRENT_ROLE,
   subtitle:
     'Product & engineering leader. Payments, platforms, the org work underneath.',
   city: 'Copenhagen',
@@ -19,42 +26,110 @@ export const STEFAN = {
     writing: 'stefanchristensen.me/posts',
     location: 'Copenhagen, DK',
   },
+  // The employer the Person JSON-LD names as worksFor.
+  employer: PLEO,
   metrics: [
     { value: '5 → 15', label: 'European markets, 11 months' },
     { value: '3×', label: 'Engineering throughput, flat headcount' },
     { value: 'More than 50%', label: 'Lower yearly card scheme cost' },
     { value: '20 pts', label: 'Margin uplift on a processor migration' },
   ],
+  // Dates are YYYY-MM (or YYYY); an open end means the role is current. The
+  // page shows the months, the JSON Resume file shows the same values.
   experience: [
     {
-      years: '2024 — now',
-      role: 'SVP Product & Engineering',
-      org: 'Pleo',
-      note: 'Series C spend management. 70+ people across platform engineering, data, AI infrastructure, and regulated entities. More than 50% lower yearly card scheme cost.',
+      ...PLEO,
+      intro:
+        'Pleo is a corporate spend management platform — Series C, ~850 employees, operating across 15+ European markets. Joined at ~100 people to get hands-on after years in an advisory role.',
+      roles: [
+        {
+          title: CURRENT_ROLE,
+          start: '2024-09',
+          scope:
+            'Leading ~70 people across platform engineering, data, AI infrastructure, and regulated entities.',
+          results: [
+            'Achieved more than 50% lower yearly card scheme cost through strategic renegotiation.',
+            'Driving the company-wide AI agenda: internal productivity tooling and infrastructure for future product capabilities.',
+            'Formal accountability to UK financial regulator (EMD licence); member of executive committee and risk committee.',
+          ],
+        },
+        {
+          title: 'VP, Head of Platform',
+          start: '2023-08',
+          end: '2024-09',
+          scope:
+            'Led 100+ people across payments, data analytics, developer experience, core infrastructure, security, and TechOps.',
+          results: [
+            'Part of the transformation that tripled engineering throughput (3×) with flat headcount.',
+            'Built the platform systems that product teams depend on to ship fast.',
+          ],
+        },
+        {
+          title: 'VP, Head of Payments',
+          start: '2021-06',
+          end: '2023-08',
+          scope:
+            "Built Pleo's payments organisation from scratch with ~25 people across engineering, partnerships, compliance, and operations.",
+          results: [
+            'Scaled from 5 to 15 markets in 11 months.',
+            'Shifted engineering from end-to-end features to modular platform architecture.',
+          ],
+        },
+        {
+          title: 'Director, Head of Business Development',
+          start: '2021-01',
+          end: '2021-06',
+          scope:
+            "Built the business case and initial operating model for Pleo's standalone payments organisation.",
+          results: ['Key member of our Series C round.'],
+        },
+        {
+          title: 'Entrepreneur in Residence',
+          start: '2019-08',
+          end: '2021-01',
+          scope:
+            'Migrated 20,000+ corporate customers to a new payment processor; unlocked 20 percentage point margin uplift.',
+          results: ['Led PSD2 compliance on a compressed timeline.'],
+        },
+      ],
     },
     {
-      years: '2023 — 2024',
-      role: 'VP, Head of Platform',
-      org: 'Pleo',
-      note: '100+ people across payments, data, developer experience, infrastructure, security. 300% increase in engineering throughput with flat headcount.',
+      name: 'McKinsey & Company',
+      url: 'https://www.mckinsey.com',
+      start: '2014',
+      end: '2019',
+      intro:
+        'Five years advising European financial institutions. Learned how banking works, what regulators care about, and why most transformations fail. Led the founding of a pan-European payment infrastructure company across 5+ jurisdictions. Built AML transformation programmes and payment product roadmaps for Tier 1 banks across the Nordics and Western Europe.',
+      roles: [],
+    },
+  ],
+  education: [
+    {
+      school: 'University of Copenhagen',
+      degree: 'PhD in Physics',
+      studyType: 'PhD',
+      end: '2014',
+      notes: [
+        'Built atomic clocks beyond the quantum limit and foundational components for quantum computing networks. Physics teaches you to work with ambiguity — designing experiments, interpreting contradictory data, building frameworks when none exist.',
+      ],
+      publications: {
+        count: 'Four',
+        journal: 'Physical Review Letters',
+      },
     },
     {
-      years: '2021 — 2023',
-      role: 'VP, Head of Payments',
-      org: 'Pleo',
-      note: 'Built the payments organisation from scratch. Scaled from 5 to 15 European markets in 11 months.',
+      school: 'University of Copenhagen',
+      degree: 'M.Sc in Physics',
+      studyType: 'MSc',
+      end: '2011',
+      notes: [],
     },
     {
-      years: '2014 — 2019',
-      role: 'Engagement Manager',
-      org: 'McKinsey & Company',
-      note: 'Advised Tier 1 European banks on payments, regulatory strategy, and digital transformation. Led founding of a pan-European payment infrastructure company.',
-    },
-    {
-      years: '2009 — 2014',
-      role: 'PhD in Physics',
-      org: 'University of Copenhagen',
-      note: 'Built atomic clocks beyond the quantum limit. The kind of problems where there is no textbook answer because nobody has solved them before.',
+      school: 'University of Copenhagen',
+      degree: 'B.Sc in Physics',
+      studyType: 'BSc',
+      end: '2009',
+      notes: [],
     },
   ],
   proposition: [
@@ -73,33 +148,6 @@ export const STEFAN = {
     {
       title: 'Building product organisations through growth-stage',
       body: "Joined Pleo at 100 people; helped take it past 850. Six years inside the product engine of a Series C fintech, after five at McKinsey advising European banks. Product at growth-stage isn't the discovery loop — it's pricing, packaging, regulatory readiness, and saying no to the things that don't compound. Get it right and momentum survives Series B; get it wrong and the company stalls.",
-    },
-  ],
-  testimonials: [
-    {
-      quote:
-        'Stefan is one of the strongest colleagues I have ever worked with. He navigates gnarly migrations, is an excellent org designer, and is a leader everyone wants to follow — because he genuinely cares for every individual on his team.',
-      cite: 'VP Engineering, Pleo',
-    },
-    {
-      quote:
-        "He doesn't just solve technical problems; he solves business problems with technology. On complex decisions, Stefan brings both the technical rigor and the business judgment needed to get the right outcome.",
-      cite: 'Senior Finance Business Partner',
-    },
-    {
-      quote:
-        'One of the most capable leaders I have encountered in fintech engineering. When we were stuck, he made the tough decisions that moved us forward immediately — but never at the expense of long-term stability.',
-      cite: 'Staff Engineer & Architect',
-    },
-    {
-      quote:
-        'A true force multiplier. Stefan knew how to ask the right questions and provide the right guidance. He empowered people to do their best work rather than stepping in to do it for them.',
-      cite: 'Data Lead, direct report',
-    },
-    {
-      quote:
-        'He knows when to coach, when to challenge, and when to roll up his sleeves and help. Stefan combines strong strategic thinking with deep empathy for the people around him — a rare combination in leadership.',
-      cite: 'Product Lead, direct report',
     },
   ],
 } as const;

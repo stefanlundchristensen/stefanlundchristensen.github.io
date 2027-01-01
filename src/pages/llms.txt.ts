@@ -38,7 +38,6 @@ export async function GET(context: APIContext) {
     '## Optional',
     '',
     `- [Full posts corpus](${siteUrl}/llms-full.txt): every published post inlined as markdown`,
-    `- [CV, PDF](${siteUrl}/files/stefan-christensen-cv.pdf)`,
     `- [CV, JSON](${siteUrl}/cv.json)`,
     `- [LinkedIn](https://${STEFAN.contact.linkedin})`,
     '',
