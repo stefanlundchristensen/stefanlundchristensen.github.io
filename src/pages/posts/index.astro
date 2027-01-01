@@ -6,13 +6,39 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import { entryNumbers, getPublishedPosts } from '../../lib/publishedPosts';
 import { readingMinutes } from '../../lib/readingTime';
 import { topicLabel, topicOf } from '../../lib/topics';
+import { SERIES, publishedParts, seriesOf } from '../../lib/series';
 
 const s = STEFAN;
 
 const posts = await getPublishedPosts();
 const numbers = entryNumbers(posts);
 
-const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+// Standalone essays and one entry per series with published parts, newest first.
+// A series is dated by its first published part and listed once, under one heading.
+const seriesGroups = Object.keys(SERIES)
+  .map((id) => ({ id, parts: publishedParts(posts, id) }))
+  .filter((group) => group.parts.length > 0)
+  .map((group) => ({
+    kind: 'series' as const,
+    id: group.id,
+    parts: group.parts,
+    date: group.parts[0].data.date,
+  }));
+const items = [
+  ...posts
+    .filter((post) => !seriesOf(post))
+    .map((post) => ({ kind: 'post' as const, post, date: post.data.date })),
+  ...seriesGroups,
+].sort((a, b) => b.date.getTime() - a.date.getTime());
+
+const years = [...new Set(items.map((item) => item.date.getUTCFullYear()))];
+
+const archiveDate = (value: Date) =>
+  value.toLocaleDateString('en-GB', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
 const siteUrl = Astro.site!.toString().replace(/\/$/, '');
 ---
 
@@ -50,33 +76,69 @@ const siteUrl = Astro.site!.toString().replace(/\/$/, '');
         <section class="year-group" aria-label={`Writing from ${year}`}>
           <h2>{year}</h2>
           <div>
-            {posts
-              .filter((p) => p.data.date.getUTCFullYear() === year)
-              .map((post) => (
-                <a
-                  class="archive-entry"
-                  href={`/posts/${post.id}/`}
-                  data-topic={topicOf(post)}
-                >
-                  <span class="no">
-                    <span class="sr-only">Entry </span>
-                    {numbers.get(post.id)}
-                  </span>
-                  <span class="title">{post.data.title}</span>
-                  <span class="dek">{post.data.description}</span>
-                  <span class="meta">
-                    <span class="topic">{topicLabel(topicOf(post))}</span>
-                    <time datetime={post.data.date.toISOString()}>
-                      {post.data.date.toLocaleDateString('en-GB', {
-                        month: 'short',
-                        day: 'numeric',
-                        timeZone: 'UTC',
-                      })}
-                    </time>
-                    <span>{readingMinutes(post.body ?? '')} min</span>
-                  </span>
-                </a>
-              ))}
+            {items
+              .filter((item) => item.date.getUTCFullYear() === year)
+              .map((item) =>
+                item.kind === 'post' ? (
+                  <a
+                    class="archive-entry"
+                    href={`/posts/${item.post.id}/`}
+                    data-topic={topicOf(item.post)}
+                  >
+                    <span class="no">
+                      <span class="sr-only">Entry </span>
+                      {numbers.get(item.post.id)}
+                    </span>
+                    <span class="title">{item.post.data.title}</span>
+                    <span class="dek">{item.post.data.description}</span>
+                    <span class="meta">
+                      <span class="topic">
+                        {topicLabel(topicOf(item.post))}
+                      </span>
+                      <time datetime={item.post.data.date.toISOString()}>
+                        {archiveDate(item.post.data.date)}
+                      </time>
+                      <span>{readingMinutes(item.post.body ?? '')} min</span>
+                    </span>
+                  </a>
+                ) : (
+                  <section
+                    class="series-entry"
+                    aria-labelledby={`series-${item.id}`}
+                  >
+                    <h3 id={`series-${item.id}`}>{SERIES[item.id].title}</h3>
+                    <p class="series-line">{SERIES[item.id].description}</p>
+                    <ol class="series-list">
+                      {item.parts.map((post) => (
+                        <li>
+                          <a
+                            class="archive-entry"
+                            href={`/posts/${post.id}/`}
+                            data-topic={topicOf(post)}
+                          >
+                            <span class="no">
+                              <span class="sr-only">Entry </span>
+                              {numbers.get(post.id)}
+                            </span>
+                            <span class="title">{post.data.title}</span>
+                            <span class="dek">{post.data.description}</span>
+                            <span class="meta">
+                              <span class="topic">
+                                {topicLabel(topicOf(post))}
+                              </span>
+                              <span>Part {seriesOf(post)!.part}</span>
+                              <time datetime={post.data.date.toISOString()}>
+                                {archiveDate(post.data.date)}
+                              </time>
+                              <span>{readingMinutes(post.body ?? '')} min</span>
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                ),
+              )}
           </div>
         </section>
       ))}
@@ -156,6 +218,32 @@ const siteUrl = Astro.site!.toString().replace(/\/$/, '');
   .archive-entry:hover .title {
     color: var(--topic);
   }
+  .series-entry h3 {
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin: 4px 0 4px;
+  }
+  .series-entry .series-line {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-70);
+    margin: 0 0 12px;
+  }
+  .series-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--ink-15);
+    padding-left: 16px;
+  }
+  .series-list li {
+    border-bottom: 1px solid var(--ink-10);
+  }
+  .series-list li:last-child {
+    border-bottom: 0;
+  }
+
   @media (max-width: 860px) {
     h1 {
       margin-left: 0;

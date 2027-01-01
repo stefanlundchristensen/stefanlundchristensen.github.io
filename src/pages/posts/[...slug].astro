@@ -5,6 +5,7 @@ import PaymentWalk from '../../components/PaymentWalk.astro';
 import { entryNumbers, getPublishedPosts } from '../../lib/publishedPosts';
 import { readingTime } from '../../lib/readingTime';
 import { topicOf } from '../../lib/topics';
+import { publishedParts, seriesOf } from '../../lib/series';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -17,6 +18,17 @@ const { Content } = await render(post);
 const all = await getPublishedPosts();
 const published = all.filter((p) => p.id !== post.id);
 const hasWalk = post.id === 'unglamorous-core-of-payments';
+
+const inSeries = seriesOf(post);
+const series = inSeries && {
+  seriesId: inSeries.id,
+  part: inSeries.part,
+  published: publishedParts(all, inSeries.id).map((p) => ({
+    part: seriesOf(p)!.part,
+    slug: p.id,
+    title: p.data.title,
+  })),
+};
 
 const morePosts = published.slice(0, 3).map((p) => ({
   slug: p.id,
@@ -43,6 +55,7 @@ const morePosts = published.slice(0, 3).map((p) => ({
   morePosts={morePosts}
   topic={topicOf(post)}
   entry={entryNumbers(all).get(post.id)!}
+  series={series}
 >
   <Content />
   {hasWalk && <PaymentWalk slot="after" />}

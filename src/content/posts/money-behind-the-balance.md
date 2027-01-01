@@ -2,6 +2,8 @@
 title: "The Money Behind the Balance in the App"
 date: 2026-12-29T12:03:00Z
 draft: true
+series: "psd3-safeguarding"
+part: 1
 tags: ["payments", "safeguarding", "psd3", "regulation", "fintech"]
 categories: ["FinTech", "Payments"]
 description: "I assumed Finance handled safeguarding until my name went on it with the UK regulator. Daily reconciliation is how you spot broken money flows, and PSD3 puts more of that work on product and engineering."

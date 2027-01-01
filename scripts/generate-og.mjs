@@ -11,6 +11,7 @@ import { Resvg } from '@resvg/resvg-js';
 import wawoff2 from 'wawoff2';
 import { composeOgCard } from '../src/lib/visuals/ogcard.mjs';
 import { LIGHT } from '../src/lib/visuals/palette.mjs';
+import { TOPICS, topicIdOf } from '../src/lib/topicRules.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -96,21 +97,60 @@ renderPng(defaultSvg, path.join(root, 'public/og-default.png'));
 // Per-post cards
 // ---------------------------------------------------------------------------
 
-function postSvg({ title, category }) {
-  return composeOgCard({ title, category }, LIGHT);
+const SERIES = JSON.parse(
+  readFileSync(path.join(root, 'src/data/series.json'), 'utf8'),
+);
+
+function postSvg({ title, dek, label, series }) {
+  return composeOgCard({ title, dek, label, part: series }, LIGHT);
 }
 
-function parseFrontmatter(md) {
+// One quoted or bare scalar, with its quotes removed.
+function scalar(head, key) {
+  const raw = head.match(new RegExp(`^${key}:\\s*(.+?)\\s*$`, 'm'))?.[1];
+  return raw?.replace(/^["'](.*)["']$/, '$1');
+}
+
+// An inline list such as tags: ["a", "b"]. A block list would parse to nothing
+// and give the card the wrong topic, so it stops the run and names the file.
+function list(head, key, file) {
+  if (!new RegExp(`^${key}:`, 'm').test(head)) return [];
+  const inner = head.match(new RegExp(`^${key}:\\s*\\[(.*)\\]\\s*$`, 'm'))?.[1];
+  if (inner === undefined) {
+    throw new Error(
+      `${file}: ${key} must be one inline list on one line, such as ${key}: ["a", "b"].`,
+    );
+  }
+  return inner
+    .split(',')
+    .map((item) => item.trim().replace(/^["'](.*)["']$/, '$1'))
+    .filter(Boolean);
+}
+
+function parseFrontmatter(md, file) {
   const fm = md.match(/^---\n([\s\S]*?)\n---/);
   if (!fm) return null;
   const head = fm[1];
   // Quotes optional: an unquoted title used to fail the match and the post was
   // skipped with only a console warning.
-  const raw = head.match(/^title:\s*(.+?)\s*$/m)?.[1];
-  const title = raw?.replace(/^["'](.*)["']$/, '$1');
+  const title = scalar(head, 'title');
   const draft = /^draft:\s*true\s*$/m.test(head);
-  const category = head.match(/^categories:\s*\[\s*["']([^"']+)["']/m)?.[1];
-  return { title, draft, category };
+  const dek = scalar(head, 'description');
+  const tags = list(head, 'tags', file);
+  const categories = list(head, 'categories', file);
+  const seriesId = scalar(head, 'series');
+  const partNumber = head.match(/^part:\s*(\d+)\s*$/m)?.[1];
+  if (seriesId && !SERIES[seriesId]) {
+    throw new Error(
+      `${file}: unknown series "${seriesId}". Add it to src/data/series.json.`,
+    );
+  }
+  const series =
+    seriesId && partNumber
+      ? { n: Number(partNumber), of: SERIES[seriesId].parts }
+      : undefined;
+  const label = TOPICS.find((t) => t.id === topicIdOf(tags, categories)).label;
+  return { title, draft, dek, label, series };
 }
 
 const postsDir = path.join(root, 'src/content/posts');
@@ -120,6 +160,7 @@ mkdirSync(ogDir, { recursive: true });
 for (const file of readdirSync(postsDir).filter((f) => f.endsWith('.md'))) {
   const meta = parseFrontmatter(
     readFileSync(path.join(postsDir, file), 'utf8'),
+    file,
   );
   if (!meta?.title) {
     console.warn(`Skipped (no title parsed): ${file}`);

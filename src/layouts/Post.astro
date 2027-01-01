@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import Schema from '../components/Schema.astro';
 import { STEFAN } from '../data/stefan';
 import { topicLabel, type Topic } from '../lib/topics';
+import SeriesBox from '../components/SeriesBox.astro';
 
 interface Props {
   title: string;
@@ -24,6 +25,11 @@ interface Props {
   }>;
   topic: Topic;
   entry: number;
+  series?: {
+    seriesId: string;
+    part: number;
+    published: Array<{ part: number; slug: string; title: string }>;
+  };
 }
 
 const s = STEFAN;
@@ -41,6 +47,7 @@ const {
   morePosts,
   topic,
   entry,
+  series,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
@@ -169,6 +176,13 @@ const personal = categories?.[0] === 'Personal';
           <div class="post-heading">
             <h1 class="post-title">{title}</h1>
             {description && <p class="post-dek">{description}</p>}
+            {series && (
+              <SeriesBox
+                seriesId={series.seriesId}
+                part={series.part}
+                published={series.published}
+              />
+            )}
           </div>
         </header>
 

@@ -2,6 +2,8 @@
 title: "Planning Multi-Bank Safeguarding Without Waiting for Regulators"
 date: 2026-12-29T12:02:00Z
 draft: true
+series: "psd3-safeguarding"
+part: 2
 tags: ["payments", "safeguarding", "psd3", "regulation", "banking"]
 categories: ["FinTech", "Payments"]
 description: "The PSD3 timeline looks generous on paper. Bank onboarding and ledger architecture move slower than regulators."

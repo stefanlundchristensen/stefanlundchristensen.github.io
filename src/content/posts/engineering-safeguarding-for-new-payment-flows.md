@@ -2,6 +2,8 @@
 title: "Engineering Safeguarding So New Payment Flows Don't Break It"
 date: 2026-12-29T12:01:00Z
 draft: true
+series: "psd3-safeguarding"
+part: 3
 tags: ["payments", "safeguarding", "psd3", "reconciliation", "ledger"]
 categories: ["FinTech", "Payments"]
 description: "Once the safeguarding accounts are open, the harder work is a ledger and daily reconciliation that catch broken money flows without slowing every new product launch."
