@@ -36,6 +36,12 @@ function walk(dir, out = []) {
   return out;
 }
 
+const canonical = `https://${needle}${ownerSlug}`;
+// A lookahead, not includes(): a copy ending in a slash still contains canonical.
+const canonicalRe = new RegExp(
+  canonical.replace(/\./g, '\\.') + '(?![A-Za-z0-9_/-])',
+);
+
 const hits = [];
 for (const file of walk(root)) {
   const rel = path.normalize(path.relative(root, file));
@@ -43,7 +49,6 @@ for (const file of walk(root)) {
   const text = readFileSync(file, 'utf8');
   if (!text.includes(needle)) continue;
   const slug = text.match(slugRe)?.[1];
-  const canonical = `https://${needle}${ownerSlug}`;
   if (slug !== ownerSlug) {
     hits.push(
       `${rel}: LinkedIn slug is ${slug}, STEFAN.contact.linkedin is ${ownerSlug}. Change the profile in src/data/stefan.ts only.`,
@@ -56,7 +61,7 @@ for (const file of walk(root)) {
     );
     continue;
   }
-  if (!text.includes(canonical)) {
+  if (!canonicalRe.test(text)) {
     hits.push(
       `${rel}: LinkedIn URL is not ${canonical}. public copies must match STEFAN.contact.linkedin exactly (no www, no trailing slash).`,
     );
