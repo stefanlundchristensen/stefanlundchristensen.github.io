@@ -47,7 +47,7 @@ src/
   components/        ← header, footer, theme toggle, record, notebook entry
   layouts/           ← Base, Post, Page (Astro layouts)
   pages/             ← routes (index, posts/[slug], about, experience, now, working-with-me, 404)
-  lib/               ← shared helpers: published posts, page index, OG visuals, llms profile
+  lib/               ← shared helpers: published posts, page index, OG visuals, llms profile, marginNotes.mjs (footnotes as notes)
   styles/            ← tokens.css (design tokens), global.css (styles)
 public/              ← CNAME, robots.txt, og/, wedding/
 ```
@@ -56,7 +56,9 @@ public/              ← CNAME, robots.txt, og/, wedding/
 
 There are no React islands. Every interactive part is plain Astro with a small inline script: the light and dark toggle in `SiteHeader.astro` (it stores the theme in `localStorage`; the pre-paint script in `Base.astro` applies it), `InkDots.astro` (accent picker), `CopenhagenTime.astro` (family-time line, logic in `src/lib/copenhagenTime.ts`), `PaymentWalk.astro` (steps under the payments essay).
 
-Each essay takes its accent from its topic, derived from frontmatter in `src/lib/topics.ts`. The "now on the turntable" line and the sleeve notes are edited by hand in `src/data/music.ts`. Set `updated:` in a post's frontmatter to show "Last refined".
+Footnotes become notes through a Sätteri hast plugin, `src/lib/marginNotes.mjs`, wired in `astro.config.mjs`. The notes need no script.
+
+Each essay takes its accent from its topic, derived from frontmatter in `src/lib/topics.ts`. The "now on the turntable" line and the sleeve notes are edited by hand in `src/data/music.ts`. A changed essay sets `updated` and `revisionNote` together, as the Sources and revisions rule under Writing Style describes.
 
 ### Design Tokens
 
@@ -192,6 +194,11 @@ Each genre has different rules about structure, formatting, and length. A person
 #### External references
 
 Link to external reports and sources (DX, DORA, Lenny's podcast, specific people) when they strengthen the argument. Attribution is a sign of intellectual honesty, not weakness. Company names (McKinsey, Amazon) are fine when they're part of the author's personal story.
+
+#### Sources and revisions
+
+- An outside fact (a figure, a date, a claim from another body) carries its source as a footnote on the sentence: `[^id]` in the text, and the source's name, date and link in the footnote's definition. The footnote renders as a margin note beside its paragraph on desktop and as a numbered note that opens in place on a phone. The footnote goes on a sentence in a paragraph, a list item or a quote, never in a table: a table cell cannot hold a margin note.
+- A changed view sets `updated` to the date of the change and `revisionNote` to one line saying what changed; the post header then reads "Last refined <date>: <note>". Wording and sourcing fixes alone set neither.
 
 ### AI Signal Removal
 

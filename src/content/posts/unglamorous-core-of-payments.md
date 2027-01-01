@@ -37,7 +37,7 @@ And it isn't only the customer. When you run payments, the books have to balance
 
 Most people who build on top of payments rarely think about where money moves. The instinct is to imagine it flowing the way information does, through some abstract network, settling at the speed of the API call. That isn't what happens.
 
-Money, the actual currency, the kind you can't just journal in a database, moves between a small number of institutions that hold accounts at a central bank. In Europe, the ECB's instant payment settlement system, TIPS, has some 100 direct participants. The wholesale euro system, T2, sits in the low thousands. Card schemes settle through a handful of designated banks. Whichever rail you look at, the picture is similar: a small core of direct participants, and an enormous population of fintechs, processors, and indirect banks layered on top of them.
+Money, the actual currency, the kind you can't just journal in a database, moves between a small number of institutions that hold accounts at a central bank. In Europe, the ECB's instant payment settlement system, TIPS, has some 100 direct participants.[^tips] The wholesale euro system, T2, sits in the low thousands. Card schemes settle through a handful of designated banks. Whichever rail you look at, the picture is similar: a small core of direct participants, and an enormous population of fintechs, processors, and indirect banks layered on top of them.
 
 Inside that core, currency moves on a schedule. Some rails settle once a day. Some a few times a day. The instant rails come close to continuous, but still inside discrete cycles with their own cut-offs and operating windows. The smooth UX you see at checkout, in the app, on the receipt: none of that is the moment money moves. That moment happens later, somewhere else, between parties most of your customers will never hear of.
 
@@ -84,3 +84,5 @@ The reason to do this work is that it is hard. Not the kind of hard you finish i
 That is a rare combination, and the leaders who build payments that hold up are the ones who want exactly that. They light up when the question gets specific. They want to know which rail, which timestamp, which fee, which intermediary. They will read the message format. They will trace €29.15 through six systems on a Tuesday because the customer wants their money to make sense, and because the work itself is interesting.
 
 The smooth experience on top exists only because someone wanted that.
+
+[^tips]: ECB, press release of 11 January 2022: "TIPS currently counts a total of 123 direct participants and 9133 reachable parties." [ECB press release](https://www.ecb.europa.eu/paym/intro/news/html/ecb.mipnews220111.en.html)
