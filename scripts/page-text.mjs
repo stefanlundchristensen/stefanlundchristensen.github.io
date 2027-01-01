@@ -66,13 +66,13 @@ export function formatPin(entries) {
   );
 }
 
-export function pageHtmlPath(distDir, route) {
+function pageHtmlPath(distDir, route) {
   if (route === '/') return path.join(distDir, 'index.html');
   const rel = route.replace(/^\//, '').replace(/\/$/, '');
   return path.join(distDir, rel, 'index.html');
 }
 
-export function parsePin(text) {
+function parsePin(text) {
   const errors = [];
   const entries = [];
   const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
@@ -98,7 +98,7 @@ function sameRoutes(entries) {
   return entries.every((entry, index) => entry.route === PAGE_ROUTES[index]);
 }
 
-export function checkPages({ htmlByRoute, pinText }) {
+function checkPages({ htmlByRoute, pinText }) {
   const errors = [];
   const parsed = parsePin(pinText);
   errors.push(...parsed.errors);
@@ -138,7 +138,7 @@ export function checkPages({ htmlByRoute, pinText }) {
   };
 }
 
-export function readBuiltPages(root) {
+function readBuiltPages(root) {
   const distDir = path.join(root, 'dist');
   const htmlByRoute = {};
   const missing = [];

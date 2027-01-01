@@ -1,38 +1,20 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
-import wawoff2 from 'wawoff2';
 
 // PNG fallbacks for the SVG favicon: Google wants a raster >= 48px, and iOS
-// ignores SVG for the home-screen icon. Same font pipeline as generate-og.mjs.
+// ignores SVG for the home-screen icon. favicon.svg has no text, so no font is
+// loaded; system fonts stay off so the output does not depend on the machine.
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const cacheDir = path.join(__dirname, '.fonts');
-mkdirSync(cacheDir, { recursive: true });
-
-async function woff2ToTtf(woff2Path, outName) {
-  const woff2Buf = readFileSync(woff2Path);
-  const ttfBuf = await wawoff2.decompress(woff2Buf);
-  const outPath = path.join(cacheDir, outName);
-  writeFileSync(outPath, Buffer.from(ttfBuf));
-  return outPath;
-}
-
-const fraunces = await woff2ToTtf(
-  path.join(
-    root,
-    'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2',
-  ),
-  'fraunces.ttf',
-);
 
 const svg = readFileSync(path.join(root, 'public/favicon.svg'), 'utf8');
 
 function renderPng(size, outPath, background) {
   const resvg = new Resvg(svg, {
-    font: { fontFiles: [fraunces], loadSystemFonts: false },
+    font: { loadSystemFonts: false },
     background,
     fitTo: { mode: 'width', value: size },
   });

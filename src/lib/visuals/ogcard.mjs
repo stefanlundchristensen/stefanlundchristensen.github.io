@@ -3,10 +3,10 @@ import { escapeXml } from './format.mjs';
 const DISPLAY = 'Inter Variable, Inter, sans-serif';
 const BODY = 'Inter Variable, Inter, -apple-system, sans-serif';
 
-export const OG_W = 1200;
-export const OG_H = 630;
+const OG_W = 1200;
+const OG_H = 630;
 
-export function wrapTitle(title, maxChars) {
+function wrapTitle(title, maxChars) {
   const words = title.split(' ');
   const lines = [];
   let line = '';

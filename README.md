@@ -1,11 +1,13 @@
 # stefanchristensen.me
 
-Personal website built with [Astro](https://astro.build). Copenhagen fog design: soft white and blue-grey, a slate dark theme, Inter typography, and markdown-based essays. The homepage has two sides: Writing and Music.
+Personal website built with [Astro](https://astro.build). Copenhagen fog design: soft white and blue-grey, a slate dark theme, Inter typography, and markdown-based essays. The homepage is a record with three sides: Writing (A), Music (B), and a Side C found by turning past B.
 
 ## Requirements
 
 - Node.js 22.23.4 or newer. `package.json` pins it for [Volta](https://volta.sh) (`volta.node`) and states it as `engines.node`. The GitHub Actions workflow reads the same field, so local and CI use one version.
 - npm (installed with Node)
+- Python 3 for `npm run validate`; the wedding checks use only its standard library
+- Chromium for `npm run verify`: `npx playwright install chromium`, once per machine
 
 ## Quick start
 
@@ -23,15 +25,7 @@ npm run validate
 npm run preview -- --host 127.0.0.1 --port 4322
 ```
 
-Open `http://127.0.0.1:4322/` and walk the main demo surface:
-
-- `/`
-- `/about/`
-- `/experience/`
-- `/now/`
-- `/posts/`
-- a representative `/posts/<slug>/`
-- `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`
+`npm run check:site` covers the main routes and internal links from `dist/`, and `npm run verify` drives the visitor journeys in Chromium on port 4322, so stop this preview before running it. Open `http://127.0.0.1:4322/` to look at the main surface yourself: `/`, `/about/`, `/experience/`, `/now/`, `/posts/`, a `/posts/<slug>/` page, and `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`.
 
 Browser QA checklist before an external demo:
 
@@ -43,41 +37,43 @@ Browser QA checklist before an external demo:
 
 ## npm scripts
 
-| Script                        | What it does                                                                                       |
-| ----------------------------- | -------------------------------------------------------------------------------------------------- |
-| `npm run dev`                 | Local development server at `http://localhost:4321`.                                               |
-| `npm run build`               | Static site in `dist/`.                                                                            |
-| `npm run preview`             | Serves the last build locally.                                                                     |
-| `npm run validate`            | The full gate; see below. CI runs it on every pull request and push.                               |
-| `npm run audit`               | `npm audit`, failing on any advisory not on the dated allowlist in `scripts/audit.mjs`.            |
-| `npm run lint`                | ESLint over the source and scripts (`eslint.config.mjs`). Generated and wedding files are ignored. |
-| `npm run format`              | Prettier writes the formatting; `.prettierrc.json` and `.prettierignore` set its scope.            |
-| `npm run format:check`        | Fails when any file in Prettier's scope differs from its formatted form.                           |
-| `npm run check`               | Astro type and content checks (`astro check`).                                                     |
-| `npm run check:published`     | Pages read published posts only through the shared helper, so drafts stay hidden.                  |
-| `npm run check:contact`       | The profile URL matches `src/data/stefan.ts` on every page that repeats it.                        |
-| `npm run check:components`    | No component file sits unused.                                                                     |
-| `npm run check:discovery`     | `robots.txt` names the sitemap the build emits.                                                    |
-| `npm run check:mark`          | The post page and layout keep the post mark.                                                       |
-| `npm run check:wedding`       | `public/wedding/index.html` and the wish list page match `build.py`.                               |
-| `npm run check:wedding-tools` | The wedding checks in `wedding-tools/` (see below).                                                |
-| `npm run check:og`            | Open Graph cards are fresh.                                                                        |
-| `npm run check:pages`         | Pins visible text of `/`, `/about/`, `/now/` and `/posts/`. Not essay bodies.                      |
-| `npm run check:site`          | Serves `dist/` and checks pages and internal links.                                                |
-| `npm run og`                  | Regenerates the Open Graph cards in `public/og/`.                                                  |
-| `npm run favicons`            | Regenerates the PNG favicon fallbacks from `favicon.svg`.                                          |
+| Script                        | What it does                                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `npm run dev`                 | Local development server at `http://localhost:4321`.                                                   |
+| `npm run build`               | Static site in `dist/`.                                                                                |
+| `npm run preview`             | Serves the last build locally.                                                                         |
+| `npm run validate`            | The full gate; see below. CI runs it on every pull request and push.                                   |
+| `npm run audit`               | `npm audit`, failing on any advisory not on the dated allowlist in `scripts/audit.mjs`.                |
+| `npm run lint`                | ESLint over the source and scripts (`eslint.config.mjs`); warnings fail. Wedding files are not linted. |
+| `npm run format`              | Prettier writes the formatting; `.prettierrc.json` and `.prettierignore` set its scope.                |
+| `npm run format:check`        | Fails when any file in Prettier's scope differs from its formatted form.                               |
+| `npm run check`               | Astro type and content checks (`astro check`); warnings fail too.                                      |
+| `npm run check:published`     | Pages read published posts only through the shared helper, so drafts stay hidden.                      |
+| `npm run check:contact`       | The profile URL matches `src/data/stefan.ts` on every page that repeats it.                            |
+| `npm run check:components`    | No component file sits unused.                                                                         |
+| `npm run check:discovery`     | `robots.txt` names the sitemap the build emits.                                                        |
+| `npm run check:docs`          | Instruction files name only npm scripts and repo paths that exist.                                     |
+| `npm run check:wedding`       | `public/wedding/index.html` and the wish list page match `build.py`.                                   |
+| `npm run check:wedding-tools` | The wedding checks in `wedding-tools/` (see below).                                                    |
+| `npm run check:og`            | Open Graph cards are fresh.                                                                            |
+| `npm run check:pages`         | Pins visible text of `/`, `/about/`, `/now/` and `/posts/`. Not essay bodies.                          |
+| `npm run check:site`          | Serves `dist/` and checks pages and internal links.                                                    |
+| `npm run og`                  | Regenerates the Open Graph cards in `public/og/`.                                                      |
+| `npm run favicons`            | Regenerates the PNG favicon fallbacks from `favicon.svg`.                                              |
+| `npm run verify`              | Builds the site and drives the visitor journeys in Chromium; see `verification/README.md`.             |
+| `npm run verify:tier`         | Prints the Tier A or Tier B reading of the current changes; see `verification/README.md`.              |
 
 ## Validation and release checklist
 
-`npm run validate` runs, in order: `audit`, `lint`, `format:check`, `check`, `check:published`, `check:contact`, `check:components`, `check:discovery`, `check:mark`, `check:wedding`, `check:wedding-tools`, `check:og`, `build`, `check:pages` and `check:site`. The wedding tools check runs `wedding-tools/check.py`, `wedding-tools/check-form.cjs`, `wedding-tools/check-wishes.cjs` and `node --check public/wedding/assets/site.js`.
+`npm run validate` runs, in order: `audit`, `lint`, `format:check`, `check`, `check:published`, `check:contact`, `check:components`, `check:discovery`, `check:docs`, `check:wedding`, `check:wedding-tools`, `check:og`, `build`, `check:pages` and `check:site`. The wedding tools check runs `wedding-tools/check.py`, `wedding-tools/check-form.cjs`, `wedding-tools/check-wishes.cjs` and `node --check public/wedding/assets/site.js`.
 
 When publishing content changes:
 
 1. Refresh OG cards with `npm run og`.
 2. Re-run `npm run validate`.
-3. Commit the markdown/content changes and any refreshed `public/og/*.png` files together. If the visible text of `/`, `/about/`, `/now/` or `/posts/` changed, update `proof/pages.sha256` in that same change. Validate fails when a hash differs and the pin file was not updated.
+3. Commit the markdown/content changes and any refreshed `public/og/*.png` files together. If the visible text of `/`, `/about/`, `/now/` or `/posts/` changed, update `proof/pages.sha256` in that same change: `npm run check:pages` prints the new hash, and it goes on that route's line in the form `<hash>  <route>`. Validate fails when a hash differs and the pin file was not updated.
 
-The GitHub Actions workflow (`.github/workflows/astro.yaml`) has two jobs. The `check` job runs `npm ci` and `npm run validate` on every pull request and every push to `main`. The `deploy` job runs only on pushes to `main` and deploys `dist/` to GitHub Pages; it is the only job with `pages: write` and `id-token: write`. Actual Pages settings, DNS for `stefanchristensen.me`, and HTTPS enforcement need to be checked in GitHub/domain admin tools; do not put secrets in this repository.
+The GitHub Actions workflow (`.github/workflows/astro.yaml`) has two jobs. The `check` job runs `npm ci` and `npm run validate` on every pull request and every push to `main`; it is the required check. The `deploy` job runs only on pushes to `main` and deploys `dist/` to GitHub Pages; it is the only job with `pages: write` and `id-token: write`. `.github/workflows/verify.yaml` runs the gate, the visitor journeys and the tier report on pull requests (see `verification/README.md`). Actual Pages settings, DNS for `stefanchristensen.me`, and HTTPS enforcement need to be checked in GitHub/domain admin tools; do not put secrets in this repository.
 
 Dependabot (`.github/dependabot.yml`) opens one grouped monthly pull request for npm and one for GitHub Actions. It skips TypeScript major versions, because `@astrojs/check` and `typescript-eslint` declare TypeScript peer ranges that stop before the next major, and one out-of-range major makes `npm ci` fail for the whole group. Move TypeScript to a new major by hand once both accept it. `package.json` overrides pin css-select 7.0.0, css-what 8.1.0 and domutils 4.1.2; Dependabot will not move those pins, and they come out once svgo declares css-what ^8.1 and css-select ^7.
 
@@ -103,10 +99,9 @@ The wedding work is split across two repositories:
 
 Confirm these owner decisions before treating the public site as current:
 
-- Whether the homepage “open to what is next” positioning fits the audience.
 - Whether `/now/` should still show “Last updated: July 2026”.
 - Whether LinkedIn-only contact is enough, or whether direct email/calendaring should be added.
-- Whether the displayed metrics and testimonials are approved for public use as written.
+- Whether the displayed metrics are approved for public use as written. Testimonials are kept in `src/data/stefan.ts` but no page shows them.
 - Which draft posts, if any, should be published; drafts remain hidden until `draft: false`.
 
 ## Adding a new post
