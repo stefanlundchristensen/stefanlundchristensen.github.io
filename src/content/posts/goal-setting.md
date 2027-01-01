@@ -84,7 +84,7 @@ If Sarah says "0% progress but highly confident, shipping in March," that's diff
 
 Psychological safety matters here. If Sarah can't say she's not confident without fear, you won't get honest updates. I've watched this break in a specific way: an engineer said "I'm behind" in a goal review, and the VP immediately asked "Should we find someone else to own this?" The engineer never gave honest updates again. Low confidence should trigger help, not blame.
 
-Meeting structure affects psychological safety, which drives performance. When goal reviews feel like interrogations rather than problem-solving sessions, people perform for the audience rather than tell the truth.
+In my experience, meeting structure affects psychological safety. When goal reviews feel like interrogations rather than problem-solving sessions, people perform for the audience rather than tell the truth.
 
 The other way to kill it: ignore your own cadence. If you set an update cadence, respect it. Don't ask for adhoc updates. Don't Slack "give me an update on goal Y?" If you've asked for monthly updates, follow that schedule yourself. Otherwise you're teaching everyone the cadence doesn't matter.
 

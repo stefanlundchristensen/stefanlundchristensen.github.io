@@ -23,7 +23,7 @@ Saturday? Nothing.
 
 Bank holiday? Nothing.
 
-What should have been 24/7/365 instant payments worked weekdays during business hours, and nothing outside them.
+What should have been 24/7/365 instant payments worked weekdays during business hours, and nothing outside them.[^fps]
 
 ## The Bank Didn't Know Either
 
@@ -80,3 +80,5 @@ The companies that navigate this well accept the diligence cost upfront. They tr
 The companies that struggle assume "we support X" means the same thing everywhere.
 
 We learned this the expensive way, and the lesson has held in every market we've entered since.
+
+[^fps]: Pay.UK, *Faster Payments System Principles*, version of 11 January 2026, which describes FPS as a 24×7 real-time system. [Read the document](https://www.wearepay.uk/wp-content/uploads/2026/02/Pay.UK-Faster-Payments-System-Principles-v-11-Jan-2026.pdf)

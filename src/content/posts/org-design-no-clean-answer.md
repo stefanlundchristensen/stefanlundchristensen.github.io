@@ -119,4 +119,4 @@ Folding those four areas into one, the part I got wrong was thinking the drawing
 
 The frameworks were still right, each in its own direction. What I'd been looking for was permission to pick one and stop feeling the pull of the others, and there is no such permission. You choose a compromise, you say out loud which dimension you sacrificed and why, and then you run it in front of the people it affects until it earns the right to exist. It has never once felt clean while it was happening.
 
-[^tt]: Matthew Skelton and Manuel Pais, *Team Topologies: Organizing Business and Technology Teams for Fast Flow* (IT Revolution, September 2019). [Book page](https://teamtopologies.com/book)
+[^tt]: Matthew Skelton and Manuel Pais, *Team Topologies: Organizing Business and Technology Teams for Fast Flow*, first edition (IT Revolution, September 2019). [Book page](https://teamtopologies.com/book)
