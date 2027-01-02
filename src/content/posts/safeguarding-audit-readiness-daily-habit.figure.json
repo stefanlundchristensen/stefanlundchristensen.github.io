@@ -1,0 +1,48 @@
+{
+  "title": "From the auditor’s question to the 48 hours",
+  "lanes": [
+    "What the auditor asks",
+    "What has to be ready"
+  ],
+  "steps": [
+    {
+      "name": "The matrix",
+      "a": "An auditor asked to see our risk and controls matrix.",
+      "b": "The thing I started too late was the risk and controls mapping, which should have run alongside the design."
+    },
+    {
+      "name": "The five artifacts",
+      "a": "Five artifacts get tested again and again.",
+      "b": [
+        "The daily reconciliation records have to show liabilities, matching balances, timestamps and how each break was resolved.",
+        "The written method has to cover FX timing and the edge cases in your flows.",
+        "Each safeguarding partner needs a signed designation or acknowledgement letter and periodic due diligence.",
+        "The split across banks or guarantees needs a concentration-risk rationale.",
+        "And the change-management records have to show who approved each change and who was told."
+      ]
+    },
+    {
+      "name": "The evidence",
+      "a": "When an auditor asks for the risk and controls matrix, or asks where customer money sits",
+      "b": [
+        "The answer should take hours.",
+        "If producing it takes three weeks of database dumps, the process is broken."
+      ]
+    },
+    {
+      "name": "A new bank",
+      "a": "When we added a safeguarding bank, it took six months from the first call to live money.",
+      "b": "Compliance due diligence, designation letters, account opening, bank feeds and treasury testing ran in sequence."
+    },
+    {
+      "name": "The 48 hours",
+      "a": "If an insolvency practitioner walked through the door tomorrow morning, could they retrieve every document within 48 hours?",
+      "b": "They would need to see where every euro sits, who owns it, which bank holds the acknowledgement letter, and how to return it to customers."
+    },
+    {
+      "name": "The ten accounts",
+      "a": "Pick ten customer accounts and trace their balances from funding through settlement into a safeguarding account, checking every fee, refund and top-up.",
+      "b": "I would not take a clean IT audit as proof that the money is sound."
+    }
+  ]
+}

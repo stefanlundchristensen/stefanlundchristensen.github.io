@@ -1,0 +1,44 @@
+{
+  "title": "From the balance to the morning break",
+  "lanes": [
+    "What it looks like",
+    "What stands behind it"
+  ],
+  "steps": [
+    {
+      "name": "The balance",
+      "a": "The balance a customer sees in the app",
+      "b": "Is a claim against the company behind it, not money in a vault with their name on it."
+    },
+    {
+      "name": "The backing",
+      "a": "Unless that company holds a banking licence",
+      "b": "The claim is usually backed by cash in a separate account at a commercial bank it doesn't control."
+    },
+    {
+      "name": "The failure",
+      "a": "Deposit protection does not cover the case where the company itself fails.",
+      "b": "By the UK regulator's own count, payment firms that failed between 2018 and mid-2023 were short, on average, 65 percent of their customers' funds."
+    },
+    {
+      "name": "The daily comparison",
+      "a": "You compare two numbers every day: what you owe customers, and what sits in the safeguarded accounts.",
+      "b": "The UK rules that took effect in May 2026 require that comparison on every reconciliation day, which leaves out weekends and public holidays."
+    },
+    {
+      "name": "The break",
+      "a": "When they don't match, something in your money flows is broken.",
+      "b": "We were underfunded. The cause was a status that said \"done\" too early — a transaction marked as completed at authorisation rather than at clearing."
+    },
+    {
+      "name": "The ledger",
+      "a": "A ledger shaped around lifecycle events.",
+      "b": "Customer funds received, liability created, fees earned, funds in transit, funds settled at a safeguarding bank, and funds paid out."
+    },
+    {
+      "name": "The owner",
+      "a": "When the safeguarded balance didn't match customer liabilities, the break went into an owned queue with a resolution target, rather than sitting as a finance chore until month-end.",
+      "b": "Fixing the root cause on a Tuesday morning stops a small leak from compounding for a month."
+    }
+  ]
+}

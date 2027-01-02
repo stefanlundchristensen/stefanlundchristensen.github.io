@@ -109,6 +109,73 @@ test('post', async ({ page, shot, request, browser }) => {
     }
   });
 
+  await test.step('the Faster Payments figure reads whole, then steps', async () => {
+    await page.goto('/posts/european-payment-rails/');
+    const figure = page.locator('#walkthrough');
+    const steps = figure.locator('[data-step]');
+    const words = figure.locator('[data-step] p');
+    await figure.scrollIntoViewIfNeeded();
+    await expect(steps).toHaveCount(7);
+    // Every step's two lines are readable before anything is pressed.
+    for (const line of await words.all()) await expect(line).toBeVisible();
+    await expect(figure.getByText('Nothing happens.')).toBeVisible();
+    await shot('figure-all');
+
+    await figure.getByRole('button', { name: 'Step through' }).click();
+    await expect(figure.locator('[data-current]')).toHaveCount(1);
+    await expect(figure.locator('[data-place]')).toHaveText(
+      '1 of 7: The question',
+    );
+    await expect(figure.getByText('Nothing happens.')).toBeHidden();
+    await figure.getByRole('button', { name: 'Next' }).click();
+    await figure.getByRole('button', { name: 'Next' }).click();
+    await expect(figure.locator('[data-place]')).toHaveText('3 of 7: 9pm');
+    await expect(figure.getByText('Nothing happens.')).toBeVisible();
+    await shot('figure-step');
+
+    await page.evaluate(() => localStorage.setItem('theme', 'dark'));
+    await page.reload();
+    await figure.scrollIntoViewIfNeeded();
+    await figure.getByRole('button', { name: 'Step through' }).click();
+    await figure.getByRole('button', { name: 'Next' }).click();
+    await shot('figure-step-dark');
+    await page.evaluate(() => localStorage.removeItem('theme'));
+
+    const next = figure.locator('[data-next]');
+    while ((await next.innerText()) !== 'Show all') await next.click();
+    await expect(figure.locator('[data-place]')).toHaveText(
+      '7 of 7: The second bank',
+    );
+    await next.click();
+    await expect(figure.locator('[data-current]')).toHaveCount(0);
+    await expect(figure.getByText('Nothing happens.')).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(await page.evaluate(() => window.innerWidth));
+  });
+
+  await test.step('the figure works with script turned off', async () => {
+    const size = page.viewportSize();
+    const desktop = (size?.width ?? 0) >= 1000;
+    const context = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: size,
+      isMobile: !desktop,
+      hasTouch: !desktop,
+    });
+    try {
+      const bare = await context.newPage();
+      await bare.goto('/posts/european-payment-rails/');
+      const figure = bare.locator('#walkthrough');
+      await expect(figure.locator('[data-step] p')).toHaveCount(14);
+      for (const line of await figure.locator('[data-step] p').all())
+        await expect(line).toBeVisible();
+      await expect(figure.locator('.walk-controls')).toBeHidden();
+    } finally {
+      await context.close();
+    }
+  });
+
   await test.step('the markdown copy carries the same title', async () => {
     await page.goto(`/posts/${slug}/`);
     await expect(

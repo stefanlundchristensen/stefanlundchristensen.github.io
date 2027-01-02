@@ -55,11 +55,15 @@ public/              ← CNAME, robots.txt, og/, wedding/
 
 ### Interactive Components
 
-There are no React islands. Every interactive part is plain Astro with a small inline script: the light and dark toggle in `SiteHeader.astro` (it stores the theme in `localStorage`; the pre-paint script in `Base.astro` applies it), `InkDots.astro` (accent picker), `CopenhagenTime.astro` (family-time line, logic in `src/lib/copenhagenTime.ts`), `PaymentWalk.astro` (steps under the payments essay).
+There are no React islands. Every interactive part is plain Astro with a small inline script: the light and dark toggle in `SiteHeader.astro` (it stores the theme in `localStorage`; the pre-paint script in `Base.astro` applies it), `InkDots.astro` (accent picker), `CopenhagenTime.astro` (family-time line, logic in `src/lib/copenhagenTime.ts`), `StepFigure.astro` (press-to-step figure under an essay).
 
 Footnotes become notes through a Sätteri hast plugin, `src/lib/marginNotes.mjs`, wired in `astro.config.mjs`. The notes need no script.
 
 Each essay takes its accent from its topic, derived from frontmatter in `src/lib/topics.ts`. The "now on the turntable" line and the sleeve notes are edited by hand in `src/data/music.ts`. A changed essay sets `updated` and `revisionNote` together, as the Sources and revisions rule under Writing Style describes.
+
+### Step figures
+
+`StepFigure.astro` draws one press-to-step figure under an essay. The essay carries it as a data file beside it, `src/content/posts/<slug>.figure.json`: a title, an optional intro, two lane names and the steps, each a name and a line or list of lines per lane. `src/pages/posts/[...slug].astro` picks the file up by the essay's slug, so a draft's figure appears only when the draft publishes. Every line must be in the essay's own text; `npm run check:figures` fails otherwise, unless the file sets `"verbatim": false` (only the older payments figure does). A step's words are never a new claim.
 
 ### Design Tokens
 

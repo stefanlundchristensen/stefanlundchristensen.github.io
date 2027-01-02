@@ -1,0 +1,44 @@
+{
+  "title": "From the bank’s yes to the second bank",
+  "lanes": [
+    "What we tried",
+    "What happened"
+  ],
+  "steps": [
+    {
+      "name": "The question",
+      "a": "We asked if they supported Faster Payments. We validated their answers in writing.",
+      "b": "They said yes. We signed contracts. We completed months of compliance reviews."
+    },
+    {
+      "name": "Tuesday, 2pm",
+      "a": "We started testing across different hours of the day.",
+      "b": "Faster Payments worked perfectly at 2pm on a Tuesday."
+    },
+    {
+      "name": "9pm",
+      "a": "Customer tries to move money into their account.",
+      "b": "Nothing happens."
+    },
+    {
+      "name": "Saturday and bank holidays",
+      "a": "What should have been 24/7/365 instant payments",
+      "b": "Worked weekdays during business hours, and nothing outside them."
+    },
+    {
+      "name": "The bank",
+      "a": "When we raised this with the bank, they apologized.",
+      "b": "The bank's payments team, the people we asked during diligence, didn't know their Faster Payments implementation had time restrictions."
+    },
+    {
+      "name": "Six to nine months",
+      "a": "Operated with a broken setup for six to nine months.",
+      "b": "Customers couldn't fund their accounts outside business hours."
+    },
+    {
+      "name": "The second bank",
+      "a": "We stopped talking to payments teams. We started talking to cash managers.",
+      "b": "We ran two banking relationships because we couldn't exit the first one fast enough."
+    }
+  ]
+}

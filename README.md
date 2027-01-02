@@ -49,6 +49,7 @@ Browser QA checklist before an external demo:
 | `npm run check`               | Astro type and content checks (`astro check`); warnings fail too.                             |
 | `npm run check:published`     | Pages read published posts only through the shared helper, so drafts stay hidden.             |
 | `npm run check:contact`       | The profile URL matches `src/data/stefan.ts` on every page that repeats it.                   |
+| `npm run check:figures`       | Every line of a step figure is in the essay it sits beside.                                   |
 | `npm run check:components`    | No component file sits unused.                                                                |
 | `npm run check:discovery`     | `robots.txt` names the sitemap the build emits.                                               |
 | `npm run check:docs`          | Instruction files name only npm scripts and paths under the checked folders that exist.       |
@@ -65,7 +66,7 @@ Browser QA checklist before an external demo:
 
 ## Validation and release checklist
 
-`npm run validate` runs, in order: `audit`, `lint`, `format:check`, `check`, `check:published`, `check:contact`, `check:components`, `check:discovery`, `check:docs`, `check:scripts`, `check:wedding`, `check:wedding-tools`, `check:og`, `build`, `check:pages` and `check:site`. The wedding tools check runs `wedding-tools/check.py`, `wedding-tools/check-form.cjs`, `wedding-tools/check-wishes.cjs` and `node --check public/wedding/assets/site.js`.
+`npm run validate` runs, in order: `audit`, `lint`, `format:check`, `check`, `check:published`, `check:contact`, `check:figures`, `check:components`, `check:discovery`, `check:docs`, `check:scripts`, `check:wedding`, `check:wedding-tools`, `check:og`, `build`, `check:pages` and `check:site`. The wedding tools check runs `wedding-tools/check.py`, `wedding-tools/check-form.cjs`, `wedding-tools/check-wishes.cjs` and `node --check public/wedding/assets/site.js`.
 
 When publishing content changes:
 

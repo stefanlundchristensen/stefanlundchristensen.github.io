@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Post from '../../layouts/Post.astro';
-import PaymentWalk from '../../components/PaymentWalk.astro';
+import StepFigure, { type Figure } from '../../components/StepFigure.astro';
 import { entryNumbers, getPublishedPosts } from '../../lib/publishedPosts';
 import { readingTime } from '../../lib/readingTime';
 import { topicOf } from '../../lib/topics';
@@ -17,7 +17,12 @@ const { Content } = await render(post);
 
 const all = await getPublishedPosts();
 const published = all.filter((p) => p.id !== post.id);
-const hasWalk = post.id === 'unglamorous-core-of-payments';
+// A figure is the essay's own data file beside it, named <slug>.figure.json.
+const figures = import.meta.glob<Figure>('../../content/posts/*.figure.json', {
+  eager: true,
+  import: 'default',
+});
+const figure = figures[`../../content/posts/${post.id}.figure.json`];
 
 const inSeries = seriesOf(post);
 const series = inSeries && {
@@ -58,5 +63,5 @@ const morePosts = published.slice(0, 3).map((p) => ({
   series={series}
 >
   <Content />
-  {hasWalk && <PaymentWalk slot="after" />}
+  {figure && <StepFigure slot="after" figure={figure} />}
 </Post>
