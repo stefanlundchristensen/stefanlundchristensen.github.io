@@ -156,15 +156,6 @@ const personal = categories?.[0] === 'Personal';
                   <dt>Written</dt>
                   <dd>{longDate(date)}</dd>
                 </div>
-                {updated && (
-                  <div>
-                    <dt>Last refined</dt>
-                    <dd>
-                      {longDate(updated)}
-                      {revisionNote && `: ${revisionNote}`}
-                    </dd>
-                  </div>
-                )}
                 {readingTime && (
                   <div>
                     <dt>Length</dt>
@@ -176,6 +167,12 @@ const personal = categories?.[0] === 'Personal';
           <div class="post-heading">
             <h1 class="post-title">{title}</h1>
             {description && <p class="post-dek">{description}</p>}
+            {!personal && updated && (
+              <p class="post-revision">
+                Last refined {longDate(updated)}
+                {revisionNote && `: ${revisionNote}`}
+              </p>
+            )}
             {series && (
               <SeriesBox
                 seriesId={series.seriesId}
@@ -299,6 +296,11 @@ const personal = categories?.[0] === 'Personal';
     font-size: 14px;
     color: var(--ink-55);
     margin: 0 0 14px;
+  }
+  /* The note can run to several lines, so it sits in the reading column under the
+     dek. In the 168px margin it left a gap under the title. */
+  .post-heading .post-revision {
+    margin: 14px 0 0;
   }
   .post-line {
     font-size: 14px;

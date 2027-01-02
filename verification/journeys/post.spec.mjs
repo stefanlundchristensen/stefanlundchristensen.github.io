@@ -30,6 +30,41 @@ test('post', async ({ page, shot, request, browser }) => {
   ).trim();
   await shot('post');
 
+  // Intent: post formatting should look right. At desktop width the revision note used to wrap
+  // in the narrow margin and leave a gap under the summary.
+  await test.step('the revision note reads in the reading column under the summary', async () => {
+    const note = page.locator('.post-heading .post-revision');
+    await expect(note).toContainText('Last refined');
+    const title = await page.locator('.post-title').boundingBox();
+    const dek = await page.locator('.post-dek').boundingBox();
+    const box = await note.boundingBox();
+    expect(box.x, 'note starts at the title edge').toBeCloseTo(title.x, 0);
+    expect(box.y, 'note is under the summary').toBeGreaterThanOrEqual(
+      dek.y + dek.height,
+    );
+    if ((page.viewportSize()?.width ?? 0) < 1000) return;
+    const head = await page.locator('.post-head').boundingBox();
+    const gap = head.y + head.height - (box.y + box.height);
+    // The header's own bottom padding is 36px; anything much larger is empty space.
+    expect(gap, 'space under the note').toBeLessThanOrEqual(40);
+  });
+
+  await test.step('the walkthrough rows line up with the reading column', async () => {
+    const walk = page.locator('#walkthrough');
+    await walk.scrollIntoViewIfNeeded();
+    const edge = await walk.boundingBox();
+    const rows = walk.locator('li');
+    for (let i = 0; i < (await rows.count()); i++) {
+      const row = await rows.nth(i).boundingBox();
+      expect(row.x, `row ${i + 1} left edge`).toBeCloseTo(edge.x, 0);
+      expect(row.x + row.width, `row ${i + 1} right edge`).toBeCloseTo(
+        edge.x + edge.width,
+        0,
+      );
+    }
+    await shot('post-walk');
+  });
+
   await test.step('the essay ends with a way back to writing', async () => {
     await page.locator('.author-note').scrollIntoViewIfNeeded();
     await shot('post-end');

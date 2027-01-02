@@ -18,6 +18,8 @@ Script: [`journeys/post.spec.mjs`](../journeys/post.spec.mjs)
 - The essay opens at `/posts/unglamorous-core-of-payments/`.
 - The footnote's note sits outside the reading column at desktop width, in light and dark themes, and does not push the page sideways at phone width.
 - At phone width the note is hidden until its number is tapped, and hides again on a second tap. Script turned off changes nothing.
+- The "Last refined" note sits in the reading column under the summary, with no more than 40px of empty space under it at desktop width.
+- The rows of "From the tap to the gap" start and end on the reading column's edges.
 - The end of the essay links back to `/posts/`.
 - The figure shows all seven steps, both lines each, before any press; "Step through" marks one step current and folds the others to their names; "Show all" opens them again; the page does not scroll sideways at phone width. With script off every step stays open and no button shows.
 - The page points to its `.md` copy, and the copy contains the title.

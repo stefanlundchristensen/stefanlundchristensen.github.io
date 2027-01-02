@@ -129,8 +129,7 @@ const lines = (text: string | string[]) =>
     padding: 0;
   }
   li {
-    padding: 16px 14px;
-    margin: 0 -14px;
+    padding: 16px 0;
     border-top: 1px solid var(--ink-10);
   }
   h3 {
@@ -165,6 +164,9 @@ const lines = (text: string | string[]) =>
     display: none;
   }
   li[data-current] {
+    /* The highlight reaches past the column; the padding keeps the text on it. */
+    padding-inline: 14px;
+    margin-inline: -14px;
     background: var(--ink-05);
     box-shadow: inset 2px 0 var(--accent);
   }

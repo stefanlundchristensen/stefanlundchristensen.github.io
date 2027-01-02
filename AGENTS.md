@@ -4,7 +4,7 @@ Instructions for every coding agent working in this repository: Claude Code, Cod
 
 ## Overview
 
-Personal professional website for Stefan Christensen, built with Astro and deployed to GitHub Pages. The design is "Copenhagen fog": soft white and blue-grey, a slate dark theme, and Inter typography. The homepage is a record: Side A (Writing), Side B (Music), and a Side C that is found by turning past B. Interior pages share an 880px shell with a notebook margin on the left and a 640px reading column, plus a common header/footer. Nothing plays sound and nothing moves on scroll.
+Personal professional website for Stefan Christensen, built with Astro and deployed to GitHub Pages. The design is "Copenhagen fog": soft white and blue-grey, a slate dark theme, and Inter typography. The homepage is a record: Side A (Writing), Side B (Music), and a Side C that is found by turning past B. Interior pages share an 880px shell with a notebook margin on the left and a 640px reading column, plus a common header/footer. `/about/` is the exception from 1100px wide: it sets its sections in three columns inside a 1200px shell (the `wide` prop on `Page.astro`) so the whole page fits a 1440 by 900 screen. Nothing plays sound and nothing moves on scroll.
 
 ## Development Commands
 

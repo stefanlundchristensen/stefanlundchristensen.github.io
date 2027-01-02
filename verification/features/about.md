@@ -12,6 +12,7 @@ Script: [`journeys/about.spec.mjs`](../journeys/about.spec.mjs)
 ## Proof
 
 - The biography is visible and mentions Pleo.
+- In a 1440 by 900 window (desktop run only) the page needs at most 50px of scrolling.
 - `/experience/` opens with a heading.
 - The sitemap lists `/about/`.
 

@@ -11,6 +11,7 @@ const siteUrl = Astro.site!.toString().replace(/\/$/, '');
 <Page
   title="About"
   description="About Stefan Christensen. Physics, working with people, and a life in Copenhagen."
+  wide
 >
   <Schema
     slot="head"
@@ -62,7 +63,7 @@ const siteUrl = Astro.site!.toString().replace(/\/$/, '');
     </p>
   </Entry>
 
-  <Entry title="What I keep working on">
+  <Entry title="What I keep working on" class="entry-lead">
     <ChapterMark slot="mark" mark="overlap" />
     <p>
       I’m drawn to the points where disciplines meet: a technically clean answer
